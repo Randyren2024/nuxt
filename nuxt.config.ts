@@ -122,6 +122,9 @@ export default defineNuxtConfig({
   runtimeConfig: {
     supabaseUrl: '',
     supabaseSecretKey: '',
+    auth: {
+      secret: ''
+    },
     oauth: {
       google: {
         clientId: '',
