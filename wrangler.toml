@@ -1,11 +1,3 @@
 name = "nuxt"
 compatibility_date = "2026-12-04"
-node_compat = true
-
-[build]
-command = "npm run build"
-
-[build.output]
-directory = "dist"
-
-[deploy]
+nodejs_compat = true
