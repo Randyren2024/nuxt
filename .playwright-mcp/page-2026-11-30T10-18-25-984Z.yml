@@ -1,0 +1,347 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e3]:
+    - status [ref=f3e12]: VF50P Gasoline VTOL UAV — 15 kg Payload, 5 h Endurance | Partdro
+    - generic [ref=f3e13]:
+      - banner [ref=f3e14]:
+        - generic [ref=f3e15]:
+          - link "Partdro home" [ref=f3e16] [cursor=pointer]:
+            - /url: /
+            - img "Partdro" [ref=f3e17]
+          - generic [ref=f3e19]: VF50P
+          - navigation "Section navigation" [ref=f3e20]:
+            - link "Overview" [ref=f3e21] [cursor=pointer]:
+              - /url: "#vf50p-overview"
+            - link "Architecture" [ref=f3e22] [cursor=pointer]:
+              - /url: "#vf50p-architecture"
+            - link "Endurance" [ref=f3e23] [cursor=pointer]:
+              - /url: "#vf50p-endurance"
+            - link "Specs" [ref=f3e24] [cursor=pointer]:
+              - /url: "#vf50p-specs"
+            - link "Quote" [ref=f3e25] [cursor=pointer]:
+              - /url: "#vf50p-quote"
+          - generic [ref=f3e26]:
+            - generic [ref=f3e27]: EN
+            - link "Request a quote" [ref=f3e28] [cursor=pointer]:
+              - /url: "#vf50p-quote"
+      - main [ref=f3e29]:
+        - generic [ref=f3e31]:
+          - img "Long-Endurance VTOL UAV" [ref=f3e33]
+          - generic [ref=f3e35]:
+            - paragraph [ref=f3e36]: PD-VF50P · Gasoline VTOL fixed-wing
+            - heading "VF50P Long-Endurance VTOL UAV" [level=1] [ref=f3e37]:
+              - generic [ref=f3e38]: VF50P
+              - generic [ref=f3e39]: Long-Endurance VTOL UAV
+            - paragraph [ref=f3e40]: Vertical take-off, wing-borne cruise and up to five hours aloft — a 15 kg payload platform for survey, inspection and response work.
+            - generic [ref=f3e41]:
+              - link "Request a quote" [ref=f3e42] [cursor=pointer]:
+                - /url: "#vf50p-quote"
+              - link "Watch the flight demo" [ref=f3e43] [cursor=pointer]:
+                - /url: "#vf50p-video"
+        - generic [ref=f3e48]:
+          - generic [ref=f3e49]:
+            - term [ref=f3e50]: Max payload
+            - definition [ref=f3e51]:
+              - text: "15"
+              - generic [ref=f3e52]: kg
+          - generic [ref=f3e53]:
+            - term [ref=f3e54]: Endurance at 10 kg
+            - definition [ref=f3e55]:
+              - text: "5"
+              - generic [ref=f3e56]: h
+          - generic [ref=f3e57]:
+            - term [ref=f3e58]: Ground-station range
+            - definition [ref=f3e59]:
+              - text: "30"
+              - generic [ref=f3e60]: km
+          - generic [ref=f3e61]:
+            - term [ref=f3e62]: Wingspan
+            - definition [ref=f3e63]:
+              - text: "3.8"
+              - generic [ref=f3e64]: m
+        - generic [ref=f3e67]:
+          - generic [ref=f3e68]:
+            - paragraph [ref=f3e69]: Overview
+            - heading "A runway-free aircraft with fixed-wing range" [level=2] [ref=f3e70]
+          - generic [ref=f3e71]:
+            - paragraph [ref=f3e72]: The VF50P is a gasoline-electric VTOL fixed-wing UAV for missions where a multirotor runs out of time and a runway is not available. Four lift rotors handle vertical take-off and landing; the wing takes over in cruise.
+            - paragraph [ref=f3e73]: At 55 kg maximum take-off weight, it carries up to 15 kg of mission equipment on a 3.8 m wing. Twelve litres of fuel give three hours at full payload and five hours at 10 kg.
+            - paragraph [ref=f3e74]: "The aircraft is built around long, linear work: corridor mapping, power-line and pipeline patrol, emergency observation and border or site patrol. A 30 km ground-station link keeps the operator clear of the work area, while a 1 km handheld link covers launch and recovery."
+            - generic [ref=f3e75]:
+              - generic [ref=f3e76]:
+                - definition [ref=f3e77]: 15 kg
+                - term [ref=f3e78]: Maximum payload
+              - generic [ref=f3e79]:
+                - definition [ref=f3e80]: 3–5 h
+                - term [ref=f3e81]: Published endurance
+              - generic [ref=f3e82]:
+                - definition [ref=f3e83]: 12 L
+                - term [ref=f3e84]: Gasoline fuel capacity
+              - generic [ref=f3e85]:
+                - definition [ref=f3e86]: 55 kg
+                - term [ref=f3e87]: Maximum take-off weight
+        - generic [ref=f3e90]:
+          - generic [ref=f3e91]:
+            - paragraph [ref=f3e92]: VTOL architecture
+            - heading "Lift vertically. Cruise on the wing." [level=2] [ref=f3e93]
+            - paragraph [ref=f3e94]: The compound-wing layout combines four vertical-lift rotor units with a conventional fixed wing, so the aircraft launches from a small site and then flies like a wing-borne aircraft.
+          - generic [ref=f3e95]:
+            - article [ref=f3e96]:
+              - img "Four lift rotors" [ref=f3e98]
+              - generic [ref=f3e99]:
+                - generic [ref=f3e100]:
+                  - generic [ref=f3e101]: "01"
+                  - heading "Four lift rotors" [level=3] [ref=f3e102]
+                - paragraph [ref=f3e103]: Vertical take-off and landing
+                - paragraph [ref=f3e104]: No runway, catapult or launch crew. The aircraft climbs and lands vertically from a compact prepared area.
+            - article [ref=f3e105]:
+              - img "3.8 m compound wing" [ref=f3e107]
+              - generic [ref=f3e108]:
+                - generic [ref=f3e109]:
+                  - generic [ref=f3e110]: "02"
+                  - heading "3.8 m compound wing" [level=3] [ref=f3e111]
+                - paragraph [ref=f3e112]: Wing-borne cruise
+                - paragraph [ref=f3e113]: In cruise the fixed wing carries the aircraft, which is where the long endurance and 150 km/h top speed come from.
+            - article [ref=f3e114]:
+              - generic [ref=f3e115]:
+                - generic [ref=f3e116]:
+                  - generic [ref=f3e117]: "03"
+                  - heading "Gasoline power" [level=3] [ref=f3e118]
+                - paragraph [ref=f3e119]: 12 L fuel
+                - paragraph [ref=f3e120]: A gasoline engine provides hours rather than minutes of flight; refuelling between sorties is quicker than recharging battery packs.
+            - article [ref=f3e121]:
+              - generic [ref=f3e122]:
+                - generic [ref=f3e123]:
+                  - generic [ref=f3e124]: "04"
+                  - heading "Under-fuselage payload bay" [level=3] [ref=f3e125]
+                - paragraph [ref=f3e126]: Up to 15 kg
+                - paragraph [ref=f3e127]: "Mission equipment is carried under the fuselage. Payload and endurance are traded directly: 15 kg gives 3 hours, 10 kg gives 5 hours."
+        - generic [ref=f3e130]:
+          - generic [ref=f3e131]:
+            - paragraph [ref=f3e132]: Endurance
+            - heading "Three hours at full load. Five hours at ten kilos." [level=2] [ref=f3e133]
+            - paragraph [ref=f3e134]: Published VF50P endurance figures, measured at sea level and 25 °C. Fuel capacity, not battery state, sets the length of the sortie.
+          - generic [ref=f3e135]:
+            - paragraph [ref=f3e136]: Payload versus flight time
+            - list [ref=f3e137]:
+              - listitem [ref=f3e138]:
+                - generic [ref=f3e139]:
+                  - generic [ref=f3e140]: 3 h
+                  - generic [ref=f3e141]: 15 kg
+              - listitem [ref=f3e144]:
+                - generic [ref=f3e145]:
+                  - generic [ref=f3e146]: 5 h
+                  - generic [ref=f3e147]: 10 kg
+            - generic [ref=f3e150]:
+              - heading "12 L tank, refuel between sorties" [level=3] [ref=f3e151]
+              - paragraph [ref=f3e152]: Gasoline power removes the battery-recharge cycle from the mission day. The aircraft refuels on site and returns to work.
+            - paragraph [ref=f3e153]: Plan for reserve fuel and return-to-base time. Actual endurance varies with altitude, temperature, wind and the installed payload.
+        - generic [ref=f3e156]:
+          - generic [ref=f3e157]:
+            - paragraph [ref=f3e158]: Flight envelope
+            - heading "Built for long lines and remote sites" [level=2] [ref=f3e159]
+            - paragraph [ref=f3e160]: The published envelope covers the conditions crews meet on survey, inspection and response tasks.
+          - list [ref=f3e161]:
+            - listitem [ref=f3e162]:
+              - generic [ref=f3e163]: "01"
+              - heading "Five hours aloft" [level=3] [ref=f3e164]
+              - paragraph [ref=f3e165]: Up to five hours with 10 kg on board — enough for a full pipeline corridor or a wide survey block in one sortie.
+            - listitem [ref=f3e166]:
+              - generic [ref=f3e167]: "02"
+              - heading "30 km command link" [level=3] [ref=f3e168]
+              - paragraph [ref=f3e169]: Ground-station control reaches 30 km in open, interference-free conditions; the handheld controller covers 1 km for launch and recovery.
+            - listitem [ref=f3e170]:
+              - generic [ref=f3e171]: "03"
+              - heading "12 m/s wind" [level=3] [ref=f3e172]
+              - paragraph [ref=f3e173]: Rated for 12 m/s wind, so exposed coastal, ridge and open-plain sites remain workable within the published limit.
+            - listitem [ref=f3e174]:
+              - generic [ref=f3e175]: "04"
+              - heading "3,000 m service ceiling" [level=3] [ref=f3e176]
+              - paragraph [ref=f3e177]: A 3,000 m ceiling supports highland survey and inspection; payload and fuel planning is required at altitude.
+        - generic [ref=f3e180]:
+          - generic [ref=f3e181]:
+            - paragraph [ref=f3e182]: Applications
+            - heading "Where the VF50P goes to work" [level=2] [ref=f3e183]
+            - paragraph [ref=f3e184]: Six recurring missions where fixed-wing endurance beats a multirotor hover time.
+          - generic [ref=f3e185]:
+            - article [ref=f3e186]:
+              - text: "01"
+              - heading "Survey and mapping" [level=3] [ref=f3e187]
+              - paragraph [ref=f3e188]: Corridor and block mapping, orthophoto and terrain data collection over areas too large for a multirotor sortie.
+            - article [ref=f3e189]:
+              - text: "02"
+              - heading "Power grid inspection" [level=3] [ref=f3e190]
+              - paragraph [ref=f3e191]: Tower, line and substation inspection along a corridor without taking the circuit out of service.
+            - article [ref=f3e192]:
+              - text: "03"
+              - heading "Oil and gas pipelines" [level=3] [ref=f3e193]
+              - paragraph [ref=f3e194]: Route patrol, valve-station inspection and leak-response support along long pipeline networks.
+            - article [ref=f3e195]:
+              - text: "04"
+              - heading "Emergency response" [level=3] [ref=f3e196]
+              - paragraph [ref=f3e197]: Airborne situation awareness and small-payload delivery during the first hours of a fire, flood or rescue task.
+            - article [ref=f3e198]:
+              - text: "05"
+              - heading "Police and border patrol" [level=3] [ref=f3e199]
+              - paragraph [ref=f3e200]: Persistent aerial observation for patrol, evidence collection and search work over wide areas.
+            - article [ref=f3e201]:
+              - text: "06"
+              - heading "Meteorology and environment" [level=3] [ref=f3e202]
+              - paragraph [ref=f3e203]: Upper-air sampling and environmental monitoring over remote or hazardous terrain.
+        - generic [ref=f3e206]:
+          - generic [ref=f3e207]:
+            - img "VF50P in flight" [ref=f3e208]
+            - generic [ref=f3e210]:
+              - paragraph [ref=f3e211]: Flight demonstration
+              - heading "VF50P in flight" [level=2] [ref=f3e212]
+              - paragraph [ref=f3e213]: Vertical take-off, transition to wing-borne flight and cruise, filmed at a flight-test facility.
+              - button "Play the demo" [ref=f3e214] [cursor=pointer]
+          - paragraph [ref=f3e216]: Flight-test footage · VTOL take-off and fixed-wing cruise
+        - generic [ref=f3e219]:
+          - generic [ref=f3e220]:
+            - paragraph [ref=f3e221]: Specifications
+            - heading "PD-VF50P Long-Endurance VTOL UAV Specifications" [level=2] [ref=f3e222]
+          - generic [ref=f3e223]:
+            - generic [ref=f3e224]:
+              - term [ref=f3e225]: Aircraft type
+              - definition [ref=f3e226]: Gasoline-electric VTOL fixed-wing UAV
+            - generic [ref=f3e227]:
+              - term [ref=f3e228]: Layout
+              - definition [ref=f3e229]: Compound wing with four lift rotors
+            - generic [ref=f3e230]:
+              - term [ref=f3e231]: Maximum take-off weight
+              - definition [ref=f3e232]: 55 kg
+            - generic [ref=f3e233]:
+              - term [ref=f3e234]: Maximum payload
+              - definition [ref=f3e235]: 15 kg
+            - generic [ref=f3e236]:
+              - term [ref=f3e237]: Wingspan
+              - definition [ref=f3e238]: 3.8 m
+            - generic [ref=f3e239]:
+              - term [ref=f3e240]: Length
+              - definition [ref=f3e241]: 2.5 m
+            - generic [ref=f3e242]:
+              - term [ref=f3e243]: Fuel capacity
+              - definition [ref=f3e244]: 12 L gasoline
+            - generic [ref=f3e245]:
+              - term [ref=f3e246]: Endurance at 15 kg
+              - definition [ref=f3e247]: 3 h
+            - generic [ref=f3e248]:
+              - term [ref=f3e249]: Endurance at 10 kg
+              - definition [ref=f3e250]: 5 h
+            - generic [ref=f3e251]:
+              - term [ref=f3e252]: Maximum level speed
+              - definition [ref=f3e253]: 150 km/h
+            - generic [ref=f3e254]:
+              - term [ref=f3e255]: Cruise speed
+              - definition [ref=f3e256]: 100 km/h
+            - generic [ref=f3e257]:
+              - term [ref=f3e258]: Service ceiling
+              - definition [ref=f3e259]: 3,000 m
+            - generic [ref=f3e260]:
+              - term [ref=f3e261]: Wind resistance
+              - definition [ref=f3e262]: 12 m/s
+            - generic [ref=f3e263]:
+              - term [ref=f3e264]: Operating temperature
+              - definition [ref=f3e265]: "-10 °C to 45 °C"
+            - generic [ref=f3e266]:
+              - term [ref=f3e267]: Ground-station range
+              - definition [ref=f3e268]: 30 km, unobstructed and interference free
+            - generic [ref=f3e269]:
+              - term [ref=f3e270]: Handheld controller range
+              - definition [ref=f3e271]: 1 km
+            - generic [ref=f3e272]:
+              - term [ref=f3e273]: Payload interface
+              - definition [ref=f3e274]: Under-fuselage payload bay
+            - generic [ref=f3e275]:
+              - term [ref=f3e276]: Take-off and landing
+              - definition [ref=f3e277]: Vertical, no runway required
+        - generic [ref=f3e280]:
+          - generic [ref=f3e281]:
+            - paragraph [ref=f3e282]: FAQ
+            - heading "VF50P questions, answered" [level=2] [ref=f3e283]
+          - generic [ref=f3e284]:
+            - generic [ref=f3e285]:
+              - button "What payload can the VF50P carry?" [expanded] [ref=f3e286] [cursor=pointer]
+              - paragraph [ref=f3e290]: Up to 15 kg under the fuselage. Endurance is published as 3 hours at the full 15 kg and 5 hours at 10 kg. The specific survey, inspection or cargo fit is confirmed with engineering during configuration.
+            - button "Does it need a runway?" [ref=f3e292] [cursor=pointer]
+            - button "How is the aircraft powered?" [ref=f3e296] [cursor=pointer]
+            - button "What is the control range?" [ref=f3e300] [cursor=pointer]
+            - button "What wind and temperature can it handle?" [ref=f3e304] [cursor=pointer]
+            - button "How long does a mission take?" [ref=f3e308] [cursor=pointer]
+            - button "Can it be shipped and supported internationally?" [ref=f3e312] [cursor=pointer]
+            - button "What about approvals and local flight rules?" [ref=f3e316] [cursor=pointer]
+            - button "How do I get pricing and lead time?" [ref=f3e320] [cursor=pointer]
+        - generic [ref=f3e325]:
+          - generic [ref=f3e326]:
+            - paragraph [ref=f3e327]: Global pricing, tailored to you
+            - heading "Request a quote" [level=2] [ref=f3e328]
+            - paragraph [ref=f3e329]: VF50P pricing depends on payload fit, ground-station configuration, destination and support scope. Tell us what the aircraft has to do and our team will return a tailored offer.
+            - list [ref=f3e330]:
+              - listitem [ref=f3e331]: Aircraft, ground station and controller matched to your mission
+              - listitem [ref=f3e332]: Regional pricing, lead time and shipping
+              - listitem [ref=f3e333]: Support with payload integration, training and after-sales planning
+          - generic [ref=f3e334]:
+            - generic [ref=f3e335]:
+              - generic [ref=f3e336]: Full name
+              - textbox "Full name" [ref=f3e337]:
+                - /placeholder: Jane Doe
+            - generic [ref=f3e338]:
+              - generic [ref=f3e339]: Work email
+              - textbox "Work email" [ref=f3e340]:
+                - /placeholder: jane@company.com
+            - generic [ref=f3e341]:
+              - generic [ref=f3e342]: Phone / WhatsApp (optional)
+              - textbox "Phone / WhatsApp (optional)" [ref=f3e343]:
+                - /placeholder: +1 555 000 0000
+            - generic [ref=f3e344]:
+              - generic [ref=f3e345]: Company
+              - textbox "Company" [ref=f3e346]
+            - generic [ref=f3e347]:
+              - generic [ref=f3e348]: Country / region
+              - textbox "Country / region" [ref=f3e349]
+            - generic [ref=f3e350]:
+              - generic [ref=f3e351]: Configuration of interest
+              - combobox "Configuration of interest" [ref=f3e352]:
+                - option "Select a configuration" [disabled] [selected]
+                - option "Airframe and integration"
+                - option "Survey and mapping payload"
+                - option "Inspection payload"
+                - option "Fleet or programme enquiry"
+            - generic [ref=f3e353]:
+              - generic [ref=f3e354]: Message
+              - textbox "Message" [ref=f3e355]:
+                - /placeholder: Mission profile, payload, site conditions, timeline…
+            - generic [aria-hidden] [ref=f3e356]:
+              - text: Website
+              - textbox [ref=f3e357]
+            - generic [ref=f3e358]:
+              - button "Request a quote" [ref=f3e359] [cursor=pointer]
+              - paragraph [ref=f3e360]: We use these details only to respond to this inquiry.
+      - contentinfo [ref=f3e361]:
+        - generic [ref=f3e362]:
+          - list [ref=f3e363]:
+            - listitem [ref=f3e364]: "* Check, confirm and strictly comply with local laws and regulations before flying."
+            - listitem [ref=f3e365]: "** Flight imagery on this page was captured at a test facility. Product appearance is subject to the shipped configuration."
+            - listitem [ref=f3e366]: "*** Endurance, speed and range figures are published manufacturer values; confirm the final configuration with Partdro before planning a mission."
+            - listitem [ref=f3e367]: "1. Endurance figures are published for sea-level altitude and 25 °C ambient temperature: 3 hours at 15 kg payload and 5 hours at 10 kg payload. Fuel load, altitude, temperature, wind and payload change the result."
+            - listitem [ref=f3e368]: 2. The 30 km ground-station range and 1 km handheld-controller range were measured in open, interference-free conditions. Observe return-to-base prompts and local radio regulations in operation.
+            - listitem [ref=f3e369]: 3. The 3,000 m service ceiling and 12 m/s wind limit are published maxima. Reduce payload or fuel and plan alternative tasking when operating near those limits.
+            - listitem [ref=f3e370]: 4. Payload integration, sensor selection and cargo fittings are confirmed per order. The airframe shown may carry different mission equipment from the delivered aircraft.
+          - generic [ref=f3e371]:
+            - img "Partdro" [ref=f3e373]
+            - paragraph [ref=f3e374]: VF50P Long-Endurance VTOL UAV · Specifications subject to change without notice.
+            - link "info@droneworld.tech" [ref=f3e375] [cursor=pointer]:
+              - /url: mailto:info@droneworld.tech
+  - generic [ref=f3e9]:
+    - button "Nuxt DevTools" [ref=f3e10] [cursor=pointer]
+    - dialog:
+      - generic: Nuxt DevTools
+      - paragraph: "Nuxt DevTools enables development features in your project. Install it with:"
+      - generic:
+        - code: npm i -D @nuxt/devtools@^4.2.2
+        - button "Copy command"
+      - generic:
+        - generic:
+          - button "Hide in this session"
+          - button "Disable entirely"
+        - button "Install Nuxt DevTools"

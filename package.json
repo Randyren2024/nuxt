@@ -1,0 +1,25 @@
+{
+  "name": "nuxt",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxt/scripts": "^1.3.15",
+    "@nuxthub/core": "^0.10.13",
+    "@nuxtjs/i18n": "^10.8.0",
+    "@nuxtjs/robots": "^7.1.0",
+    "@nuxtjs/sitemap": "^9.2.0",
+    "@sidebase/nuxt-auth": "^1.4.0",
+    "@supabase/supabase-js": "^2.119.2",
+    "next-auth": "~4.21.1",
+    "nuxt": "^4.7.0",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  }
+}

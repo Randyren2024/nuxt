@@ -1,0 +1,258 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - banner [ref=e5]:
+        - generic [ref=e6]:
+          - link "Partdro home" [ref=e7] [cursor=pointer]:
+            - /url: /
+            - img "Partdro" [ref=e8]
+          - generic [ref=e10]: ZMD200
+          - navigation "Section navigation" [ref=e11]:
+            - link "Overview" [ref=e12] [cursor=pointer]:
+              - /url: "#zmd200-overview"
+            - link "Specs" [ref=e13] [cursor=pointer]:
+              - /url: "#zmd200-specs"
+            - link "Quote" [ref=e14] [cursor=pointer]:
+              - /url: "#zmd200-quote"
+          - generic [ref=e15]:
+            - combobox "Language" [ref=e16] [cursor=pointer]:
+              - option "EN" [selected]
+              - option "FR"
+              - option "DE"
+              - option "ES"
+              - option "PT"
+              - option "AR"
+            - link "Request a quote" [ref=e17] [cursor=pointer]:
+              - /url: "#zmd200-quote"
+      - main [ref=e18]:
+        - generic [ref=e20]:
+          - img "Heavy Transport, Tethered Lighting" [ref=e22]
+          - generic [ref=e24]:
+            - paragraph [ref=e25]: ZMD200 · Heavy-Lift Drone
+            - heading "ZMD200 Heavy Transport, Tethered Lighting" [level=1] [ref=e26]:
+              - generic [ref=e27]: ZMD200
+              - generic [ref=e28]: Heavy Transport, Tethered Lighting
+            - paragraph [ref=e29]: Zhuoyi ZMD200 heavy-lift drone — 200 kg max payload, 24 h tethered lighting, multi-ship collaboration. An industrial heavy-lift UAV designed for transport and emergency/firefighting.
+            - link "Request a quote" [ref=e31] [cursor=pointer]:
+              - /url: "#zmd200-quote"
+        - generic [ref=e35]:
+          - generic [ref=e36]:
+            - term [ref=e37]: Max payload
+            - definition [ref=e38]:
+              - text: "200"
+              - generic [ref=e39]: kg
+          - generic [ref=e40]:
+            - term [ref=e41]: Max take-off weight
+            - definition [ref=e42]:
+              - text: "350"
+              - generic [ref=e43]: kg
+          - generic [ref=e44]:
+            - term [ref=e45]: Dual-battery endurance
+            - definition [ref=e46]:
+              - text: 21/10/7
+              - generic [ref=e47]: min
+          - generic [ref=e48]:
+            - term [ref=e49]: Quad-battery endurance
+            - definition [ref=e50]:
+              - text: 50/24/18
+              - generic [ref=e51]: min
+        - generic [ref=e54]:
+          - generic [ref=e55]:
+            - paragraph [ref=e56]: Heavy-Lift Drone Series
+            - heading "Heavy Transport & Tethered Lighting" [level=2] [ref=e57]
+          - generic [ref=e58]:
+            - figure [ref=e59]:
+              - img "Heavy Transport & Tethered Lighting" [ref=e60]
+            - paragraph [ref=e61]: The Zhuoyi ZMD200 heavy-lift drone features a flight platform separated from mission modules, with 200 kg max payload, ultra-long endurance, spot-array perception and satellite-denied flight.
+            - paragraph [ref=e62]: Tethered power enables continuous 24 h aerial lighting for emergency and night operations.
+            - generic [ref=e63]:
+              - generic [ref=e64]:
+                - definition [ref=e65]: 200 kg
+                - term [ref=e66]: Max payload
+              - generic [ref=e67]:
+                - definition [ref=e68]: 350 kg
+                - term [ref=e69]: Max take-off weight
+        - generic [ref=e72]:
+          - generic [ref=e73]:
+            - paragraph [ref=e74]: Six heavy-lift advantages
+            - heading "Why operators choose the ZMD200" [level=2] [ref=e75]
+            - paragraph [ref=e76]: Transport and emergency missions that ground vehicles cannot cover safely or efficiently.
+          - list [ref=e77]:
+            - listitem [ref=e78]:
+              - generic [ref=e79]:
+                - generic [ref=e80]: "01"
+                - heading "Max payload" [level=3] [ref=e81]
+                - paragraph [ref=e82]: 200 kg max payload, 350 kg max take-off weight.
+            - listitem [ref=e83]:
+              - generic [ref=e84]:
+                - generic [ref=e85]: "02"
+                - heading "Long endurance" [level=3] [ref=e86]
+                - paragraph [ref=e87]: Dual-battery / quad-battery modes for extended missions.
+            - listitem [ref=e88]:
+              - generic [ref=e89]:
+                - generic [ref=e90]: "03"
+                - heading "All-scenario use" [level=3] [ref=e91]
+                - paragraph [ref=e92]: Modular design, one aircraft for multiple missions.
+            - listitem [ref=e93]:
+              - generic [ref=e94]:
+                - generic [ref=e95]: "04"
+                - heading "Multi-ship collaboration" [level=3] [ref=e96]
+                - paragraph [ref=e97]: Supports dual-ship / four-ship coordinated operation.
+            - listitem [ref=e98]:
+              - generic [ref=e99]:
+                - generic [ref=e100]: "05"
+                - heading "High efficiency & stability" [level=3] [ref=e101]
+                - paragraph [ref=e102]: Single-axis thrust 195 kg.
+            - listitem [ref=e103]:
+              - generic [ref=e104]:
+                - generic [ref=e105]: "06"
+                - heading "Safe and reliable" [level=3] [ref=e106]
+                - paragraph [ref=e107]: Multiple redundancy, automatic parachute, satellite-denied flight.
+        - generic [ref=e110]:
+          - generic [ref=e111]:
+            - paragraph [ref=e112]: Multi-scenario operation
+            - heading "Where the ZMD200 goes to work" [level=2] [ref=e113]
+            - paragraph [ref=e114]: Recurring transport and emergency missions where aerial heavy lift beats ground access.
+          - generic [ref=e115]:
+            - article [ref=e116]:
+              - text: "01"
+              - heading "Mountain cargo transport" [level=3] [ref=e117]
+              - paragraph [ref=e118]: Point-to-point transport in complex terrain where ground vehicles cannot reach.
+            - article [ref=e119]:
+              - text: "02"
+              - heading "Engineering construction hoisting" [level=3] [ref=e120]
+              - paragraph [ref=e121]: Transport cement, steel structures and PV panels to construction sites.
+            - article [ref=e122]:
+              - text: "03"
+              - heading "Agriculture & fruit transport" [level=3] [ref=e123]
+              - paragraph [ref=e124]: Preset routes for automatic round trips carrying fruit, crops and fertilizer.
+            - article [ref=e125]:
+              - text: "04"
+              - heading "Forest firefighting" [level=3] [ref=e126]
+              - paragraph [ref=e127]: Carry fire bombs or water buckets for precise firefighting; hose for high-rise fires.
+            - article [ref=e128]:
+              - text: "05"
+              - heading "Emergency supply delivery / rescue" [level=3] [ref=e129]
+              - paragraph [ref=e130]: Deliver supplies and conduct search-and-rescue in disaster "three-cut" zones.
+        - generic [ref=e133]:
+          - generic [ref=e134]:
+            - paragraph [ref=e135]: Product Parameter
+            - heading "ZMD200 at a glance" [level=2] [ref=e136]
+          - generic [ref=e137]:
+            - generic [ref=e138]:
+              - term [ref=e139]: Symmetric motor axle track
+              - definition [ref=e140]: 2905 mm
+            - generic [ref=e141]:
+              - term [ref=e142]: Deployed dimensions
+              - definition [ref=e143]: 3954 × 3854 × 955 mm
+            - generic [ref=e144]:
+              - term [ref=e145]: Folded dimensions
+              - definition [ref=e146]: 1520 × 1450 × 955 mm
+            - generic [ref=e147]:
+              - term [ref=e148]: Empty weight (incl. battery)
+              - definition [ref=e149]: 150 kg
+            - generic [ref=e150]:
+              - term [ref=e151]: Max payload
+              - definition [ref=e152]: 200 kg
+            - generic [ref=e153]:
+              - term [ref=e154]: Max take-off weight
+              - definition [ref=e155]: 350 kg
+            - generic [ref=e156]:
+              - term [ref=e157]: Max flight altitude
+              - definition [ref=e158]: 5500 m
+            - generic [ref=e159]:
+              - term [ref=e160]: Max control distance
+              - definition [ref=e161]: 15 km (LOS, no interference)
+            - generic [ref=e162]:
+              - term [ref=e163]: Positioning mode
+              - definition [ref=e164]: GNSS (BeiDou single)
+            - generic [ref=e165]:
+              - term [ref=e166]: Wind resistance
+              - definition [ref=e167]: Level 6
+            - generic [ref=e168]:
+              - term [ref=e169]: Dual-battery endurance
+              - definition [ref=e170]: 21 min @ empty / 10 min @ 100 kg / 7 min @ 200 kg
+            - generic [ref=e171]:
+              - term [ref=e172]: Quad-battery endurance
+              - definition [ref=e173]: 50 min @ empty / 24 min @ 100 kg / 18 min @ 150 kg
+            - generic [ref=e174]:
+              - term [ref=e175]: Ingress protection
+              - definition [ref=e176]: IP55
+            - generic [ref=e177]:
+              - term [ref=e178]: Operating temperature
+              - definition [ref=e179]: "-20 °C ~ 40 °C"
+        - generic [ref=e182]:
+          - generic [ref=e183]:
+            - paragraph [ref=e184]: Request a quote
+            - heading "Talk with Zhuoyi about the right transport & emergency configuration." [level=2] [ref=e185]
+            - paragraph [ref=e186]: Discuss payload setup and application scenario for your project.
+            - list [ref=e187]:
+              - listitem [ref=e188]: Flight platform, ground station and controller matched to your mission
+              - listitem [ref=e189]: Regional pricing, lead time and shipping
+              - listitem [ref=e190]: Support with payload integration, training and after-sales planning
+          - generic [ref=e191]:
+            - generic [ref=e192]:
+              - generic [ref=e193]: Full name
+              - textbox "Full name" [ref=e194]:
+                - /placeholder: Jane Doe
+            - generic [ref=e195]:
+              - generic [ref=e196]: Work email
+              - textbox "Work email" [ref=e197]:
+                - /placeholder: jane@company.com
+            - generic [ref=e198]:
+              - generic [ref=e199]: Phone / WhatsApp (optional)
+              - textbox "Phone / WhatsApp (optional)" [ref=e200]:
+                - /placeholder: +1 555 000 0000
+            - generic [ref=e201]:
+              - generic [ref=e202]: Company
+              - textbox "Company" [ref=e203]
+            - generic [ref=e204]:
+              - generic [ref=e205]: Country / region
+              - textbox "Country / region" [ref=e206]
+            - generic [ref=e207]:
+              - generic [ref=e208]: Configuration of interest
+              - combobox "Configuration of interest" [ref=e209]:
+                - option "Select a configuration" [disabled] [selected]
+                - option "Standard package"
+                - option "Double-nozzle double-swing device"
+                - option "Fleet or programme enquiry"
+            - generic [ref=e210]:
+              - generic [ref=e211]: Message
+              - textbox "Message" [ref=e212]:
+                - /placeholder: Mission profile, payload, site conditions, timeline…
+            - generic [aria-hidden]:
+              - text: Website
+              - textbox
+            - generic [ref=e213]:
+              - button "Request a quote" [ref=e214] [cursor=pointer]
+              - paragraph [ref=e215]: We use these details only to respond to this inquiry.
+      - contentinfo [ref=e216]:
+        - generic [ref=e217]:
+          - list [ref=e218]:
+            - listitem [ref=e219]:
+              - generic [ref=e220]: "*"
+              - text: Product parameter values transcribed from the Zhuoyi ZMD200 product page.
+            - listitem [ref=e221]:
+              - generic [ref=e222]: "**"
+              - text: Actual endurance and payload depend on operating conditions and configuration.
+          - generic [ref=e223]:
+            - img "Partdro" [ref=e225]
+            - paragraph [ref=e226]: ZMD200 Heavy-Lift Drone · Specifications subject to change without notice.
+            - link "info@droneworld.tech" [ref=e227] [cursor=pointer]:
+              - /url: mailto:info@droneworld.tech
+    - link "Chat with Partdro on WhatsApp" [ref=e228] [cursor=pointer]:
+      - /url: https://wa.me/8616788684420?text=Hi%20Partdro%2C%20I%20would%20like%20a%20quote.
+      - generic [ref=e231]: WhatsApp
+  - generic [ref=e232]:
+    - button "Nuxt DevTools" [ref=e233] [cursor=pointer]
+    - dialog:
+      - generic: Nuxt DevTools
+      - paragraph: "Nuxt DevTools enables development features in your project. Install it with:"
+      - generic:
+        - code: npm i -D @nuxt/devtools@^4.2.2
+        - button "Copy command"
+      - generic:
+        - generic:
+          - button "Hide in this session"
+          - button "Disable entirely"
+        - button "Install Nuxt DevTools"

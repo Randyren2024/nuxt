@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc>
+  <title>nuxt</title>
+  <h1 seq="auto">Nuxt 项目产品落地页架构与数据库设计</h1>
+  <p>本文档对标 droneworld.tech 产品落地页（VF50P 与 U15），基于 Nuxt 4 + Supabase（服务端）+ nuxt-auth 技术栈，给出产品落地页页面架构、区块化数据库设计、数据流与代码骨架，并说明多产品适配方式。</p>
+
+  <h2 seq="auto">1. 页面结构（单页长滚动 + 锚点导航）</h2>
+  <p>顶部导航为锚点跳转，锚点名随产品而定：VF50P 为 Overview / Architecture / Endurance / Specs / Quote，U15 为 Overview / Autonomy / Specs / Quote；右上角有语言切换与 Request a quote CTA。</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th background-color="light-gray"><p>板块</p></th>
+        <th background-color="light-gray"><p>VF50P 内容</p></th>
+        <th background-color="light-gray"><p>U15 内容</p></th>
+        <th background-color="light-gray"><p>形式</p></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p>Header</p></td>
+        <td><p>Logo + 站点名 (Partdro)</p></td>
+        <td><p>Logo + 站点名 (Partdro)</p></td>
+        <td><p>左上角</p></td>
+      </tr>
+      <tr>
+        <td><p>Nav</p></td>
+        <td><p>Overview / Architecture / Endurance / Specs / Quote</p></td>
+        <td><p>Overview / Autonomy / Specs / Quote</p></td>
+        <td><p>顶部锚点跳转</p></td>
+      </tr>
+      <tr>
+        <td><p>CTA</p></td>
+        <td><p>Request a quote</p></td>
+        <td><p>Request a quote</p></td>
+        <td><p>右上角橙色常驻按钮</p></td>
+      </tr>
+      <tr>
+        <td><p>Hero</p></td>
+        <td><p>背景大图 + PD-VF50P 标签 + 主标题 + 副标题 + 双按钮</p></td>
+        <td><p>背景大图 + PD-U15 标签 + 主标题 + 副标题 + 双按钮</p></td>
+        <td><p>首屏</p></td>
+      </tr>
+      <tr>
+        <td><p>关键指标</p></td>
+        <td><p>MAX PAYLOAD 15kg / ENDURANCE 5h / GROUND-STATION 30km / WINGSPAN 3.8m</p></td>
+        <td><p>MAX PAYLOAD 15kg / ENDURANCE 75min / DIRECT LINK 15km / COMPATIBLE PAYLOADS 12</p></td>
+        <td><p>4 个黑底大数字卡片</p></td>
+      </tr>
+      <tr>
+        <td><p>Overview</p></td>
+        <td><p>无跑道固定翼 + 55kg/15kg/3-5h/12L 指标卡</p></td>
+        <td><p>一机多用 + 1300mm 轮距折叠 + 75min/54min/41min/31min 曲线</p></td>
+        <td><p>文字 + 图片 + 特性列表</p></td>
+      </tr>
+      <tr>
+        <td><p>特性列表</p></td>
+        <td><p>VTOL 架构（4 项： lift rotors / 复合机翼 / 汽油动力 / 下舱载荷）</p></td>
+        <td><p>四传感器云台（4 项：8K 广角 / 8K 变焦 / 激光测距 / 红外）</p></td>
+        <td><p>4 项带图标特性</p></td>
+      </tr>
+      <tr>
+        <td><p>续航/载荷曲线</p></td>
+        <td><p>3h @15kg vs 5h @10kg 对比</p></td>
+        <td><p>75/54/41/31min 四点载荷曲线</p></td>
+        <td><p>数据对比 + 小图</p></td>
+      </tr>
+      <tr>
+        <td><p>编号能力卡</p></td>
+        <td><p>飞行包线（01 五小时 / 02 30km / 03 12m/s 风 / 04 3000m 升限）</p></td>
+        <td><p>Safety（01 雷达激光 / 02 臂锁保护 / 03 IP55 / 04 FPV 相机）</p></td>
+        <td><p>4 编号卡片 + 图片</p></td>
+      </tr>
+      <tr>
+        <td><p>Applications</p></td>
+        <td><p>6 个任务场景</p></td>
+        <td><p>6 个任务场景</p></td>
+        <td><p>卡片列表</p></td>
+      </tr>
+      <tr>
+        <td><p>视频 Demo</p></td>
+        <td><p>VF50P in flight</p></td>
+        <td><p>Field demo（水采样全流程）</p></td>
+        <td><p>视频区块</p></td>
+      </tr>
+      <tr>
+        <td><p>Specifications</p></td>
+        <td><p>18 项参数表</p></td>
+        <td><p>18 项参数表</p></td>
+        <td><p>规格表</p></td>
+      </tr>
+      <tr>
+        <td><p>FAQ</p></td>
+        <td><p>8 条问答</p></td>
+        <td><p>9 条问答</p></td>
+        <td><p>列表</p></td>
+      </tr>
+      <tr>
+        <td><p>Quote</p></td>
+        <td><p>询价表单（配置下拉：机身/测绘载荷/巡检载荷/机队）</p></td>
+        <td><p>询价表单（版本下拉：Standard/Pro）</p></td>
+        <td><p>表单 + 提交按钮 + 无 JS 邮箱兜底</p></td>
+      </tr>
+      <tr>
+        <td><p>Footer</p></td>
+        <td><p>联系方式 + 探索链接 + 版权 + WhatsApp 悬浮按钮</p></td>
+        <td><p>联系方式 + 探索链接 + 版权 + WhatsApp 悬浮按钮</p></td>
+        <td><p>底部</p></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 seq="auto">2. 设计特征（对标要点）</h2>
+  <ul>
+    <li><p>单页长滚动 + 锚点导航：顶部 Nav 直接跳转页面内章节</p></li>
+    <li><p>数字化航空工业风：大量 .webp 航拍/测试图，白底深灰文字，克制配色</p></li>
+    <li><p>统计卡片贯穿全文：关键指标以大号数字独立卡片形式重复出现</p></li>
+    <li><p>编号场景卡片：Applications 与飞行包线/Safety 都用 01、02… 编号</p></li>
+    <li><p>转化导向：全页唯一商业入口是 Request a quote 表单，走询价 → 报价流程</p></li>
+    <li><p>双语/多语：顶部语言切换，路径带语言前缀</p></li>
+  </ul>
+
+  <h2 seq="auto">3. 两页结构对比（共性骨架 + 差异区块）</h2>
+  <table>
+    <thead>
+      <tr>
+        <th background-color="light-gray"><p>区块类型</th>
+        <th background-color="light-gray"><p>VF50P</th>
+        <th background-color="light-gray"><p>U15</th>
+        <th background-color="light-gray"><p>是否共性</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p>Hero + 指标卡</p></td>
+        <td><p>✅</p></td>
+        <td><p>✅</p></td>
+        <td><p>共性</p></td>
+      </tr>
+      <tr>
+        <td><p>Overview</p></td>
+        <td><p>✅</p></td>
+        <td><p>✅</p></td>
+        <td><p>共性</p></td>
+      </tr>
+      <tr>
+        <td><p>4 项特性列表</p></td>
+        <td><p>✅（架构）</p></td>
+        <td><p>✅（云台）</p></td>
+        <td><p>共性</p></td>
+      </tr>
+      <tr>
+        <td><p>续航/载荷曲线</p></td>
+        <td><p>✅</p></td>
+        <td><p>✅</p></td>
+        <td><p>共性</p></td>
+      </tr>
+      <tr>
+        <td><p>4 编号能力卡</p></td>
+        <td><p>✅（飞行包线）</p></td>
+        <td><p>✅（Safety）</p></td>
+        <td><p>共性</p></td>
+      </tr>
+      <tr>
+        <td><p>Applications 6</p></td>
+        <td><p>✅</p></td>
+        <td><p>✅</p></td>
+        <td><p>共性</p></td>
+      </tr>
+      <tr>
+        <td><p>视频 Demo</p></td>
+        <td><p>✅</p></td>
+        <td><p>✅</p></td>
+        <td><p>共性</p></td>
+      </tr>
+      <tr>
+        <td><p>Specifications 表</p></td>
+        <td><p>✅</p></td>
+        <td><p>✅</p></td>
+        <td><p>共性</p></td>
+      </tr>
+      <tr>
+        <td><p>FAQ</p></td>
+        <td><p>✅</p></td>
+        <td><p>✅</p></td>
+        <td><p>共性</p></td>
+      </tr>
+      <tr>
+        <td><p>Quote 表单</p></td>
+        <td><p>✅</p></td>
+        <td><p>✅</p></td>
+        <td><p>共性</p></td>
+      </tr>
+      <tr>
+        <td><p>Autonomy</p></td>
+        <td><p>—</p></td>
+        <td><p>✅ 5 项</p></td>
+        <td><p>U15 独有</p></td>
+      </tr>
+      <tr>
+        <td><p>Ground control</p></td>
+        <td><p>—</p></td>
+        <td><p>✅ 4 项</p></td>
+        <td><p>U15 独有</p></td>
+      </tr>
+      <tr>
+        <td><p>Payload ecosystem</p></td>
+        <td><p>—</p></td>
+        <td><p>✅ 12 载荷网格</p></td>
+        <td><p>U15 独有</p></td>
+      </tr>
+      <tr>
+        <td><p>Deployments</p></td>
+        <td><p>—</p></td>
+        <td><p>✅ 3 案例</p></td>
+        <td><p>U15 独有</p></td>
+      </tr>
+      <tr>
+        <td><p>Editions 对比</p></td>
+        <td><p>—</p></td>
+        <td><p>✅ Standard/Pro 表</p></td>
+        <td><p>U15 独有</p></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>结论：共性骨架约占 70%（9 类区块完全同构），差异是“追加区块”，不是“改结构”。</p>
+
+  <h2 seq="auto">4. 区块化内容模型（推荐）</h2>
+  <p>放弃固定列（products / product_features / pricing_plans / faqs），改用有序多态区块。每个产品按区块组合呈现，新增区块类型只需加 type 值 + 一个 Vue 组件，不改表结构。</p>
+  <pre lang="sql" caption="区块化建表 SQL"><code>-- 产品
+create table public.products (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique,
+  name text not null,
+  tagline text,
+  description text,
+  hero_image_url text,
+  cta_label text default 'Get started',
+  cta_url text default '/signup',
+  status text not null default 'draft' check (status in ('draft','published','archived')),
+  seo_title text,
+  seo_description text,
+  template text, -- 页面级布局差异，如 'vtol' / 'multirotor'
+  published_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- 有序多态区块（核心：免迁移扩展）
+create table public.product_blocks (
+  id uuid primary key default gen_random_uuid(),
+  product_id uuid not null references public.products(id) on delete cascade,
+  type text not null, -- hero | metrics | overview | feature_list | endurance_curve | numbered_cards | applications | video | spec_table | faq | quote | editions | payload_grid | deployments | rich_text
+  sort_order int not null default 0,
+  data jsonb not null default '{}'::jsonb, -- 每种 type 内部结构不同
+  is_published boolean not null default true,
+  created_at timestamptz not null default now()
+);
+create index product_blocks_product_idx on public.product_blocks(product_id, sort_order);
+
+-- 站点设置（单行）
+create table public.site_settings (
+  id uuid primary key default gen_random_uuid(),
+  site_name text not null,
+  logo_url text,
+  nav jsonb not null default '[]'::jsonb,
+  footer jsonb not null default '{}'::jsonb,
+  social_links jsonb not null default '[]'::jsonb,
+  analytics jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+
+-- 线索（落地页表单写入）
+create table public.leads (
+  id uuid primary key default gen_random_uuid(),
+  product_id uuid references public.products(id) on delete set null,
+  name text,
+  email text not null,
+  company text,
+  message text,
+  source text not null default 'landing',
+  created_at timestamptz not null default now()
+);
+create index leads_email_idx on public.leads(email, created_at desc);
+
+-- updated_at 触发器
+create or replace function public.set_updated_at() returns trigger language plpgsql as $$
+begin new.updated_at = now(); return new; end $$;
+create trigger products_updated_at before update on public.products
+for each row execute function public.set_updated_at();
+create trigger site_settings_updated_at before update on public.site_settings
+for each row execute function public.set_updated_at();
+
+-- RLS：全开但无任何策略 = 只有 secret key 可读写（与“仅服务端”一致）
+alter table public.products enable row level security;
+alter table public.product_blocks enable row level security;
+alter table public.site_settings enable row level security;
+alter table public.leads enable row level security;</code></pre>
+
+  <h2 seq="auto">5. Nuxt 4 对多产品的灵活性适配</h2>
+  <p>Nuxt 4 天然适合“一套代码、多产品、可插拔区块”：</p>
+  <table>
+    <thead>
+      <tr>
+        <th background-color="light-gray"><p>能力</th>
+        <th background-color="light-gray"><p>机制</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p>多产品同构</p></td>
+        <td><p>app/pages/products/[slug].vue 动态路由 + SSR</p></td>
+      </tr>
+      <tr>
+        <td><p>区块按需渲染</p></td>
+        <td><p>组件注册表 + &lt;component :is=&quot;registry[b.type]&quot; :block=&quot;b&quot; /&gt;</p></td>
+      </tr>
+      <tr>
+        <td><p>免迁移扩展</p></td>
+        <td><p>data jsonb + 服务端只按 type 分发，新增区块不改表结构</p></td>
+      </tr>
+      <tr>
+        <td><p>每产品 SEO</p></td>
+        <td><p>useSeoMeta 读 products.seo_*；@nuxtjs/robots / @nuxtjs/sitemap 按产品生成</p></td>
+      </tr>
+      <tr>
+        <td><p>多语言</p></td>
+        <td><p>已有 /es/ /de/ /fr/ 前缀，区块 data 内做 i18n 键</p></td>
+      </tr>
+      <tr>
+        <td><p>局部缓存</p></td>
+        <td><p>cachedEventHandler 按 slug / type 缓存</p></td>
+      </tr>
+      <tr>
+        <td><p>页面级布局差异</p></td>
+        <td><p>products.template 选不同 page 级组件，区块组件仍复用</p></td>
+      </tr>
+      <tr>
+        <td><p>预览/草稿</p></td>
+        <td><p>status=draft + 预览路由即可</p></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 seq="auto">6. 服务端读取 + 写入</h2>
+  <h3 seq="auto">6.1 读取（landing 内容）</h3>
+  <pre lang="ts" caption="server/api/content/product/[slug].ts"><code>export default cachedEventHandler(async () =&gt; {
+  const db = serverSupabase()
+  const { data: product } = await db.from('products')
+    .select('*').eq('slug', 'main').eq('status', 'published').maybeSingle()
+  if (!product) return { product: null }
+
+  const { data: blocks } = await db.from('product_blocks')
+    .select('*').eq('product_id', product.id).eq('is_published', true).order('sort_order')
+
+  return { product, blocks: blocks ?? [] }
+}, { maxAge: 300 })</code></pre>
+
+  <h3 seq="auto">6.2 写入（询价表单）</h3>
+  <pre lang="ts" caption="server/api/leads.post.ts"><code>export default defineEventHandler(async (event) =&gt; {
+  const b = await readBody(event)
+  if (!b?.email) throw createError({ statusCode: 400, statusMessage: 'email required' })
+  const { error } = await serverSupabase().from('leads').insert({
+    email: b.email, name: b.name, company: b.company, message: b.message, source: 'landing'
+  })
+  if (error) throw createError({ statusCode: 500, statusMessage: error.message })
+  return { ok: true }
+})</code></pre>
+
+  <h3 seq="auto">6.3 页面示例（按区块渲染）</h3>
+  <pre lang="vue" caption="app/pages/products/[slug].vue"><code>&lt;script setup lang="ts"&gt;
+const { data } = await useFetch('/api/content/product/[slug]')
+const blockMap = {
+  hero: 'ProductHero',
+  metrics: 'KeyMetrics',
+  overview: 'OverviewSection',
+  feature_list: 'FeatureList',
+  endurance_curve: 'EnduranceCurve',
+  numbered_cards: 'NumberedCards',
+  applications: 'Applications',
+  video: 'VideoDemo',
+  spec_table: 'SpecTable',
+  faq: 'FaqList',
+  quote: 'QuoteForm',
+  editions: 'EditionsTable',
+  payload_grid: 'PayloadGrid',
+  deployments: 'Deployments',
+  rich_text: 'RichText'
+}
+useSeoMeta({
+  title: () =&gt; data.value?.product?.seo_title,
+  description: () =&gt; data.value?.product?.seo_description
+})
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;component v-for="b in data.blocks" :key="b.id" :is="blockMap[b.type]" :block="b" /&gt;
+&lt;/template&gt;</code></pre>
+
+  <h2 seq="auto">7. 目录与落地顺序</h2>
+  <ol>
+    <li><p>修复 Supabase link：链接到新空库 hqspivkpmqtvoanmhmoq（当前 .temp/project-ref 仍是已失效的 wdvngnzazixgyhiskzkj）</p></li>
+    <li><p>重新生成类型：supabase gen types --remote --schema public，写入 shared/types/database.ts</p></li>
+    <li><p>应用区块化建表 SQL（Docker 不可用，可用本地 pg_dump 或 Supabase 控制台 SQL 编辑器）</p></li>
+    <li><p>再次生成类型，确保与新库一致</p></li>
+    <li><p>加 server 路由：server/api/content/product/[slug].ts、server/api/leads.post.ts</p></li>
+    <li><p>写页面/组件：app/pages/products/[slug].vue、app/components/products/*（按区块类型拆分组件）</p></li>
+    <li><p>插入示例产品内容（products + product_blocks），npm run build 验证</p></li>
+  </ol>
+
+  <callout emoji="💡" background-color="light-blue"><p>假设是数字/SaaS 产品；若是实体商品，需要再加 product_variants、inventory、orders 等表。区块化模型下，这些表可作为独立 block type 接入，不改动既有结构。</p></callout>
+
+  <p>当前已完成：Nuxt 4 项目已建并 build 通过；@supabase/supabase-js 已安装，server/utils/supabase.ts 已写；Supabase 远程项目 nuxt（hqspivkpmqtvoanmhmoq）已 link，类型生成正常（空库）；.env 已填 NUXT_SUPABASE_URL / NUXT_SUPABASE_SECRET_KEY；AGENTS.md 已写入。</p>
+</doc>

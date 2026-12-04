@@ -1,0 +1,328 @@
+- generic [active] [ref=f7e1]:
+  - generic [ref=f7e3]:
+    - status [ref=f7e4]: Drone cargo lourd C500 — Charge utile 240 kg | Partdro
+    - generic [ref=f7e311]:
+      - banner [ref=f7e312]:
+        - generic [ref=f7e313]:
+          - link "Partdro home" [ref=f7e314] [cursor=pointer]:
+            - /url: /
+            - img "Partdro" [ref=f7e315]
+          - generic [ref=f7e317]: C500
+          - navigation "Section navigation" [ref=f7e318]:
+            - link "Aperçu" [ref=f7e319] [cursor=pointer]:
+              - /url: "#c500-overview"
+            - link "Architecture" [ref=f7e320] [cursor=pointer]:
+              - /url: "#c500-architecture"
+            - link "Caractéristiques" [ref=f7e321] [cursor=pointer]:
+              - /url: "#c500-specs"
+            - link "Devis" [ref=f7e322] [cursor=pointer]:
+              - /url: "#c500-quote"
+          - generic [ref=f7e323]:
+            - combobox "Language" [ref=f7e324] [cursor=pointer]:
+              - option "EN"
+              - option "FR"
+              - option "DE" [selected]
+              - option "ES"
+              - option "PT"
+              - option "AR"
+            - link "Demander un devis" [ref=f7e325] [cursor=pointer]:
+              - /url: "#c500-quote"
+      - main [ref=f7e326]:
+        - generic [ref=f7e328]:
+          - img "Charge lourde, vol intelligent" [ref=f7e330]
+          - generic [ref=f7e332]:
+            - paragraph [ref=f7e333]: PD-C500 · Drone cargo lourd
+            - heading "C500 Charge lourde, vol intelligent" [level=1] [ref=f7e334]:
+              - generic [ref=f7e335]: C500
+              - generic [ref=f7e336]: Charge lourde, vol intelligent
+            - paragraph [ref=f7e337]: Le robot de vol lourd Partdro C500 transporte jusqu'à 240 kg sur un seul aéronef. La conception à quatre axes et huit hélices fournit 720 kg de poussée totale, tandis que la prise de décision autonome de bout en bout et le levage en grappe redéfinissent le transport aérien.
+            - link "Demander un devis" [ref=f7e339] [cursor=pointer]:
+              - /url: "#c500-quote"
+        - generic [ref=f7e343]:
+          - generic [ref=f7e344]:
+            - term [ref=f7e345]: Charge utile max (simple)
+            - definition [ref=f7e346]:
+              - text: "240"
+              - generic [ref=f7e347]: kg
+          - generic [ref=f7e348]:
+            - term [ref=f7e349]: Vitesse de vol max
+            - definition [ref=f7e350]:
+              - text: "90"
+              - generic [ref=f7e351]: km/h
+          - generic [ref=f7e352]:
+            - term [ref=f7e353]: Distance de vol max
+            - definition [ref=f7e354]:
+              - text: "35"
+              - generic [ref=f7e355]: km
+          - generic [ref=f7e356]:
+            - term [ref=f7e357]: Charge complète la plus rapide
+            - definition [ref=f7e358]:
+              - text: "7"
+              - generic [ref=f7e359]: min
+        - generic [ref=f7e362]:
+          - generic [ref=f7e363]:
+            - paragraph [ref=f7e364]: Drone cargo lourd
+            - heading "Conçu pour les missions de transport lourd." [level=2] [ref=f7e365]
+          - generic [ref=f7e366]:
+            - figure [ref=f7e367]:
+              - img "Conçu pour les missions de transport lourd." [ref=f7e368]
+            - paragraph [ref=f7e369]: Six raisons pour lesquelles les opérateurs choisissent le C500 pour des missions cargo que les véhicules terrestres et les grues ne peuvent pas couvrir.
+            - paragraph [ref=f7e370]: La conception à quatre axes et huit hélices fournit 720 kg de poussée totale, déplaçant des charges lourdes en toute sécurité sur des terrains et des altitudes exigeants.
+            - generic [ref=f7e371]:
+              - generic [ref=f7e372]:
+                - definition [ref=f7e373]: 720 kg
+                - term [ref=f7e374]: Poussée totale
+              - generic [ref=f7e375]:
+                - definition [ref=f7e376]: 240 kg
+                - term [ref=f7e377]: Charge utile max
+        - generic [ref=f7e380]:
+          - generic [ref=f7e381]:
+            - paragraph [ref=f7e382]: Structure stable, propulsion puissante.
+            - 'heading "Chaque partie du C500 est conçue autour d''une mission : déplacer des charges lourdes en toute sécurité sur des terrains et des altitudes exigeants." [level=2] [ref=f7e383]'
+            - paragraph [ref=f7e384]: La conception à quatre axes et huit hélices avec double redondance fournit 720 kg de poussée totale.
+          - generic [ref=f7e385]:
+            - figure [ref=f7e386]:
+              - 'img "Chaque partie du C500 est conçue autour d''une mission : déplacer des charges lourdes en toute sécurité sur des terrains et des altitudes exigeants." [ref=f7e387]'
+            - article [ref=f7e388]:
+              - generic [ref=f7e389]:
+                - generic [ref=f7e390]:
+                  - generic [ref=f7e391]: "01"
+                  - heading "Charge utile max (simple)" [level=3] [ref=f7e392]
+                - paragraph [ref=f7e393]: 240 kg
+                - paragraph [ref=f7e394]: Transporte jusqu'à 240 kg sur un seul aéronef.
+            - article [ref=f7e395]:
+              - generic [ref=f7e396]:
+                - generic [ref=f7e397]:
+                  - generic [ref=f7e398]: "02"
+                  - heading "Poussée totale" [level=3] [ref=f7e399]
+                - paragraph [ref=f7e400]: 720 kg
+                - paragraph [ref=f7e401]: Conception à quatre axes et huit hélices avec double redondance.
+            - article [ref=f7e402]:
+              - generic [ref=f7e403]:
+                - generic [ref=f7e404]:
+                  - generic [ref=f7e405]: "03"
+                  - heading "Distance de vol max" [level=3] [ref=f7e406]
+                - paragraph [ref=f7e407]: 35 km
+                - paragraph [ref=f7e408]: Transport cargo longue distance pour les sites isolés.
+            - article [ref=f7e409]:
+              - generic [ref=f7e410]:
+                - generic [ref=f7e411]:
+                  - generic [ref=f7e412]: "04"
+                  - heading "Charge complète la plus rapide" [level=3] [ref=f7e413]
+                - paragraph [ref=f7e414]: 7 min
+                - paragraph [ref=f7e415]: La charge ultra-rapide 5.5C vous remet rapidement en vol.
+        - generic [ref=f7e418]:
+          - generic [ref=f7e419]:
+            - paragraph [ref=f7e420]: Conçu pour les missions de transport lourd.
+            - heading "Six raisons pour lesquelles les opérateurs choisissent le C500" [level=2] [ref=f7e421]
+            - paragraph [ref=f7e422]: Des missions cargo que les véhicules terrestres et les grues ne peuvent pas couvrir.
+          - list [ref=f7e423]:
+            - listitem [ref=f7e424]:
+              - generic [ref=f7e425]:
+                - generic [ref=f7e426]: "01"
+                - heading "Charge utile max (simple)" [level=3] [ref=f7e427]
+                - paragraph [ref=f7e428]: 240 kg par aéronef.
+            - listitem [ref=f7e429]:
+              - generic [ref=f7e430]:
+                - generic [ref=f7e431]: "02"
+                - heading "Poussée totale" [level=3] [ref=f7e432]
+                - paragraph [ref=f7e433]: 720 kg de poussée à quatre axes.
+            - listitem [ref=f7e434]:
+              - generic [ref=f7e435]:
+                - generic [ref=f7e436]: "03"
+                - heading "Distance de vol max" [level=3] [ref=f7e437]
+                - paragraph [ref=f7e438]: Portée de 35 km.
+            - listitem [ref=f7e439]:
+              - generic [ref=f7e440]:
+                - generic [ref=f7e441]: "04"
+                - heading "Vitesse de vol max" [level=3] [ref=f7e442]
+                - paragraph [ref=f7e443]: 90 km/h.
+            - listitem [ref=f7e444]:
+              - generic [ref=f7e445]:
+                - generic [ref=f7e446]: "05"
+                - heading "Charge complète la plus rapide" [level=3] [ref=f7e447]
+                - paragraph [ref=f7e448]: 7 minutes.
+            - listitem [ref=f7e449]:
+              - generic [ref=f7e450]:
+                - generic [ref=f7e451]: "06"
+                - heading "Indice de protection" [level=3] [ref=f7e452]
+                - paragraph [ref=f7e453]: Indice IP55.
+        - generic [ref=f7e456]:
+          - generic [ref=f7e457]:
+            - paragraph [ref=f7e458]: Conçu pour les missions de transport lourd.
+            - heading "Où le C500 part au travail" [level=2] [ref=f7e459]
+            - paragraph [ref=f7e460]: Des missions récurrentes où la portée du cargo lourd surpasse le transport terrestre.
+          - generic [ref=f7e461]:
+            - article [ref=f7e462]:
+              - img "Transport de panneaux solaires" [ref=f7e463]
+              - text: "01"
+              - heading "Transport de panneaux solaires" [level=3] [ref=f7e464]
+              - paragraph [ref=f7e465]: Faites voler panneaux et équipements directement sur des pentes de montagne inaccessibles aux véhicules.
+            - article [ref=f7e466]:
+              - img "Transport de bois" [ref=f7e467]
+              - text: "02"
+              - heading "Transport de bois" [level=3] [ref=f7e468]
+              - paragraph [ref=f7e469]: Sortez les grumes de terrains forestiers escarpés sans ouvrir de nouvelles routes.
+            - article [ref=f7e470]:
+              - img "Acier et construction" [ref=f7e471]
+              - text: "03"
+              - heading "Acier et construction" [level=3] [ref=f7e472]
+              - paragraph [ref=f7e473]: Déplacez poutres et matériaux avec un levage précis.
+            - article [ref=f7e474]:
+              - img "Fournitures d'urgence" [ref=f7e475]
+              - text: "04"
+              - heading "Fournitures d'urgence" [level=3] [ref=f7e476]
+              - paragraph [ref=f7e477]: Livrez du fret de secours dans des zones coupées en quelques minutes après le décollage.
+        - generic [ref=f7e480]:
+          - generic [ref=f7e481]:
+            - img "Le C500 en vol" [ref=f7e482]
+            - generic [ref=f7e484]:
+              - paragraph [ref=f7e485]: Démonstration en vol
+              - heading "Le C500 en vol" [level=2] [ref=f7e486]
+              - paragraph [ref=f7e487]: Images du décollage, de la transition et du levage en grappe du C500.
+              - button "Lire la démo" [ref=f7e488] [cursor=pointer]
+          - paragraph [ref=f7e490]: Décollage lourd et démonstration de levage en grappe
+        - generic [ref=f7e493]:
+          - generic [ref=f7e494]:
+            - paragraph [ref=f7e495]: Spécifications
+            - heading "Spécifications du drone cargo lourd C500" [level=2] [ref=f7e496]
+          - generic [ref=f7e497]:
+            - generic [ref=f7e498]:
+              - term [ref=f7e499]: Type d'aéronef
+              - definition [ref=f7e500]: UAV cargo lourd à quatre axes et huit hélices
+            - generic [ref=f7e501]:
+              - term [ref=f7e502]: Charge utile maximale
+              - definition [ref=f7e503]: 240 kg
+            - generic [ref=f7e504]:
+              - term [ref=f7e505]: Poids à vide (hors batteries)
+              - definition [ref=f7e506]: 120 kg
+            - generic [ref=f7e507]:
+              - term [ref=f7e508]: Configuration de puissance
+              - definition [ref=f7e509]: Quatre axes et huit hélices, double redondance
+            - generic [ref=f7e510]:
+              - term [ref=f7e511]: Hélices
+              - definition [ref=f7e512]: 73 pouces en fibre de carbone repliables
+            - generic [ref=f7e513]:
+              - term [ref=f7e514]: Poussée totale
+              - definition [ref=f7e515]: 720 kg
+            - generic [ref=f7e516]:
+              - term [ref=f7e517]: Vitesse de vol max
+              - definition [ref=f7e518]: 90 km/h
+            - generic [ref=f7e519]:
+              - term [ref=f7e520]: Résistance au vent
+              - definition [ref=f7e521]: Niveau 6
+            - generic [ref=f7e522]:
+              - term [ref=f7e523]: Indice de protection
+              - definition [ref=f7e524]: IP55
+            - generic [ref=f7e525]:
+              - term [ref=f7e526]: Température de fonctionnement
+              - definition [ref=f7e527]: "-20 °C à 50 °C"
+            - generic [ref=f7e528]:
+              - term [ref=f7e529]: Configuration batterie
+              - definition [ref=f7e530]: 50 Ah CTB ultra-rapide, modes double/quadruple
+            - generic [ref=f7e531]:
+              - term [ref=f7e532]: Performance de charge
+              - definition [ref=f7e533]: 5.5C ultra-rapide, 7 min pleine charge
+            - generic [ref=f7e534]:
+              - term [ref=f7e535]: Distance de vol max
+              - definition [ref=f7e536]: 35 km
+            - generic [ref=f7e537]:
+              - term [ref=f7e538]: Système de perception
+              - definition [ref=f7e539]: Vision à neuf yeux + LiDAR 920k points + double radar mmWave
+            - generic [ref=f7e540]:
+              - term [ref=f7e541]: Portée de détection
+              - definition [ref=f7e542]: 150 m
+            - generic [ref=f7e543]:
+              - term [ref=f7e544]: Transmission d'image
+              - definition [ref=f7e545]: Jusqu'à 30 km 4G+
+            - generic [ref=f7e546]:
+              - term [ref=f7e547]: Levage en grappe
+              - definition [ref=f7e548]: 400 kg (double) / 720 kg (quadruple)
+            - generic [ref=f7e549]:
+              - term [ref=f7e550]: Plafond opérationnel
+              - definition [ref=f7e551]: 6 000 m
+            - generic [ref=f7e552]:
+              - term [ref=f7e553]: Caméra FPV
+              - definition [ref=f7e554]: 4K
+            - generic [ref=f7e555]:
+              - term [ref=f7e556]: Autonomie de vol
+              - definition [ref=f7e557]: Réseau neuronal de bout en bout
+        - generic [ref=f7e560]:
+          - generic [ref=f7e561]:
+            - paragraph [ref=f7e562]: Prêt à le voir voler ?
+            - heading "Échangez avec notre équipe sur les démos, les prix et le déploiement pour vos itinéraires et sites de transport." [level=2] [ref=f7e563]
+            - paragraph [ref=f7e564]: Le prix du C500 dépend de l'adéquation de la charge utile, de la configuration de la station sol, de la destination et du périmètre de support. Dites-nous ce que l'aéronef doit faire et notre équipe vous retournera une offre sur mesure.
+            - list [ref=f7e565]:
+              - listitem [ref=f7e566]: Aéronef, station sol et radiocommande adaptés à votre mission
+              - listitem [ref=f7e567]: Tarifs régionaux, délais et livraison
+              - listitem [ref=f7e568]: Assistance pour l'intégration de charge utile, la formation et l'après-vente
+          - generic [ref=f7e569]:
+            - generic [ref=f7e570]:
+              - generic [ref=f7e571]: Nom complet
+              - textbox "Nom complet" [ref=f7e572]:
+                - /placeholder: Jean Dupont
+            - generic [ref=f7e573]:
+              - generic [ref=f7e574]: E-mail professionnel
+              - textbox "E-mail professionnel" [ref=f7e575]:
+                - /placeholder: jean@entreprise.com
+            - generic [ref=f7e576]:
+              - generic [ref=f7e577]: Téléphone / WhatsApp (facultatif)
+              - textbox "Téléphone / WhatsApp (facultatif)" [ref=f7e578]:
+                - /placeholder: +33 6 00 00 00 00
+            - generic [ref=f7e579]:
+              - generic [ref=f7e580]: Entreprise
+              - textbox "Entreprise" [ref=f7e581]
+            - generic [ref=f7e582]:
+              - generic [ref=f7e583]: Pays / région
+              - textbox "Pays / région" [ref=f7e584]
+            - generic [ref=f7e585]:
+              - generic [ref=f7e586]: Édition souhaitée
+              - combobox "Édition souhaitée" [ref=f7e587]:
+                - option "Sélectionnez une édition" [disabled] [selected]
+                - option "Airframe et intégration"
+                - option "Charge utile topographie et cartographie"
+                - option "Charge utile inspection"
+                - option "Demande de flotte ou de programme"
+            - generic [ref=f7e588]:
+              - generic [ref=f7e589]: Message
+              - textbox "Message" [ref=f7e590]:
+                - /placeholder: Profil de mission, charge utile, conditions du site, calendrier…
+            - generic [aria-hidden] [ref=f7e591]:
+              - text: Website
+              - textbox [ref=f7e592]
+            - generic [ref=f7e593]:
+              - button "Demander un devis" [ref=f7e594] [cursor=pointer]
+              - paragraph [ref=f7e595]: Nous utilisons ces informations uniquement pour répondre à cette demande.
+      - contentinfo [ref=f7e596]:
+        - generic [ref=f7e597]:
+          - list [ref=f7e598]:
+            - listitem [ref=f7e599]:
+              - generic [ref=f7e600]: "*"
+              - text: Vérifiez, confirmez et respectez strictement les lois et réglementations locales avant de voler.
+            - listitem [ref=f7e601]:
+              - generic [ref=f7e602]: "**"
+              - text: Les images de vol de cette page ont été capturées sur un site d'essai. L'apparence du produit est soumise à la configuration livrée.
+            - listitem [ref=f7e603]:
+              - generic [ref=f7e604]: "***"
+              - text: Les valeurs d'autonomie, de vitesse et de portée sont des valeurs publiées par le fabricant ; confirmez la configuration finale avec Partdro avant de planifier une mission.
+          - generic [ref=f7e605]:
+            - img "Partdro" [ref=f7e607]
+            - paragraph [ref=f7e608]: Drone cargo lourd C500 · Caractéristiques susceptibles de changer sans préavis.
+            - link "info@droneworld.tech" [ref=f7e609] [cursor=pointer]:
+              - /url: mailto:info@droneworld.tech
+    - link "Chat with Partdro on WhatsApp" [ref=f7e304] [cursor=pointer]:
+      - /url: https://wa.me/8616788684420?text=Hi%20Partdro%2C%20I%20would%20like%20a%20quote.
+      - generic [ref=f7e307]: WhatsApp
+  - generic [ref=f7e308]:
+    - button "Nuxt DevTools" [ref=f7e309] [cursor=pointer]
+    - dialog:
+      - generic: Nuxt DevTools
+      - paragraph: "Nuxt DevTools enables development features in your project. Install it with:"
+      - generic:
+        - code: npm i -D @nuxt/devtools@^4.2.2
+        - button "Copy command"
+      - generic:
+        - generic:
+          - button "Hide in this session"
+          - button "Disable entirely"
+        - button "Install Nuxt DevTools"

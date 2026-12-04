@@ -1,0 +1,146 @@
+<title>nuxt 落地页多语种与 SEO 实施计划</title>
+
+<p>本计划面向本仓库（Nuxt 4.7 单应用）的落地页，目标是在现有区块化内容模型上增加多语种能力与完整 SEO 能力。语言范围：英语、法语、德语、西班牙语、葡萄牙语、阿拉伯语。</p>
+
+<h1 seq="auto">目标与范围</h1>
+<ul>
+<li>为落地页与产品页提供 6 种语言的独立可索引 URL。</li>
+<li>内容（产品文案）按语言存储，前端组件保持读取 data jsonb 的方式不变。</li>
+<li>补齐 canonical、hreflang、sitemap、robots、结构化数据等 SEO 基础设施。</li>
+<li>阿拉伯语需按 RTL（从右到左）布局处理。</li>
+</ul>
+
+<h1 seq="auto">现状评估</h1>
+<table>
+<thead>
+<tr><th background-color="light-gray"><p>维度</p></th><th background-color="light-gray"><p>现状</p></th></tr>
+</thead>
+<tbody>
+<tr><td><p>框架</p></td><td><p>Nuxt 4.7，srcDir 为 app/，内容全部存数据库（products 与 product_blocks 的 data jsonb）。</p></td></tr>
+<tr><td><p>多语种</p></td><td><p>未安装 @nuxtjs/i18n。ProductNav 中的 EN 为写死标签，组件内文案为硬编码英文兜底。</p></td></tr>
+<tr><td><p>SEO 模块</p></td><td><p>@nuxtjs/robots 与 @nuxtjs/sitemap 已安装，但 nuxt.config.ts 未做任何配置；缺少 siteUrl。</p></td></tr>
+<tr><td><p>Meta</p></td><td><p>products/[slug].vue 已用 useSeoMeta，但无 canonical、无 hreflang、无 OG 绝对地址、无 JSON-LD。</p></td></tr>
+<tr><td><p>URL</p></td><td><p>/products/[slug] 无 locale 前缀；app.vue 未控制 html lang。</p></td></tr>
+<tr><td><p>线索</p></td><td><p>leads 表无 locale 列，无法区分线索语言。</p></td></tr>
+<tr><td><p>锚点</p></td><td><p>锚点 id 为 slug 加 section，与语言无关，可保留。</p></td></tr>
+</tbody>
+</table>
+
+<h1 seq="auto">三个关键决策</h1>
+
+<h2 seq="auto">决策一：URL 策略</h2>
+<p>采用 prefix_except_default：默认语言 en 不带前缀，其余语言带语言前缀。</p>
+<ul>
+<li>英语（默认）：/products/vf50p</li>
+<li>德语：/de/products/vf50p</li>
+<li>法语：/fr/products/vf50p</li>
+<li>西班牙语：/es/products/vf50p</li>
+<li>葡萄牙语：/pt/products/vf50p</li>
+<li>阿拉伯语：/ar/products/vf50p</li>
+</ul>
+<p>优点：默认语言 URL 干净，其余语言拥有独立可索引 URL，并自动生成 hreflang 互链，是 SEO 最优解。</p>
+
+<h2 seq="auto">决策二：内容多语种模型</h2>
+<p>推荐方案 A：按 locale 分行。products 与 product_blocks 各增加 locale 列，每种语言存一套行；API 按 locale 过滤，缺失时回退到 en。前端组件无需改动，仍读取 data jsonb。</p>
+<whiteboard type="mermaid">
+flowchart LR
+  A[products 表 增加 locale 列] --&gt; B[product_blocks 表 增加 locale 列]
+  B --&gt; C[API 请求 带 locale 参数]
+  C --&gt; D{存在该 locale 的区块?}
+  D --&gt;|是| E[返回本地化 blocks]
+  D --&gt;|否| F[回退到 en]
+</whiteboard>
+<p>备选方案 B：在 data 内嵌套每种语言的对象，组件需全部改造，复杂度高。备选方案 C：只翻译界面框架、正文机翻，最省事但 SEO 差，不推荐。</p>
+
+<h2 seq="auto">决策三：slug 是否本地化</h2>
+<p>先各语言共用同一 slug，通过 hreflang 互链同 slug 的不同语言前缀；后续再增强为每语言独立 slug 以进一步提升 SEO。</p>
+
+<h1 seq="auto">语言范围与书写方向</h1>
+<table>
+<thead>
+<tr><th background-color="light-gray"><p>语言</p></th><th background-color="light-gray"><p>locale 代码</p></th><th background-color="light-gray"><p>html lang</p></th><th background-color="light-gray"><p>书写方向</p></th></tr>
+</thead>
+<tbody>
+<tr><td><p>英语</p></td><td><p>en</p></td><td><p>en</p></td><td><p>LTR</p></td></tr>
+<tr><td><p>法语</p></td><td><p>fr</p></td><td><p>fr</p></td><td><p>LTR</p></td></tr>
+<tr><td><p>德语</p></td><td><p>de</p></td><td><p>de</p></td><td><p>LTR</p></td></tr>
+<tr><td><p>西班牙语</p></td><td><p>es</p></td><td><p>es</p></td><td><p>LTR</p></td></tr>
+<tr><td><p>葡萄牙语</p></td><td><p>pt</p></td><td><p>pt</p></td><td><p>LTR</p></td></tr>
+<tr><td><p>阿拉伯语</p></td><td><p>ar</p></td><td><p>ar</p></td><td><p>RTL</p></td></tr>
+</tbody>
+</table>
+<callout emoji="⚠️" background-color="light-orange" border-color="orange">
+<p>阿拉伯语为 RTL：需设置 html dir=rtl，并为布局中的方向性间距、图标与箭头做镜像处理；i18n 的 htmlAttrs 需同时输出 lang 与 dir。</p>
+</callout>
+
+<h1 seq="auto">分阶段实施计划</h1>
+
+<h2 seq="auto">阶段零：依赖与配置</h2>
+<ol>
+<li>安装 @nuxtjs/i18n，并用 npm run build 验证。</li>
+<li>nuxt.config.ts 的 modules 加入 @nuxtjs/i18n。</li>
+<li>配置 i18n：strategy 为 prefix_except_default，defaultLocale 为 en，locales 覆盖 en、fr、de、es、pt、ar，detectBrowserLanguage 用 cookie 持久化。</li>
+<li>配置 sitemap 与 robots：补充 siteUrl，建议走 runtimeConfig.public.siteUrl 并读取环境变量 NUXT_PUBLIC_SITE_URL。</li>
+<li>.env.example 补充 NUXT_PUBLIC_SITE_URL。</li>
+</ol>
+
+<h2 seq="auto">阶段一：数据库</h2>
+<p>新增 migration，在 Supabase 控制台 SQL 编辑器执行（本地无 Docker，db push 不可用）：</p>
+<pre lang="sql" caption="locale 列与唯一性调整"><code>alter table public.products add column locale text not null default 'en';
+alter table public.product_blocks add column locale text not null default 'en';
+alter table public.leads add column locale text not null default 'en';
+alter table public.products drop constraint products_slug_key;
+alter table public.products add unique (slug, locale);
+create index product_blocks_locale_idx on public.product_blocks(product_id, locale, sort_order);</code></pre>
+<ol>
+<li>执行 supabase gen types --remote 重新生成 shared/types/database.ts，不要手改该文件。</li>
+<li>用 secret key 走 REST 为其余 5 种语言各插入一套 products 与 product_blocks 行。</li>
+</ol>
+
+<h2 seq="auto">阶段二：服务端</h2>
+<ol>
+<li>server/api/content/product/[slug].ts：读取 locale 查询参数并过滤，无结果时回退 en；cachedEventHandler 的缓存 key 需包含 locale。</li>
+<li>server/api/content/products.ts：接受 locale 参数并过滤。</li>
+<li>server/api/leads.post.ts：写入 locale，取自 body 或 Accept-Language。</li>
+</ol>
+
+<h2 seq="auto">阶段三：前端 i18n 接入</h2>
+<ol>
+<li>新建 app/locales 下的 en.json 与其余 5 种语言词条，存放界面框架文案：导航锚点、Request a quote、表单字段与占位与成功失败提示、404 文案、ProductNotes 标题。</li>
+<li>改造组件，把硬编码英文替换为 t 调用：ProductNav（含把 EN 标签换成语言切换器）、QuoteForm、products/[slug].vue 的 navAnchors 与空状态、ProductNotes。</li>
+<li>products/[slug].vue：useFetch 的 URL 带 locale 参数；useSeoMeta 补 canonical、og:url、og:image 绝对地址。</li>
+<li>新增 app/components/LanguageSwitcher.vue：用 useSwitchLocalePath 切换并保持当前页。</li>
+<li>app.vue：用 useHead 设置 html 的 lang 与 dir，确认 i18n 的 htmlAttrs 生效。</li>
+</ol>
+
+<h2 seq="auto">阶段四：SEO 收尾</h2>
+<ol>
+<li>hreflang：用 useLocaleHead 自动输出 canonical、hreflang 与 og:locale。</li>
+<li>结构化数据：新增 composable，产品页输出 Product schema，首页输出 Organization 与 WebSite schema。</li>
+<li>sitemap：配置 sources 从 /api/content/products 动态生成，包含全部语言变体。</li>
+<li>robots：配置 siteUrl、允许规则并指向 sitemap。</li>
+<li>每页 seo_title 与 seo_description 按语言存储，products 已按 locale 分行，天然支持。</li>
+</ol>
+
+<h2 seq="auto">阶段五：验证</h2>
+<ol>
+<li>运行 npm run build，这是本项目唯一的类型生成与构建验证手段。</li>
+<li>检查 SSR 输出：html lang 与 dir、canonical、hreflang、JSON-LD、sitemap.xml、robots.txt。</li>
+<li>浏览器几何扫描各语言页面无空白，app.vue 必须保留 NuxtPage。</li>
+</ol>
+
+<h1 seq="auto">改动文件清单</h1>
+<table>
+<thead>
+<tr><th background-color="light-gray"><p>类型</p></th><th background-color="light-gray"><p>文件</p></th></tr>
+</thead>
+<tbody>
+<tr><td><p>配置</p></td><td><p>nuxt.config.ts、.env.example</p></td></tr>
+<tr><td><p>新增</p></td><td><p>app/locales 下 6 个语言词条、LanguageSwitcher.vue、结构化数据 composable、新 migration</p></td></tr>
+<tr><td><p>改造</p></td><td><p>server/api/content/product/[slug].ts、products.ts、leads.post.ts、products/[slug].vue、ProductNav.vue、QuoteForm.vue、ProductNotes.vue 及各区块组件的硬编码兜底文案</p></td></tr>
+<tr><td><p>生成</p></td><td><p>shared/types/database.ts，禁止手改</p></td></tr>
+</tbody>
+</table>
+
+<h1 seq="auto">待确认</h1>
+<p>决策二的内容模型直接决定后端与组件改动量：采用方案 A（按 locale 分行，SEO 最佳）还是先用方案 C（只翻界面、正文机翻，快速上线）。确认后可将对应阶段展开为逐文件的可执行改动清单。</p>

@@ -1,0 +1,72 @@
+<h1 seq="auto">实施进度（2026-12-03）</h1>
+<callout emoji="✅" background-color="light-green" border-color="green">
+<p>落地页多语种与 SEO 已全部落地，npm run build 通过，并经浏览器实机验证。</p>
+</callout>
+
+<h2 seq="auto">一、已完成工作</h2>
+<h3 seq="auto">1. 数据库迁移（Supabase，已应用）</h3>
+<ul>
+<li>products、product_blocks、leads 三表新增 locale 列（默认 en）。</li>
+<li>products 新增 unique(slug, locale)，约束名 products_slug_locale_key。</li>
+<li>product_blocks 新增索引 product_blocks_locale_idx(product_id, locale, sort_order)。</li>
+<li>已重新生成 shared/types/database.ts（未手动编辑）。</li>
+<li>fr/de/es/pt/ar 各插入了一套 products 与 product_blocks（每语言 3 产品 / 36 区块，c500 为 37 因含新增 FAQ）。</li>
+</ul>
+
+<h3 seq="auto">2. 前端与配置</h3>
+<ul>
+<li>安装 @nuxtjs/i18n@10.8.0，nuxt.config.ts 配置 6 语言 prefix_except_default（en 无前缀，ar 为 RTL）、baseUrl、sitemap/robots siteUrl。</li>
+<li>新增 app/locales 下 en/fr/de/es/pt/ar 六语言词条（导航、报价表单、ProductNotes、空状态等）。</li>
+<li>新增 LanguageSwitcher 组件；ProductNav 由静态 "EN" 换为语言切换器。</li>
+<li>app.vue 接入 useLocaleHead，输出 html lang 与 dir（阿菜语 dir="rtl"）。</li>
+</ul>
+
+<h3 seq="auto">3. 服务端</h3>
+<ul>
+<li>server/api/content/product/[slug].ts：按 locale 过滤，缺失时回退 en；缓存 key 含 locale。</li>
+<li>server/api/content/products.ts：按 locale 过滤。</li>
+<li>server/api/content/sitemap-urls.ts：新增，按语言输出全部产品 URL（含 hreflang 变体）。</li>
+<li>server/api/leads.post.ts：写入 locale（body 或 Accept-Language）。</li>
+</ul>
+
+<h3 seq="auto">4. 页面与 SEO</h3>
+<ul>
+<li>products/[slug].vue：useFetch 带 locale；useSeoMeta 补 canonical/og:url/og:image 绝对地址；useLocaleHead 输出 canonical/hreflang/og:locale；新增 JSON-LD Product。</li>
+<li>index.vue：按 locale 取产品列表；新增 JSON-LD Organization + WebSite。</li>
+<li>QuoteForm：UI 文案 t() 化，提交携带 locale。</li>
+<li>ProductNav / ProductNotes：硬编码英文换为 t()。</li>
+</ul>
+
+<h3 seq="auto">5. 上线迁移（www.droneworld.tech）</h3>
+<ul>
+<li>nuxt.config.ts 新增 routeRules（301），按语言前缀展开（'' /fr /de /es /pt /ar）。</li>
+<li>核心 3 页：c500-partdro-eavision / c500-delivery-drone → /products/c500；u15-multi-mission-drone → /products/u15；vf50p-long-endurance-vtol-uav → /products/vf50p。</li>
+<li>其余约 43 个旧站产品页 → /products（选项 A：只迁移 3 核心页，其余保留旧站并 301）。</li>
+<li>实测：301 在默认与 /de/ 均正确返回 location。</li>
+</ul>
+
+<h3 seq="auto">6. 关键词趋势与页面优化（Google Ads / GSC / Ahrefs / Semrush / Firecrawl）</h3>
+<ul>
+<li>C500：heavy lift drone（800/月, KD4）、heavy cargo drone（+44.4%）、drone that can lift 100 kg（+130%）、cheap heavy lift drone（+109%）。</li>
+<li>U15：drone roof inspection（2900/月, +6.5%）、wind turbine drone inspection（KD2, +63.1%）、drone inspection power lines（KD0）、drone surveys near me（+297.9%）。</li>
+<li>VF50P：vtol drone（14800/月, +22.3%）、fixed wing vtol（+45.3%）、vtol drone price（KD0, +164.4%）。</li>
+<li>已把高机会词同步到三产品的 seo_title/seo_description（6 语言）、hero 标题、FAQ 问答（C500/U15/VF50P 各新增 4 条，全 6 语言同步）。</li>
+</ul>
+
+<h2 seq="auto">二、验证结果</h2>
+<ul>
+<li>npm run build：通过（仅既有非阻塞警告 css.devSourcemap、nuxt-auth INEFFECTIVE_DYNAMIC_IMPORT）。</li>
+<li>/products/c500：lang="en-US"，canonical/hreflang/JSON-LD 正常，标题 "Heavy-Lift Cargo Drone C500 — 240 kg Payload, 720 kg Thrust | Partdro"，FAQ 渲染。</li>
+<li>/de/products/c500：lang="de-DE" dir="ltr"，标题 "C500 Schwerlast-Cargo-Drohne — 240 kg Nutzlast | Partdro"，UI 为德语。</li>
+<li>/ar/products/c500：lang="ar" dir="rtl"，UI 为阿拉伯语。</li>
+<li>/sitemap_index.xml：按 6 语言拆分，每语言含全部产品 URL 与 hreflang。</li>
+<li>301 重定向：c500-partdro-eavision → /products/c500（默认与 /de/ 均 301）。</li>
+</ul>
+
+<h2 seq="auto">三、后续待办</h2>
+<ol>
+<li>如需整站置换（而非仅 3 核心页），需把剩余约 43 产品页及 solutions/news 迁入新应用，再全站切换。</li>
+<li>生产环境配置 NUXT_PUBLIC_SITE_URL，使 sitemap/robots/canonical 使用正式域名。</li>
+<li>按需按语言进一步丰富产品本文（hero/tagline 等已同步，详细段落可继续本地化）。</li>
+<li>上线后提交新 sitemap，通过 GSC URL Inspection 确认索引，每周跟踪高机会词位置与 CTR。</li>
+</ol>

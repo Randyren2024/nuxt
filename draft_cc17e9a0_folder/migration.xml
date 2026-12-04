@@ -1,0 +1,58 @@
+<h1 seq="auto">上线迁移与深度优化（www.droneworld.tech）</h1>
+<callout emoji="⚠️" background-color="light-orange" border-color="orange">
+<p>关键前提：线上站点目前是另一套 Nuxt 应用（sitemap v9.3.0，4 语言 en/de/es/fr），包含约 50 个产品页、solutions、news 等；而本地新应用只有 3 个产品（c500 / u15 / vf50p）。直接切换会造成大量已索引页面 404、排名与展示下滑。必须先做 URL 清单与 301 映射，再决定是「全量迁移」还是「部分替换 + 保留旧页」。</p>
+</callout>
+
+<h2 seq="auto">一、线上 URL 清单（en-US，共 58 条）</h2>
+<p>首页 /、about、cases、contact、documents、news、products、news 下 2 篇、solutions 下 3 个（facade-cleaning、heavy-lift-logistics、solar-panel-cleaning），以及约 45 个产品页（c15、c500-delivery-drone、c500-partdro-eavision、d10、d15r、d50r、d60、d900、d1200、d2000、feima-d20、feima-v10、fimi-x8 系列、fp800、hexacopter f1200/f1800/f1800pro/f2000、jolidar-120、ly-150pro、p39、quadcopter-d1800、sl80、slam100、t900、ts-a8/a12/x12、txc-3k、u15-multi-mission-drone、vertex-c80、vf50p-long-endurance-vtol-uav、y160、yp800、zmd200、ztx65/ztx260、zv150p、zy-e4、zy-gz140 等）。</p>
+
+<h2 seq="auto">二、301 映射（新站已有对应页）</h2>
+<table>
+<thead>
+<tr><th background-color="light-gray"><p>线上 URL</p></th><th background-color="light-gray"><p>新站目标</p></th><th background-color="light-gray"><p>动作</p></th></tr>
+</thead>
+<tbody>
+<tr><td><p>/products/c500-partdro-eavision</p></td><td><p>/products/c500</p></td><td><p>301（当前最佳排名页，8 点击/位置 6.4）</p></td></tr>
+<tr><td><p>/products/c500-delivery-drone</p></td><td><p>/products/c500</p></td><td><p>301（110 展示/位置 43，合并权重）</p></td></tr>
+<tr><td><p>/products/u15-multi-mission-drone</p></td><td><p>/products/u15</p></td><td><p>301</p></td></tr>
+<tr><td><p>/products/vf50p-long-endurance-vtol-uav</p></td><td><p>/products/vf50p</p></td><td><p>301</p></td></tr>
+<tr><td><p>/</p></td><td><p>/</p></td><td><p>保留</p></td></tr>
+<tr><td><p>/products</p></td><td><p>/（或新建产品列表页）</p></td><td><p>301 或补页</p></td></tr>
+<tr><td><p>/about、/cases、/contact、/documents、/news、/news/*</p></td><td><p>待定</p></td><td><p>保留旧站或迁移</p></td></tr>
+<tr><td><p>/solutions/*</p></td><td><p>待定</p></td><td><p>保留或迁移（heavy-lift-logistics 有排名）</p></td></tr>
+<tr><td><p>其余约 45 个产品页</p></td><td><p>待定</p></td><td><p>保留旧站，或 301 到 /products</p></td></tr>
+</tbody>
+</table>
+<callout emoji="📌" background-color="light-blue" border-color="blue">
+<p>决策点：新应用仅覆盖 3 个产品。若目标是「整站替换」，需先把其余页面迁入新应用；若只做「3 款重点产品页升级」，则其余页面保留在旧站，并对 3 个旧产品页做 301。两种路径都要求：旧 URL 保持可访问直到 301 生效，且 sitemap 只提交新站真实存在的 URL。</p>
+</callout>
+
+<h2 seq="auto">三、关键词趋势（Google Ads 12 个月 + Ahrefs 难度）</h2>
+<table>
+<thead>
+<tr><th background-color="light-gray"><p>产品</p></th><th background-color="light-gray"><p>高机会词（低难度/高趋势）</p></th><th background-color="light-gray"><p>趋势</p></th></tr>
+</thead>
+<tbody>
+<tr><td><p>C500</p></td><td><p>heavy lift drone（800/月, KD4）、lifting drone、heavy cargo drone、drone that can lift 100 kg、cheap heavy lift drone、heavy drone price</p></td><td><p>+10.6% / +30.4% / +44.4% / +130% / +109% / +52.9%</p></td></tr>
+<tr><td><p>U15</p></td><td><p>wind turbine drone inspection（KD2）、aerial inspection drone（KD1）、drone inspection power lines（KD0）、drone visual inspection、drone inspection services near me、drone surveys near me、best drone for roof inspections</p></td><td><p>+63.1% / — / — / — / — / +297.9% / +22.6%</p></td></tr>
+<tr><td><p>VF50P</p></td><td><p>vtol drone（14800/月）、fixed wing vtol、vtol drone price（KD0）、vtol drone for sale、long range vtol drone、vtol surveillance drone</p></td><td><p>+22.3% / +45.3% / +164.4% / +31% / — / +27.8%</p></td></tr>
+</tbody>
+</table>
+
+<h2 seq="auto">四、页面深度优化（映射现有区块）</h2>
+<ul>
+<li>C500：Hero/Title 用「Heavy-Lift Cargo Drone」并前置 240 kg / 720 kg；FAQ 覆盖价格与「能吊 100 kg」类问句；规格区补 payload/MTOW/thrust 结构化行；内链到 heavy-lift-logistics。</li>
+<li>U15：把 inspection / roof / wind turbine / power line 做成含关键词的 H2 应用块；FAQ 覆盖 best drone for roof inspections、drone visual inspection；补「服务/near me」承接。</li>
+<li>VF50P：H1/Title 用 VTOL Drone / Fixed-Wing VTOL；H2 用 hybrid vtol、long range vtol；FAQ 覆盖 vtol drone price、vtol drone for sale、how vtol works；规格强调 5 h / 15 kg / 30 km。</li>
+</ul>
+
+<h2 seq="auto">五、上线后 GSC 验证闭环</h2>
+<ol>
+<li>切换后提交新 sitemap（/sitemap_index.xml），对 3 页做 URL Inspection 确认索引。</li>
+<li>每周按 query+page 拉 GSC，跟踪上表高机会词与「位置 8–20」的临门词。</li>
+<li>对进入 8–20 位的词强化对应 H2/FAQ 与内链；CTR 低于 2% 且位置小于 10 的页改 Title/Meta。</li>
+<li>按语言/国家维度分别跟踪（新站 6 语言 hreflang 已就绪）。</li>
+</ol>
+
+<h2 seq="auto">六、成本与工具</h2>
+<p>Google Ads Keyword Ideas、GSC 免费；Ahrefs/Semrush instant 本批约 0.85 美元（Composio 钱包）；Firecrawl 搜索 6 credits。完整可复现流程见项目 Skill：nuxt-live-migration-seo。</p>

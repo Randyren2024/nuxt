@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "overview": "Aperçu",
+    "architecture": "Architecture",
+    "endurance": "Endurance",
+    "specs": "Caractéristiques",
+    "quote": "Devis",
+    "quoteCta": "Demander un devis"
+  },
+  "quote": {
+    "eyebrow": "Tarifs mondiaux, adaptés à vos besoins",
+    "title": "Demander un devis",
+    "selectLabel": "Configuration souhaitée",
+    "selectPlaceholder": "Sélectionnez une configuration"
+  },
+  "form": {
+    "name": "Nom complet",
+    "email": "E-mail professionnel",
+    "phone": "Téléphone / WhatsApp (facultatif)",
+    "company": "Entreprise",
+    "country": "Pays / région",
+    "edition": "Configuration souhaitée",
+    "message": "Message",
+    "namePh": "Jean Dupont",
+    "emailPh": "jean{'@'}entreprise.com",
+    "phonePh": "+33 6 00 00 00 00",
+    "companyPh": "Entreprise",
+    "countryPh": "Pays / région",
+    "messagePh": "Profil de mission, charge utile, conditions du site, calendrier…",
+    "submit": "Demander un devis",
+    "sending": "Envoi…",
+    "hint": "Nous utilisons ces informations uniquement pour répondre à cette demande.",
+    "ok": "Merci — votre demande a bien été envoyée. Notre équipe vous répondra sous peu.",
+    "error": "Une erreur est survenue. Veuillez écrire à info{'@'}droneworld.tech."
+  },
+  "notes": {
+    "meta": "Caractéristiques susceptibles de changer sans préavis."
+  },
+  "empty": {
+    "eyebrow": "404",
+    "title": "Ce produit n'est pas disponible",
+    "lede": "La page que vous recherchez a été déplacée ou n'a pas encore été publiée.",
+    "cta": "Retour à l'accueil"
+  },
+  "home": {
+    "empty": "Aucun produit publié pour le moment."
+  }
+}

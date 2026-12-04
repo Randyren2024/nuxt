@@ -1,0 +1,1 @@
+{"audience":"项目开发者与负责人","reader_task":"确认多语种与 SEO 方案的关键决策，并据此分阶段落地实施","presentation_mode":"normal","visual_plan":{"reason":"需要用分支流程图说明按 locale 分行与回退的内容多语种模型","blocks":[{"type":"whiteboard","min_count":1,"purpose":"展示内容多语种模型与回退逻辑"}]}}

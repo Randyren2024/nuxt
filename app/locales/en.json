@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "overview": "Overview",
+    "architecture": "Architecture",
+    "endurance": "Endurance",
+    "specs": "Specs",
+    "quote": "Quote",
+    "quoteCta": "Request a quote"
+  },
+  "quote": {
+    "eyebrow": "Global pricing, tailored to you",
+    "title": "Request a quote",
+    "selectLabel": "Configuration of interest",
+    "selectPlaceholder": "Select a configuration"
+  },
+  "form": {
+    "name": "Full name",
+    "email": "Work email",
+    "phone": "Phone / WhatsApp (optional)",
+    "company": "Company",
+    "country": "Country / region",
+    "edition": "Configuration of interest",
+    "message": "Message",
+    "namePh": "Jane Doe",
+    "emailPh": "jane{'@'}company.com",
+    "phonePh": "+1 555 000 0000",
+    "companyPh": "Company",
+    "countryPh": "Country / region",
+    "messagePh": "Mission profile, payload, site conditions, timeline…",
+    "submit": "Request a quote",
+    "sending": "Sending…",
+    "hint": "We use these details only to respond to this inquiry.",
+    "ok": "Thanks — your enquiry is in. Our team will reply shortly.",
+    "error": "Something went wrong. Please email info{'@'}droneworld.tech instead."
+  },
+  "notes": {
+    "meta": "Specifications subject to change without notice."
+  },
+  "empty": {
+    "eyebrow": "404",
+    "title": "This product is not available",
+    "lede": "The page you are looking for has moved or has not been published yet.",
+    "cta": "Back to home"
+  },
+  "home": {
+    "empty": "No published product yet."
+  }
+}

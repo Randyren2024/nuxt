@@ -1,0 +1,33 @@
+<h1 seq="auto">实施总结</h1>
+<p>依据本计划完成多语种与 SEO 落地，npm run build 通过（仅存在既有非阻塞警告）。</p>
+
+<h2 seq="auto">已完成改动</h2>
+<table>
+<thead>
+<tr><th background-color="light-gray"><p>模块</p></th><th background-color="light-gray"><p>内容</p></th></tr>
+</thead>
+<tbody>
+<tr><td><p>依赖</p></td><td><p>安装 @nuxtjs/i18n@10.8.0。</p></td></tr>
+<tr><td><p>数据库</p></td><td><p>products、product_blocks、leads 增加 locale 列；products 改为 unique(slug, locale)；已应用到远端并重新生成 shared/types/database.ts。</p></td></tr>
+<tr><td><p>配置</p></td><td><p>nuxt.config 配置 6 语言 prefix_except_default（ar 为 RTL）、baseUrl、sitemap 与 robots 的 siteUrl；.env.example 补充 NUXT_PUBLIC_SITE_URL。</p></td></tr>
+<tr><td><p>服务端</p></td><td><p>product/[slug] 与 products 按 locale 过滤并回退 en（缓存 key 含 locale）；leads 写入 locale；新增动态 sitemap-urls。</p></td></tr>
+<tr><td><p>前端</p></td><td><p>6 个语言词条、LanguageSwitcher、ProductNav、QuoteForm、ProductNotes、[slug] 与 index 的 i18n 化；app.vue 输出 lang 与 dir。</p></td></tr>
+<tr><td><p>SEO</p></td><td><p>canonical、hreflang（x-default 与 6 语言）、og:url 与 og:locale、Product 与 Organization 与 WebSite 的 JSON-LD、分语言 sitemap。</p></td></tr>
+</tbody>
+</table>
+
+<h2 seq="auto">验证结果</h2>
+<ul>
+<li>/products/c500 输出 lang 为 en-US、dir 为 ltr，canonical、hreflang、JSON-LD 正常。</li>
+<li>/de/products/c500 输出 lang 为 de-DE，界面为德语。</li>
+<li>/ar/products/c500 输出 lang 为 ar、dir 为 rtl，界面为阿拉伯语。</li>
+<li>/sitemap_index.xml 按 6 语言拆分，每语言包含全部产品 URL 与 hreflang。</li>
+<li>npm run build 通过。</li>
+</ul>
+
+<h2 seq="auto">后续待办</h2>
+<ol>
+<li>为 fr、de、es、pt、ar 各插入一套 products 与 product_blocks 本地化内容；当前非英语按设计回退到 en 文案。</li>
+<li>配置生产环境 NUXT_PUBLIC_SITE_URL 后，sitemap 与 robots 使用正式域名。</li>
+<li>按需将 slug 增强为按语言本地化。</li>
+</ol>

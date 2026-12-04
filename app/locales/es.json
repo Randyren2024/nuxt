@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "overview": "Resumen",
+    "architecture": "Arquitectura",
+    "endurance": "Autonomía",
+    "specs": "Especificaciones",
+    "quote": "Cotizar",
+    "quoteCta": "Solicitar cotización"
+  },
+  "quote": {
+    "eyebrow": "Precios globales, adaptados a usted",
+    "title": "Solicitar cotización",
+    "selectLabel": "Configuración de interés",
+    "selectPlaceholder": "Seleccione una configuración"
+  },
+  "form": {
+    "name": "Nombre completo",
+    "email": "Correo electrónico de trabajo",
+    "phone": "Teléfono / WhatsApp (opcional)",
+    "company": "Empresa",
+    "country": "País / región",
+    "edition": "Configuración de interés",
+    "message": "Mensaje",
+    "namePh": "Juan Pérez",
+    "emailPh": "juan{'@'}empresa.com",
+    "phonePh": "+34 600 000 000",
+    "companyPh": "Empresa",
+    "countryPh": "País / región",
+    "messagePh": "Perfil de misión, carga útil, condiciones del sitio, cronograma…",
+    "submit": "Solicitar cotización",
+    "sending": "Enviando…",
+    "hint": "Usamos estos datos solo para responder a esta consulta.",
+    "ok": "Gracias — su solicitud ha sido recibida. Nuestro equipo le responderá en breve.",
+    "error": "Algo salió mal. Por favor, escriba a info{'@'}droneworld.tech."
+  },
+  "notes": {
+    "meta": "Especificaciones sujetas a cambios sin previo aviso."
+  },
+  "empty": {
+    "eyebrow": "404",
+    "title": "Este producto no está disponible",
+    "lede": "La página que busca se ha movido o aún no se ha publicado.",
+    "cta": "Volver al inicio"
+  },
+  "home": {
+    "empty": "Aún no hay productos publicados."
+  }
+}

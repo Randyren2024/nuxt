@@ -1,0 +1,371 @@
+- generic [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - status [ref=f2e4]: C500 Heavy-Lift Cargo Drone — 240 kg Payload | Partdro
+    - generic [ref=f2e5]:
+      - banner [ref=f2e6]:
+        - generic [ref=f2e7]:
+          - link "Partdro home" [ref=f2e8] [cursor=pointer]:
+            - /url: /
+            - img "Partdro" [ref=f2e9]
+          - generic [ref=f2e11]: C500
+          - navigation "Section navigation" [ref=f2e12]:
+            - link "Aperçu" [ref=f2e315] [cursor=pointer]:
+              - /url: "#c500-overview"
+            - link "Architecture" [ref=f2e14] [cursor=pointer]:
+              - /url: "#c500-architecture"
+            - link "Caractéristiques" [ref=f2e316] [cursor=pointer]:
+              - /url: "#c500-specs"
+            - link "Devis" [ref=f2e317] [cursor=pointer]:
+              - /url: "#c500-quote"
+          - generic [ref=f2e17]:
+            - combobox "Language" [ref=f2e18] [cursor=pointer]:
+              - option "EN"
+              - option "FR" [selected]
+              - option "DE"
+              - option "ES"
+              - option "PT"
+              - option "AR"
+            - link "Demander un devis" [ref=f2e318] [cursor=pointer]:
+              - /url: "#c500-quote"
+      - main [ref=f2e20]:
+        - generic [ref=f2e22]:
+          - img "Heavy Payload, Intelligent Flight" [ref=f2e24]
+          - generic [ref=f2e26]:
+            - paragraph [ref=f2e27]: PD-C500 · Heavy-Lift Cargo Drone
+            - heading "C500 Heavy Payload, Intelligent Flight" [level=1] [ref=f2e28]:
+              - generic [ref=f2e29]: C500
+              - generic [ref=f2e30]: Heavy Payload, Intelligent Flight
+            - paragraph [ref=f2e31]: The Partdro C500 heavy-lift flight robot carries up to 240 kg on a single aircraft. Quad-axis eight-propeller design delivers 720 kg total thrust, while end-to-end autonomous decision-making and multi-drone cluster lifting redefine aerial transport.
+            - link "Request a quote" [ref=f2e33] [cursor=pointer]:
+              - /url: "#c500-quote"
+        - generic [ref=f2e37]:
+          - generic [ref=f2e38]:
+            - term [ref=f2e39]: Max payload (single)
+            - definition [ref=f2e40]:
+              - text: "240"
+              - generic [ref=f2e41]: kg
+          - generic [ref=f2e42]:
+            - term [ref=f2e43]: Max flight speed
+            - definition [ref=f2e44]:
+              - text: "90"
+              - generic [ref=f2e45]: km/h
+          - generic [ref=f2e46]:
+            - term [ref=f2e47]: Max flight distance
+            - definition [ref=f2e48]:
+              - text: "35"
+              - generic [ref=f2e49]: km
+          - generic [ref=f2e50]:
+            - term [ref=f2e51]: Fastest full charge
+            - definition [ref=f2e52]:
+              - text: "7"
+              - generic [ref=f2e53]: min
+        - generic [ref=f2e56]:
+          - generic [ref=f2e57]:
+            - paragraph [ref=f2e58]: Heavy-Lift Cargo Drone
+            - heading "Built for heavy transport jobs." [level=2] [ref=f2e59]
+          - generic [ref=f2e60]:
+            - figure [ref=f2e61]:
+              - img "Built for heavy transport jobs." [ref=f2e62]
+            - paragraph [ref=f2e63]: Six reasons operators pick the C500 for cargo missions that ground vehicles and cranes cannot cover.
+            - paragraph [ref=f2e64]: Quad-axis eight-propeller design delivers 720 kg total thrust, moving heavy cargo safely through demanding terrain and altitude.
+            - generic [ref=f2e65]:
+              - generic [ref=f2e66]:
+                - definition [ref=f2e67]: 240 kg
+                - term [ref=f2e68]: Max payload
+              - generic [ref=f2e69]:
+                - definition [ref=f2e70]: 720 kg
+                - term [ref=f2e71]: Total thrust
+        - generic [ref=f2e74]:
+          - generic [ref=f2e75]:
+            - paragraph [ref=f2e76]: Stable structure, powerful propulsion.
+            - 'heading "Every part of the C500 is engineered around one mission: moving heavy cargo safely through demanding terrain and altitude." [level=2] [ref=f2e77]'
+            - paragraph [ref=f2e78]: Quad-axis eight-propeller design with dual redundancy delivers 720 kg total thrust.
+          - generic [ref=f2e79]:
+            - figure [ref=f2e80]:
+              - 'img "Every part of the C500 is engineered around one mission: moving heavy cargo safely through demanding terrain and altitude." [ref=f2e81]'
+            - article [ref=f2e82]:
+              - generic [ref=f2e83]:
+                - generic [ref=f2e84]:
+                  - generic [ref=f2e85]: "01"
+                  - heading "Max payload (single)" [level=3] [ref=f2e86]
+                - paragraph [ref=f2e87]: 240 kg
+                - paragraph [ref=f2e88]: Carries up to 240 kg on a single aircraft.
+            - article [ref=f2e89]:
+              - generic [ref=f2e90]:
+                - generic [ref=f2e91]:
+                  - generic [ref=f2e92]: "02"
+                  - heading "Total thrust" [level=3] [ref=f2e93]
+                - paragraph [ref=f2e94]: 720 kg
+                - paragraph [ref=f2e95]: Quad-axis eight-propeller design with dual redundancy.
+            - article [ref=f2e96]:
+              - generic [ref=f2e97]:
+                - generic [ref=f2e98]:
+                  - generic [ref=f2e99]: "03"
+                  - heading "Max flight distance" [level=3] [ref=f2e100]
+                - paragraph [ref=f2e101]: 35 km
+                - paragraph [ref=f2e102]: Long-range cargo transport for remote sites.
+            - article [ref=f2e103]:
+              - generic [ref=f2e104]:
+                - generic [ref=f2e105]:
+                  - generic [ref=f2e106]: "04"
+                  - heading "Fastest full charge" [level=3] [ref=f2e107]
+                - paragraph [ref=f2e108]: 7 min
+                - paragraph [ref=f2e109]: 5.5C ultra-fast charging gets you back in the air quickly.
+        - generic [ref=f2e112]:
+          - generic [ref=f2e113]:
+            - paragraph [ref=f2e114]: Built for heavy transport jobs.
+            - heading "Six reasons operators pick the C500" [level=2] [ref=f2e115]
+            - paragraph [ref=f2e116]: Cargo missions that ground vehicles and cranes cannot cover.
+          - list [ref=f2e117]:
+            - listitem [ref=f2e118]:
+              - generic [ref=f2e119]:
+                - generic [ref=f2e120]: "01"
+                - heading "Max payload (single)" [level=3] [ref=f2e121]
+                - paragraph [ref=f2e122]: 240 kg per aircraft.
+            - listitem [ref=f2e123]:
+              - generic [ref=f2e124]:
+                - generic [ref=f2e125]: "02"
+                - heading "Total thrust" [level=3] [ref=f2e126]
+                - paragraph [ref=f2e127]: 720 kg quad-axis thrust.
+            - listitem [ref=f2e128]:
+              - generic [ref=f2e129]:
+                - generic [ref=f2e130]: "03"
+                - heading "Max flight distance" [level=3] [ref=f2e131]
+                - paragraph [ref=f2e132]: 35 km range.
+            - listitem [ref=f2e133]:
+              - generic [ref=f2e134]:
+                - generic [ref=f2e135]: "04"
+                - heading "Max flight speed" [level=3] [ref=f2e136]
+                - paragraph [ref=f2e137]: 90 km/h.
+            - listitem [ref=f2e138]:
+              - generic [ref=f2e139]:
+                - generic [ref=f2e140]: "05"
+                - heading "Fastest full charge" [level=3] [ref=f2e141]
+                - paragraph [ref=f2e142]: 7 minutes.
+            - listitem [ref=f2e143]:
+              - generic [ref=f2e144]:
+                - generic [ref=f2e145]: "06"
+                - heading "Ingress protection" [level=3] [ref=f2e146]
+                - paragraph [ref=f2e147]: IP55 rated.
+        - generic [ref=f2e150]:
+          - generic [ref=f2e151]:
+            - paragraph [ref=f2e152]: Built for heavy transport jobs.
+            - heading "Where the C500 goes to work" [level=2] [ref=f2e153]
+            - paragraph [ref=f2e154]: Recurring missions where heavy-lift cargo reach beats ground transport.
+          - generic [ref=f2e155]:
+            - article [ref=f2e156]:
+              - img "Solar Farm Transport" [ref=f2e157]
+              - text: "01"
+              - heading "Solar Farm Transport" [level=3] [ref=f2e158]
+              - paragraph [ref=f2e159]: Fly panels and equipment straight onto mountain slopes where vehicles cannot go.
+            - article [ref=f2e160]:
+              - img "Timber Transport" [ref=f2e161]
+              - text: "02"
+              - heading "Timber Transport" [level=3] [ref=f2e162]
+              - paragraph [ref=f2e163]: Lift logs out of steep forest terrain without cutting new roads.
+            - article [ref=f2e164]:
+              - img "Steel & Construction" [ref=f2e165]
+              - text: "03"
+              - heading "Steel & Construction" [level=3] [ref=f2e166]
+              - paragraph [ref=f2e167]: Move steel beams and materials across sites with precision hoisting.
+            - article [ref=f2e168]:
+              - img "Emergency Supplies" [ref=f2e169]
+              - text: "04"
+              - heading "Emergency Supplies" [level=3] [ref=f2e170]
+              - paragraph [ref=f2e171]: Deliver relief cargo to cut-off areas within minutes of takeoff.
+        - generic [ref=f2e173]:
+          - generic [ref=f2e174]:
+            - generic [ref=f2e175]:
+              - img "C500 in flight" [ref=f2e176]
+              - generic [ref=f2e178]:
+                - paragraph [ref=f2e179]: Flight demonstration
+                - heading "C500 in flight" [level=2] [ref=f2e180]
+                - paragraph [ref=f2e181]: C500 heavy-lift take-off, transition and cluster-lift footage.
+                - button "Play the demo" [ref=f2e182] [cursor=pointer]
+            - paragraph [ref=f2e184]: Heavy-lift take-off and cluster-lift demonstration
+          - dialog [ref=f2e311]:
+            - button "Close video" [active] [ref=f2e312] [cursor=pointer]: ×
+            - iframe [ref=f2e314]:
+              - generic [ref=f3e1]:
+                - generic "YouTube 视频播放器" [ref=f3e3]
+                - generic [ref=f3e5]:
+                  - generic:
+                    - generic:
+                      - generic [ref=f3e6] [cursor=pointer]
+                      - button "播放视频" [ref=f3e10] [cursor=pointer]
+                      - button "隐藏播放器控件" [ref=f3e14] [cursor=pointer]
+                      - generic [ref=f3e16]:
+                        - generic [ref=f3e23]:
+                          - generic [ref=f3e24]:
+                            - 'link "Partdro C500 Heavy-Lift Cargo Drone: 240 kg Payload, 7-Min Fast Charge, 720 kg Cluster Lift" [ref=f3e25] [cursor=pointer]':
+                              - /url: https://www.youtube.com/watch?v=SXnInhaaUQ4
+                            - link "Drone World Tech" [ref=f3e26] [cursor=pointer]:
+                              - /url: /channel/UCGQzboxDXNecJNqZ9czPdzg
+                          - generic [ref=f3e28]:
+                            - button [ref=f3e29] [cursor=pointer]:
+                              - img "thumbnail-image" [ref=f3e30]
+                            - generic [ref=f3e32]:
+                              - generic: Drone World Tech
+                              - generic: 6位订阅者
+                        - generic [ref=f3e33]:
+                          - button "复制链接" [ref=f3e36] [cursor=pointer]
+                          - link "在 YouTube 上观看" [ref=f3e47] [cursor=pointer]:
+                            - /url: https://www.youtube.com/watch?v=SXnInhaaUQ4
+                            - generic [ref=f3e48]: 前往平台观看：
+        - generic [ref=f2e187]:
+          - generic [ref=f2e188]:
+            - paragraph [ref=f2e189]: Specifications
+            - heading "C500 Heavy-Lift Cargo Drone Specifications" [level=2] [ref=f2e190]
+          - generic [ref=f2e191]:
+            - generic [ref=f2e192]:
+              - term [ref=f2e193]: Aircraft type
+              - definition [ref=f2e194]: Quad-axis eight-propeller heavy-lift cargo UAV
+            - generic [ref=f2e195]:
+              - term [ref=f2e196]: Maximum payload
+              - definition [ref=f2e197]: 240 kg
+            - generic [ref=f2e198]:
+              - term [ref=f2e199]: Empty weight (excl. batteries)
+              - definition [ref=f2e200]: 120 kg
+            - generic [ref=f2e201]:
+              - term [ref=f2e202]: Power configuration
+              - definition [ref=f2e203]: Quad-axis eight-propeller, dual redundancy
+            - generic [ref=f2e204]:
+              - term [ref=f2e205]: Propellers
+              - definition [ref=f2e206]: 73-inch carbon-fiber folding
+            - generic [ref=f2e207]:
+              - term [ref=f2e208]: Total thrust
+              - definition [ref=f2e209]: 720 kg
+            - generic [ref=f2e210]:
+              - term [ref=f2e211]: Max flight speed
+              - definition [ref=f2e212]: 90 km/h
+            - generic [ref=f2e213]:
+              - term [ref=f2e214]: Wind resistance
+              - definition [ref=f2e215]: Level 6
+            - generic [ref=f2e216]:
+              - term [ref=f2e217]: Ingress protection
+              - definition [ref=f2e218]: IP55
+            - generic [ref=f2e219]:
+              - term [ref=f2e220]: Operating temperature
+              - definition [ref=f2e221]: "-20°C to 50°C"
+            - generic [ref=f2e222]:
+              - term [ref=f2e223]: Battery configuration
+              - definition [ref=f2e224]: 50 Ah CTB ultra-fast, dual/quad modes
+            - generic [ref=f2e225]:
+              - term [ref=f2e226]: Charging performance
+              - definition [ref=f2e227]: 5.5C ultra-fast, 7 min full
+            - generic [ref=f2e228]:
+              - term [ref=f2e229]: Max flight distance
+              - definition [ref=f2e230]: 35 km
+            - generic [ref=f2e231]:
+              - term [ref=f2e232]: Perception system
+              - definition [ref=f2e233]: Nine-eye vision + 920k-point LiDAR + dual mmWave radar
+            - generic [ref=f2e234]:
+              - term [ref=f2e235]: Detection range
+              - definition [ref=f2e236]: 150 m
+            - generic [ref=f2e237]:
+              - term [ref=f2e238]: Image transmission
+              - definition [ref=f2e239]: Up to 30 km 4G+
+            - generic [ref=f2e240]:
+              - term [ref=f2e241]: Cluster lifting
+              - definition [ref=f2e242]: 400 kg (dual) / 720 kg (quad)
+            - generic [ref=f2e243]:
+              - term [ref=f2e244]: Service ceiling
+              - definition [ref=f2e245]: 6,000 m
+            - generic [ref=f2e246]:
+              - term [ref=f2e247]: FPV camera
+              - definition [ref=f2e248]: 4K
+            - generic [ref=f2e249]:
+              - term [ref=f2e250]: Flight autonomy
+              - definition [ref=f2e251]: End-to-end neural network
+        - generic [ref=f2e254]:
+          - generic [ref=f2e255]:
+            - paragraph [ref=f2e256]: Ready to see it lift?
+            - heading "Talk to our team about demos, pricing and deployment for your transport routes and sites." [level=2] [ref=f2e257]
+            - paragraph [ref=f2e258]: C500 pricing depends on payload fit, ground-station configuration, destination and support scope. Tell us what the aircraft has to do and our team will return a tailored offer.
+            - list [ref=f2e259]:
+              - listitem [ref=f2e260]: Aircraft, ground station and controller matched to your mission
+              - listitem [ref=f2e261]: Regional pricing, lead time and shipping
+              - listitem [ref=f2e262]: Support with payload integration, training and after-sales planning
+          - generic [ref=f2e263]:
+            - generic [ref=f2e264]:
+              - generic [ref=f2e265]: Nom complet
+              - textbox "Nom complet" [ref=f2e319]:
+                - /placeholder: Jean Dupont
+            - generic [ref=f2e267]:
+              - generic [ref=f2e268]: E-mail professionnel
+              - textbox "E-mail professionnel" [ref=f2e320]:
+                - /placeholder: jean@entreprise.com
+            - generic [ref=f2e270]:
+              - generic [ref=f2e271]: Téléphone / WhatsApp (facultatif)
+              - textbox "Téléphone / WhatsApp (facultatif)" [ref=f2e321]:
+                - /placeholder: +33 6 00 00 00 00
+            - generic [ref=f2e273]:
+              - generic [ref=f2e274]: Entreprise
+              - textbox "Entreprise" [ref=f2e322]
+            - generic [ref=f2e276]:
+              - generic [ref=f2e277]: Pays / région
+              - textbox "Pays / région" [ref=f2e323]
+            - generic [ref=f2e279]:
+              - generic [ref=f2e280]: Edition of interest
+              - combobox "Edition of interest" [ref=f2e281]:
+                - option "Select an edition" [disabled] [selected]
+                - option "Airframe and integration"
+                - option "Survey and mapping payload"
+                - option "Inspection payload"
+                - option "Fleet or programme enquiry"
+            - generic [ref=f2e282]:
+              - generic [ref=f2e283]: Message
+              - textbox "Message" [ref=f2e284]:
+                - /placeholder: Profil de mission, charge utile, conditions du site, calendrier…
+            - generic [aria-hidden] [ref=f2e285]:
+              - text: Website
+              - textbox [ref=f2e286]
+            - generic [ref=f2e287]:
+              - button "Demander un devis" [ref=f2e324] [cursor=pointer]
+              - paragraph [ref=f2e289]: Nous utilisons ces informations uniquement pour répondre à cette demande.
+      - contentinfo [ref=f2e290]:
+        - generic [ref=f2e291]:
+          - list [ref=f2e292]:
+            - listitem [ref=f2e293]:
+              - generic [ref=f2e294]: "*"
+              - text: Check, confirm and strictly comply with local laws and regulations before flying.
+            - listitem [ref=f2e295]:
+              - generic [ref=f2e296]: "**"
+              - text: Flight imagery on this page was captured at a test facility. Product appearance is subject to the shipped configuration.
+            - listitem [ref=f2e297]:
+              - generic [ref=f2e298]: "***"
+              - text: Endurance, speed and range figures are published manufacturer values; confirm the final configuration with Partdro before planning a mission.
+          - generic [ref=f2e299]:
+            - img "Partdro" [ref=f2e301]
+            - paragraph [ref=f2e302]: C500 Heavy-Lift Cargo Drone · Caractéristiques susceptibles de changer sans préavis.
+            - link "info@droneworld.tech" [ref=f2e303] [cursor=pointer]:
+              - /url: mailto:info@droneworld.tech
+    - link "Chat with Partdro on WhatsApp" [ref=f2e304] [cursor=pointer]:
+      - /url: https://wa.me/8616788684420?text=Hi%20Partdro%2C%20I%20would%20like%20a%20quote.
+      - generic [ref=f2e307]: WhatsApp
+  - generic [ref=f2e308]:
+    - button "Nuxt DevTools" [ref=f2e309] [cursor=pointer]
+    - dialog:
+      - generic: Nuxt DevTools
+      - paragraph: "Nuxt DevTools enables development features in your project. Install it with:"
+      - generic:
+        - code: npm i -D @nuxt/devtools@^4.2.2
+        - button "Copy command"
+      - generic:
+        - generic:
+          - button "Hide in this session"
+          - button "Disable entirely"
+        - button "Install Nuxt DevTools"
+  - dialog "Error details" [ref=f2e325] [cursor=pointer]:
+    - button "Show error details" [ref=f2e326]
+    - button "Hide error overlay" [ref=f2e329]
+    - generic:
+      - status: "Error: Error: Invalid linked format (error code: 10) in D:/2026 最新项目 moved from desktop/nuxt/app/locales/ar.json"
+      - main:
+        - 'article "Error Invalid linked format (error code: 10) in D:/2026 最新项目 moved from desktop/nuxt/app/locales/ar.json"':
+          - generic:
+            - paragraph:
+              - generic: Error
+              - generic [aria-hidden]: ·
+              - generic: Compile error
+          - 'heading "Invalid linked format (error code: 10) in D:/2026 最新项目 moved from desktop/nuxt/app/locales/ar.json" [level=1]'

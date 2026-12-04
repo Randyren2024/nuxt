@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "overview": "Übersicht",
+    "architecture": "Architektur",
+    "endurance": "Ausdauer",
+    "specs": "Spezifikationen",
+    "quote": "Angebot",
+    "quoteCta": "Angebot anfordern"
+  },
+  "quote": {
+    "eyebrow": "Globale Preise, auf Sie zugeschnitten",
+    "title": "Angebot anfordern",
+    "selectLabel": "Gewünschte Konfiguration",
+    "selectPlaceholder": "Konfiguration auswählen"
+  },
+  "form": {
+    "name": "Vollständiger Name",
+    "email": "Geschäftliche E-Mail",
+    "phone": "Telefon / WhatsApp (optional)",
+    "company": "Unternehmen",
+    "country": "Land / Region",
+    "edition": "Gewünschte Konfiguration",
+    "message": "Nachricht",
+    "namePh": "Max Mustermann",
+    "emailPh": "max{'@'}unternehmen.de",
+    "phonePh": "+49 151 00000000",
+    "companyPh": "Unternehmen",
+    "countryPh": "Land / Region",
+    "messagePh": "Einsatzprofil, Nutzlast, Standortbedingungen, Zeitplan…",
+    "submit": "Angebot anfordern",
+    "sending": "Wird gesendet…",
+    "hint": "Wir verwenden diese Angaben nur, um auf diese Anfrage zu antworten.",
+    "ok": "Vielen Dank — Ihre Anfrage ist eingegangen. Unser Team meldet sich in Kürze.",
+    "error": "Etwas ist schiefgelaufen. Bitte schreiben Sie an info{'@'}droneworld.tech."
+  },
+  "notes": {
+    "meta": "Spezifikationen können sich ohne Vorankündigung ändern."
+  },
+  "empty": {
+    "eyebrow": "404",
+    "title": "Dieses Produkt ist nicht verfügbar",
+    "lede": "Die gesuchte Seite wurde verschoben oder ist noch nicht veröffentlicht.",
+    "cta": "Zurück zur Startseite"
+  },
+  "home": {
+    "empty": "Noch kein veröffentlichtes Produkt."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "overview": "Visão geral",
+    "architecture": "Arquitetura",
+    "endurance": "Autonomia",
+    "specs": "Especificações",
+    "quote": "Orçamento",
+    "quoteCta": "Solicitar orçamento"
+  },
+  "quote": {
+    "eyebrow": "Preços globais, adaptados a você",
+    "title": "Solicitar orçamento",
+    "selectLabel": "Configuração de interesse",
+    "selectPlaceholder": "Selecione uma configuração"
+  },
+  "form": {
+    "name": "Nome completo",
+    "email": "E-mail profissional",
+    "phone": "Telefone / WhatsApp (opcional)",
+    "company": "Empresa",
+    "country": "País / região",
+    "edition": "Configuração de interesse",
+    "message": "Mensagem",
+    "namePh": "João Silva",
+    "emailPh": "joao{'@'}empresa.com",
+    "phonePh": "+351 910 000 000",
+    "companyPh": "Empresa",
+    "countryPh": "País / região",
+    "messagePh": "Perfil da missão, carga útil, condições do local, cronograma…",
+    "submit": "Solicitar orçamento",
+    "sending": "Enviando…",
+    "hint": "Usamos estes dados apenas para responder a esta solicitação.",
+    "ok": "Obrigado — sua solicitação foi recebida. Nossa equipe responderá em breve.",
+    "error": "Algo deu errado. Por favor, envie e-mail para info{'@'}droneworld.tech."
+  },
+  "notes": {
+    "meta": "Especificações sujeitas a alterações sem aviso prévio."
+  },
+  "empty": {
+    "eyebrow": "404",
+    "title": "Este produto não está disponível",
+    "lede": "A página que você procura foi movida ou ainda não foi publicada.",
+    "cta": "Voltar ao início"
+  },
+  "home": {
+    "empty": "Nenhum produto publicado ainda."
+  }
+}
