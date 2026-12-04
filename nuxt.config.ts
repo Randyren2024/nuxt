@@ -130,11 +130,11 @@ export default defineNuxtConfig({
         clientId: '',
         clientSecret: ''
       }
-    },
-public: {
-        siteUrl,
-        brandLogoUrl:
-          'https://hqspivkpmqtvoanmhmoq.supabase.co/storage/v1/object/public/product-media/brand/logo.webp'
-      }
+    }
+  },
+  public: {
+    siteUrl,
+    brandLogoUrl:
+      'https://hqspivkpmqtvoanmhmoq.supabase.co/storage/v1/object/public/product-media/brand/logo.webp'
   }
 })
