@@ -170,7 +170,7 @@ onBeforeUnmount(() => {
             <iframe v-else :src="parsedVideo.src" :title="videoLabel || title" allowfullscreen />
           </div>
           <a
-            v-if="videoUrl"
+            v-if="videoUrl && parsedVideo.kind === 'youtube'"
             class="landing-video__link"
             :href="videoUrl"
             target="_blank"

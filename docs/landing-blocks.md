@@ -2,7 +2,7 @@
 
 Future product landing pages are built from ordered rows in `product_blocks` (`type` + `sort_order` + `data jsonb` + `locale` + `is_published`) rendered by `app/pages/products/[slug].vue`. No page code is needed per product — add a `products` row, insert blocks, and refresh.
 
-The C500 page is the reference implementation: see [`supabase/seeds/c500_landing.sql`](../supabase/seeds/c500_landing.sql).
+The C500 page is the reference implementation: see [`supabase/seeds/c500_landing.sql`](../supabase/seeds/c500_landing.sql). The D15R cleaning-drone page ([`supabase/seeds/d15r_landing.sql`](../supabase/seeds/d15r_landing.sql)) is a second complete example; its hero uses a Supabase-hosted `.mp4`.
 
 ## Conventions
 
@@ -38,7 +38,7 @@ Full-bleed dark hero with optional video modal.
 | `hero_image_url` | string? | Social share image (falls back to `image_url`). |
 | `image_alt` | string? | Alt text. |
 | `image_position` | string? | CSS `object-position`, e.g. `74% center`. |
-| `video_url` | string? | YouTube / Vimeo / direct `.mp4` / `.webm` / embeddable URL. YouTube links open a `youtube-nocookie` modal. |
+| `video_url` | string? | YouTube / Vimeo / direct `.mp4` / `.webm` / embeddable URL. YouTube links open a `youtube-nocookie` modal; direct `.mp4` / `.webm` files play in a native `<video>` modal (e.g. Supabase Storage public URLs). |
 | `video_label` | string? | Modal aria label. |
 | `actions[]` | `{ label, href?, style?, action? }[]` | `style`: `primary` (default) or `ghost`. `action: "video"` opens the modal instead of navigating. |
 
