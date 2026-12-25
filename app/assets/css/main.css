@@ -1,9 +1,10 @@
 :root {
-  --brand-blue: #2563eb;
+  --brand-blue: #1888c8;
   --brand-ink: #0d0d0d;
   --brand-graphite: #2b2b2b;
   --brand-fog: #f2f4f7;
   --brand-white: #ffffff;
+  --brand-signal: #e8a317;
   --bg: #ffffff;
   --bg-alt: #f2f4f7;
   --bg-deep: #0d0d0d;
@@ -12,16 +13,17 @@
   --text: #0d0d0d;
   --text-dim: rgba(13, 13, 13, 0.68);
   --text-mute: rgba(13, 13, 13, 0.52);
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
+  --primary: #1888c8;
+  --primary-hover: #1474ad;
   --primary-ink: #ffffff;
-  --primary-soft: #1d4ed8;
-  --accent: #2563eb;
+  --primary-soft: #1474ad;
+  --primary-rgb: 24, 136, 200;
+  --accent: #1888c8;
   --line: rgba(13, 13, 13, 0.1);
   --line-strong: rgba(13, 13, 13, 0.18);
-  --radius-sm: 6px;
+  --radius-sm: 8px;
   --radius: 12px;
-  --radius-lg: 20px;
+  --radius-lg: 16px;
   --pill: 999px;
   --container: 1240px;
   --gutter: 24px;
@@ -33,7 +35,7 @@
   --duration-fast: 160ms;
   --duration-base: 240ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --focus-ring: #2563eb;
+  --focus-ring: #1888c8;
   color-scheme: light;
 }
 
@@ -45,7 +47,7 @@
   --text: #ffffff;
   --text-dim: rgba(255, 255, 255, 0.72);
   --text-mute: rgba(255, 255, 255, 0.54);
-  --primary-soft: #8eaeff;
+  --primary-soft: #6ec1ea;
   --line: rgba(255, 255, 255, 0.12);
   --line-strong: rgba(255, 255, 255, 0.22);
   --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.28);
@@ -172,7 +174,7 @@ textarea {
   color: var(--primary-soft);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   line-height: 1.5;
   text-transform: uppercase;
 }
@@ -205,7 +207,7 @@ textarea {
 }
 
 .gradient-text {
-  background: linear-gradient(105deg, #8eaeff, #b9c9ff 38%, #e2e9ff 68%, #ffffff);
+  background: linear-gradient(105deg, #6ec1ea, #a8dbf4 38%, #e2f3fb 68%, #ffffff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -232,7 +234,8 @@ textarea {
   text-align: center;
   cursor: pointer;
   transition: background var(--duration-fast) ease, border-color var(--duration-fast) ease,
-    box-shadow var(--duration-base) var(--ease-out), color var(--duration-fast) ease;
+    box-shadow var(--duration-base) var(--ease-out), color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
 }
 
 .btn:hover {
@@ -323,6 +326,41 @@ textarea {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 24px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 28px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding-block: 8px;
+  padding-inline: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease,
+    background var(--duration-fast) ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.filter-chip--active {
+  border-color: var(--primary);
+  background: rgba(var(--primary-rgb), 0.08);
+  color: var(--primary-soft);
 }
 
 @media (max-width: 720px) {
