@@ -2,7 +2,7 @@
 
 Future product landing pages are built from ordered rows in `product_blocks` (`type` + `sort_order` + `data jsonb` + `locale` + `is_published`) rendered by `app/pages/products/[slug].vue`. No page code is needed per product — add a `products` row, insert blocks, and refresh.
 
-The C500 page is the reference implementation: see [`supabase/seeds/c500_landing.sql`](../supabase/seeds/c500_landing.sql). The D15R cleaning-drone page ([`supabase/seeds/d15r_landing.sql`](../supabase/seeds/d15r_landing.sql)) is a second complete example; its hero uses a Supabase-hosted `.mp4`.
+The C500 page is the reference implementation: see [`supabase/seeds/c500_landing.sql`](../supabase/seeds/c500_landing.sql). The D15R cleaning-drone page ([`supabase/seeds/d15r_landing.sql`](../supabase/seeds/d15r_landing.sql)) is a second complete example.
 
 ## Conventions
 
