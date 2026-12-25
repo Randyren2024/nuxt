@@ -15,6 +15,15 @@ import EditionsTable from '~/components/products/EditionsTable.vue'
 import PayloadGrid from '~/components/products/PayloadGrid.vue'
 import Deployments from '~/components/products/Deployments.vue'
 import RichText from '~/components/products/RichText.vue'
+import LandingHero from '~/components/landing/LandingHero.vue'
+import LandingNav from '~/components/landing/LandingNav.vue'
+import LandingIntro from '~/components/landing/LandingIntro.vue'
+import LandingBento from '~/components/landing/LandingBento.vue'
+import LandingShowcase from '~/components/landing/LandingShowcase.vue'
+import LandingAccordion from '~/components/landing/LandingAccordion.vue'
+import LandingCarousel from '~/components/landing/LandingCarousel.vue'
+import LandingApplications from '~/components/landing/LandingApplications.vue'
+import LandingPackages from '~/components/landing/LandingPackages.vue'
 
 const blockMap: Record<string, Component> = {
   hero: ProductHero,
@@ -31,7 +40,16 @@ const blockMap: Record<string, Component> = {
   editions: EditionsTable,
   payload_grid: PayloadGrid,
   deployments: Deployments,
-  rich_text: RichText
+  rich_text: RichText,
+  landing_hero: LandingHero,
+  landing_nav: LandingNav,
+  landing_intro: LandingIntro,
+  landing_bento: LandingBento,
+  landing_showcase: LandingShowcase,
+  landing_accordion: LandingAccordion,
+  landing_carousel: LandingCarousel,
+  landing_applications: LandingApplications,
+  landing_packages: LandingPackages
 }
 
 const route = useRoute()
@@ -42,13 +60,19 @@ const siteUrl = useRuntimeConfig().public.siteUrl as string
 
 const { data } = await useFetch(() => `/api/content/product/${slug.value}?locale=${locale.value}`)
 
-const blocks = computed(() => data.value?.blocks ?? [])
+const blocks = computed<any[]>(() => data.value?.blocks ?? [])
 const product = computed(() => data.value?.product ?? null)
+
+const isLanding = computed(() => blocks.value.some((b: any) => String(b.type).startsWith('landing_')))
+const navBlocks = computed(() => blocks.value.filter((b: any) => b.type === 'landing_nav'))
+const contentBlocks = computed(() => blocks.value.filter((b: any) => b.type !== 'landing_nav'))
 
 const sectionIds = computed<Record<string, string>>(() => ({
   hero: `${slug.value}-top`,
+  landing_hero: `${slug.value}-top`,
   metrics: `${slug.value}-metrics`,
   overview: `${slug.value}-overview`,
+  landing_intro: `${slug.value}-overview`,
   feature_list: `${slug.value}-architecture`,
   endurance_curve: `${slug.value}-endurance`,
   numbered_cards: `${slug.value}-envelope`,
@@ -67,6 +91,7 @@ const anchorFor = (b: any) => String(b?.data?.anchor || sectionIds.value[b.type]
 const navAnchors = computed(() => {
   const available = new Set(blocks.value.map((b: any) => b.type))
   return [
+    { type: 'landing_intro', id: `${slug.value}-overview`, label: t('nav.overview') },
     { type: 'overview', id: `${slug.value}-overview`, label: t('nav.overview') },
     { type: 'feature_list', id: `${slug.value}-architecture`, label: t('nav.architecture') },
     { type: 'endurance_curve', id: `${slug.value}-endurance`, label: t('nav.endurance') },
@@ -77,7 +102,9 @@ const navAnchors = computed(() => {
     .map(({ id, label }) => ({ id, label }))
 })
 
-const heroBlock = computed(() => blocks.value.find((b: any) => b.type === 'hero'))
+const heroBlock = computed(() =>
+  blocks.value.find((b: any) => b.type === 'hero' || b.type === 'landing_hero')
+)
 const model = computed(() => {
   const raw = String(heroBlock.value?.data?.model || '')
   const first = raw.split('·')[0].trim().replace(/^PD-/i, '')
@@ -101,23 +128,42 @@ useSeoMeta({
   ogDescription: () => product.value?.seo_description,
   ogType: 'website',
   ogUrl: () => `${siteUrl}${localizedPath.value}`,
-  ogImage: () => heroBlock.value?.data?.hero_image_url
+  ogImage: () => heroBlock.value?.data?.hero_image_url || heroBlock.value?.data?.image_url
 })
 
 useHead(useLocaleHead())
 
+const faqBlock = computed(() => blocks.value.find((b: any) => b.type === 'faq'))
+
 const structuredData = computed(() => {
   const p = product.value
   if (!p) return null
-  const image = heroBlock.value?.data?.hero_image_url || p.hero_image_url || undefined
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: p.name,
-    description: p.seo_description || p.description || undefined,
-    image: image || undefined,
-    url: `${siteUrl}${localizedPath.value}`
+  const image = heroBlock.value?.data?.hero_image_url || heroBlock.value?.data?.image_url || p.hero_image_url || undefined
+  const graph: Record<string, any>[] = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: p.name,
+      description: p.seo_description || p.description || undefined,
+      image: image || undefined,
+      url: `${siteUrl}${localizedPath.value}`
+    }
+  ]
+  const faqItems = faqBlock.value?.data?.items
+  if (Array.isArray(faqItems) && faqItems.length) {
+    graph.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqItems
+        .filter((item: any) => item?.question && item?.answer)
+        .map((item: any) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer }
+        }))
+    })
   }
+  return graph.length === 1 ? graph[0] : graph
 })
 
 useHead({
@@ -130,7 +176,10 @@ useHead({
 </script>
 
 <template>
-  <div class="product-page">
+  <div
+    class="product-page"
+    :class="{ 'theme-dark landing-page': isLanding, 'product-page--subnav': navBlocks.length > 0 }"
+  >
     <SiteHeader
       :product-label="model"
       :anchors="navAnchors"
@@ -138,10 +187,17 @@ useHead({
       show-catalog-link
     />
 
+    <component
+      :is="blockMap[b.type]"
+      v-for="b in navBlocks"
+      :key="b.id"
+      :block="b"
+    />
+
     <main v-if="product" id="main-content">
       <div
-        v-for="b in blocks"
-        :id="anchorFor(b)"
+        v-for="b in contentBlocks"
+        :id="anchorFor(b) || undefined"
         :key="b.id"
         class="anchor"
       >
@@ -158,7 +214,7 @@ useHead({
       </div>
     </main>
 
-    <ProductNotes :notes="footnotes" :product-name="product?.name" />
+    <ProductNotes :id="`${slug}-notes`" :notes="footnotes" :product-name="product?.name" />
   </div>
 </template>
 
@@ -166,5 +222,9 @@ useHead({
 .product-page {
   min-height: 100vh;
   background: var(--bg);
+}
+
+.product-page--subnav .anchor {
+  scroll-margin-top: calc(var(--nav-h) + var(--subnav-h) + 16px);
 }
 </style>

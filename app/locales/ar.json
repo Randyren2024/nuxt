@@ -48,6 +48,12 @@
     "meta": "المواصفات قابلة للتغيير دون إشعار مسبق.",
     "label": "ملاحظات"
   },
+  "landing": {
+    "prev": "الشريحة السابقة",
+    "next": "الشريحة التالية",
+    "closeVideo": "إغلاق الفيديو",
+    "openVideo": "فتح على YouTube"
+  },
   "empty": {
     "eyebrow": "404",
     "title": "هذا المنتج غير متوفر",
@@ -86,7 +92,11 @@
     "explore": "استكشف",
     "products": "المنتجات",
     "applications": "التطبيقات",
-    "contact": "اتصل بنا",
+    "contact": {
+      "phone": "+86 16788684420",
+      "email": "info{'@'}droneworld.tech",
+      "address": "Shenzhen, China"
+    },
     "company": "الشركة",
     "about": "من نحن",
     "news": "الأخبار",
@@ -96,11 +106,6 @@
       "title": "تسعير عالمي مخصص لك",
       "text": "أخبرنا عن مهمتك — الحمولة، ظروف الموقع، الجدول الزمني. سيقوم فريقنا بإعداد عرض سعر مناسب لمشروعك.",
       "visit": "عرض المنتجات"
-    },
-    "contact": {
-      "phone": "+86 16788684420",
-      "email": "info{'@'}droneworld.tech",
-      "address": "Shenzhen, China"
     }
   },
   "products": {

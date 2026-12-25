@@ -8,7 +8,7 @@ const { t } = useI18n()
 const items = computed(() =>
   (props.notes ?? []).map((note) => {
     const text = String(note)
-    const match = text.match(/^(\*{1,3}|\d+\.)\s+/)
+    const match = text.match(/^(\*{1,4}|\d+\.)\s+/)
     return match ? { mark: match[1], text: text.slice(match[0].length) } : { mark: '', text }
   })
 )

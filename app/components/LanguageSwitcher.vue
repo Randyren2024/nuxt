@@ -37,7 +37,7 @@ function onChange(event: Event) {
   border: 1px solid var(--line-strong);
   border-radius: var(--pill);
   background: var(--brand-white);
-  color: var(--text-dim);
+  color: var(--brand-graphite);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.06em;

@@ -27,6 +27,7 @@
   --gutter: 24px;
   --section-y: clamp(72px, 8vw, 112px);
   --nav-h: 76px;
+  --subnav-h: 56px;
   --shadow-sm: 0 8px 24px rgba(13, 13, 13, 0.08);
   --shadow-lg: 0 24px 64px rgba(13, 13, 13, 0.16);
   --duration-fast: 160ms;
@@ -201,6 +202,13 @@ textarea {
 
 .muted {
   color: var(--text-mute);
+}
+
+.gradient-text {
+  background: linear-gradient(105deg, #8eaeff, #b9c9ff 38%, #e2e9ff 68%, #ffffff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .btn {

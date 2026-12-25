@@ -48,6 +48,12 @@
     "meta": "Specifications subject to change without notice.",
     "label": "Notes"
   },
+  "landing": {
+    "prev": "Previous slide",
+    "next": "Next slide",
+    "closeVideo": "Close video",
+    "openVideo": "Open on YouTube"
+  },
   "empty": {
     "eyebrow": "404",
     "title": "This product is not available",
@@ -86,7 +92,11 @@
     "explore": "Explore",
     "products": "Products",
     "applications": "Applications",
-    "contact": "Contact",
+    "contact": {
+      "phone": "+86 16788684420",
+      "email": "info{'@'}droneworld.tech",
+      "address": "Shenzhen, China"
+    },
     "company": "Company",
     "about": "About",
     "news": "News",
@@ -96,11 +106,6 @@
       "title": "Tailored pricing for your operation",
       "text": "Tell us about your mission — payload, site conditions, timeline. Our team will prepare a project-fit quotation.",
       "visit": "View products"
-    },
-    "contact": {
-      "phone": "+86 16788684420",
-      "email": "info{'@'}droneworld.tech",
-      "address": "Shenzhen, China"
     }
   },
   "products": {

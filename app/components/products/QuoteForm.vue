@@ -160,6 +160,12 @@ async function submit(e: Event) {
   background: var(--brand-white);
   color: var(--brand-ink);
   color-scheme: light;
+  /* The form card is always light, so its inner tokens must not inherit a dark parent theme. */
+  --text: var(--brand-ink);
+  --text-dim: rgba(13, 13, 13, 0.68);
+  --text-mute: rgba(13, 13, 13, 0.52);
+  --line: rgba(13, 13, 13, 0.1);
+  --line-strong: rgba(13, 13, 13, 0.18);
 }
 
 .quote__intro + .quote__form {
