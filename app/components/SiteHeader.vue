@@ -1,11 +1,31 @@
 <script setup lang="ts">
 import BrandLogo from './BrandLogo.vue'
+
+const props = withDefaults(
+  defineProps<{
+    anchors?: Array<{ id: string; label: string }>
+    quoteHref?: string
+    productLabel?: string
+    showCatalogLink?: boolean
+  }>(),
+  {
+    anchors: () => [],
+    quoteHref: '',
+    productLabel: '',
+    showCatalogLink: false
+  }
+)
+
 const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 const menuOpen = ref(false)
+const dropdownOpen = ref(false)
 const menuButton = ref<HTMLButtonElement | null>(null)
 const menuId = 'header-mobile-menu'
+const dropdownId = 'header-products-dropdown'
+
+const defaultQuoteHref = computed(() => props.quoteHref || `${localePath('/')}#home-quote`)
 
 function closeMenu(restoreFocus = false) {
   if (!menuOpen.value) return
@@ -14,10 +34,28 @@ function closeMenu(restoreFocus = false) {
 }
 
 function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') closeMenu(true)
+  if (event.key === 'Escape') {
+    if (dropdownOpen.value) {
+      dropdownOpen.value = false
+      return
+    }
+    closeMenu(true)
+  }
 }
 
-watch(() => route.fullPath, () => closeMenu())
+function isActive(path: string) {
+  const target = localePath(path)
+  if (path === '/') return route.path === target
+  return route.path === target || route.path.startsWith(`${target}/`)
+}
+
+watch(
+  () => route.fullPath,
+  () => {
+    closeMenu()
+    dropdownOpen.value = false
+  }
+)
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
@@ -31,64 +69,73 @@ const productCategories = [
 <template>
   <header class="header">
     <div class="container header__inner">
-      <router-link :to="localePath('/')" class="header__logo">
+      <NuxtLink :to="localePath('/')" class="header__logo">
         <BrandLogo variant="full" />
-      </router-link>
+      </NuxtLink>
 
-      <nav class="header__nav" :class="{ 'header__nav--open': menuOpen }">
+      <nav class="header__nav" aria-label="Primary">
         <ul class="header__nav-list">
           <li>
-            <NuxtLink :to="localePath('/')" class="header__nav-link">
+            <NuxtLink
+              :to="localePath('/')"
+              class="header__nav-link"
+              :class="{ 'header__nav-link--active': isActive('/') }"
+            >
               {{ t('nav.home') }}
             </NuxtLink>
           </li>
-          <li class="header__dropdown">
-            <NuxtLink :to="localePath('/products')" class="header__nav-link header__nav-link--has-children">
+          <li
+            class="header__dropdown"
+            @mouseenter="dropdownOpen = true"
+            @mouseleave="dropdownOpen = false"
+          >
+            <button
+              type="button"
+              class="header__nav-link header__nav-link--has-children"
+              :class="{ 'header__nav-link--active': isActive('/products') }"
+              :aria-expanded="dropdownOpen"
+              :aria-controls="dropdownId"
+              @click="dropdownOpen = !dropdownOpen"
+            >
               {{ t('nav.products') }}
               <span class="header__nav-arrow" aria-hidden="true">▾</span>
-            </NuxtLink>
-            <ul class="header__dropdown-menu">
+            </button>
+            <ul
+              v-show="dropdownOpen"
+              :id="dropdownId"
+              class="header__dropdown-menu"
+            >
               <li>
-                <NuxtLink :to="{ path: localePath('/products'), query: { category: 'all' } }" class="header__dropdown-link">
+                <NuxtLink
+                  :to="{ path: localePath('/products'), query: { category: 'all' } }"
+                  class="header__dropdown-link"
+                  @click="dropdownOpen = false"
+                >
                   {{ t('products.all') }}
                 </NuxtLink>
               </li>
               <li v-for="cat in productCategories" :key="cat.key">
-                <NuxtLink :to="{ path: localePath('/products'), query: { category: cat.key } }" class="header__dropdown-link">
+                <NuxtLink
+                  :to="{ path: localePath('/products'), query: { category: cat.key } }"
+                  class="header__dropdown-link"
+                  @click="dropdownOpen = false"
+                >
                   {{ cat.label }}
                 </NuxtLink>
               </li>
             </ul>
           </li>
-          <li>
-            <NuxtLink :to="localePath('/cases')" class="header__nav-link">
-              {{ t('nav.cases') }}
-            </NuxtLink>
-          </li>
-          <li>
-            <NuxtLink :to="localePath('/news')" class="header__nav-link">
-              {{ t('nav.news') }}
-            </NuxtLink>
-          </li>
-          <li>
-            <NuxtLink :to="localePath('/about')" class="header__nav-link">
-              {{ t('nav.about') }}
-            </NuxtLink>
-          </li>
-          <li>
-            <NuxtLink :to="localePath('/contact')" class="header__nav-link">
-              {{ t('nav.contact') }}
-            </NuxtLink>
+          <li v-for="anchor in props.anchors" :key="anchor.id">
+            <a class="header__nav-link" :href="`#${anchor.id}`">{{ anchor.label }}</a>
           </li>
         </ul>
       </nav>
 
       <div class="header__actions">
         <LanguageSwitcher />
-        <NuxtLink :to="localePath('/contact')" class="btn btn--sm header__cta">
-          {{ t('nav.contact') }}
-          <span class="btn__arrow">▸</span>
-        </NuxtLink>
+        <a :href="defaultQuoteHref" class="btn btn--sm header__cta">
+          {{ t('nav.quoteCta') }}
+        </a>
         <button
           ref="menuButton"
           class="header__menu-toggle"
@@ -115,28 +162,27 @@ const productCategories = [
           </li>
           <li>
             <NuxtLink :to="localePath('/products')" class="header__mobile-link" @click="closeMenu()">
-              {{ t('nav.products') }}
+              {{ t('products.all') }}
             </NuxtLink>
           </li>
-          <li>
-            <NuxtLink :to="localePath('/cases')" class="header__mobile-link" @click="closeMenu()">
-              {{ t('nav.cases') }}
+          <li v-for="cat in productCategories" :key="cat.key">
+            <NuxtLink
+              :to="{ path: localePath('/products'), query: { category: cat.key } }"
+              class="header__mobile-link header__mobile-link--sub"
+              @click="closeMenu()"
+            >
+              {{ cat.label }}
             </NuxtLink>
           </li>
-          <li>
-            <NuxtLink :to="localePath('/news')" class="header__mobile-link" @click="closeMenu()">
-              {{ t('nav.news') }}
-            </NuxtLink>
+          <li v-for="anchor in props.anchors" :key="anchor.id">
+            <a class="header__mobile-link" :href="`#${anchor.id}`" @click="closeMenu()">
+              {{ anchor.label }}
+            </a>
           </li>
           <li>
-            <NuxtLink :to="localePath('/about')" class="header__mobile-link" @click="closeMenu()">
-              {{ t('nav.about') }}
-            </NuxtLink>
-          </li>
-          <li>
-            <NuxtLink :to="localePath('/contact')" class="header__mobile-link btn btn--primary" @click="closeMenu()">
-              {{ t('nav.contact') }}
-            </NuxtLink>
+            <a class="header__mobile-link btn" :href="defaultQuoteHref" @click="closeMenu()">
+              {{ t('nav.quoteCta') }}
+            </a>
           </li>
         </ul>
       </nav>
@@ -150,7 +196,9 @@ const productCategories = [
   top: 0;
   z-index: 100;
   border-bottom: 1px solid var(--line);
-  background: var(--bg);
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .header__inner {
@@ -169,11 +217,6 @@ const productCategories = [
   display: flex;
   align-items: center;
   flex: none;
-}
-
-.header__logo img {
-  height: 40px;
-  width: auto;
 }
 
 .header__nav {
@@ -199,10 +242,20 @@ const productCategories = [
   color: var(--text-dim);
   text-decoration: none;
   white-space: nowrap;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
 }
 
-.header__nav-link:hover {
+.header__nav-link:hover,
+.header__nav-link--active {
   color: var(--text);
+}
+
+.header__nav-link--active {
+  font-weight: 600;
 }
 
 .header__nav-link--has-children {
@@ -219,12 +272,11 @@ const productCategories = [
 }
 
 .header__dropdown-menu {
-  display: none;
   position: absolute;
-  top: 100%;
+  top: calc(100% + 8px);
   left: 0;
   min-width: 200px;
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
@@ -232,10 +284,6 @@ const productCategories = [
   list-style: none;
   margin: 0;
   z-index: 200;
-}
-
-.header__dropdown:hover .header__dropdown-menu {
-  display: block;
 }
 
 .header__dropdown-link {
@@ -250,7 +298,7 @@ const productCategories = [
 
 .header__dropdown-link:hover {
   color: var(--text);
-  background: rgba(var(--primary-rgb), 0.06);
+  background: rgba(var(--primary-rgb), 0.08);
 }
 
 .header__actions {
@@ -263,10 +311,6 @@ const productCategories = [
   display: inline-flex;
   align-items: center;
   gap: 6px;
-}
-
-.btn__arrow {
-  font-size: 0.6em;
 }
 
 .header__menu-toggle {
@@ -324,6 +368,12 @@ const productCategories = [
   padding: 24px var(--gutter) 32px;
 }
 
+.header__mobile-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 .header__mobile-link {
   display: block;
   min-height: 52px;
@@ -334,6 +384,18 @@ const productCategories = [
   font-size: 0.94rem;
   font-weight: 500;
   text-decoration: none;
+}
+
+.header__mobile-link--sub {
+  padding-inline-start: 16px;
+  color: var(--text-dim);
+  font-size: 0.88rem;
+}
+
+.header__mobile-link.btn {
+  margin-block-start: 16px;
+  border-bottom: 0;
+  text-align: center;
 }
 
 @media (min-width: 1080px) {
@@ -347,7 +409,9 @@ const productCategories = [
 }
 
 @media (max-width: 1079px) {
-  .header__nav,
+  .header__nav {
+    display: none;
+  }
   .header__cta {
     display: none;
   }

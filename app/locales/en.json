@@ -40,6 +40,7 @@
     "messagePh": "Mission profile, payload, site conditions, timeline…",
     "submit": "Request a quote",
     "sending": "Sending…",
+    "moreFields": "Add company, country or configuration",
     "hint": "We use these details only to respond to this inquiry.",
     "ok": "Thanks — your enquiry is in. Our team will reply shortly.",
     "error": "Something went wrong. Please email info{'@'}droneworld.tech instead."
@@ -63,8 +64,8 @@
   "home": {
     "empty": "No published product yet.",
     "seo": {
-      "title": "Drone World — Industrial UAV Systems",
-      "description": "Drone World supplies industrial UAV platforms, payloads and support for agriculture, logistics, public safety and mapping missions worldwide."
+      "title": "Partdro — Industrial UAV Systems",
+      "description": "Partdro supplies industrial UAV platforms for agriculture, cargo and facade cleaning missions worldwide."
     },
     "nav": {
       "products": "Products",
@@ -80,10 +81,12 @@
   "catalog": {
     "eyebrow": "Catalog",
     "title": "All products",
-    "description": "Explore our range of industrial UAV platforms and payloads for agriculture, logistics, public safety and mapping.",
+    "description": "Explore industrial UAV platforms for agriculture, logistics and facade cleaning.",
+    "filterLabel": "Filter by category",
+    "emptyFilter": "No products in this category yet. Try another filter or view all products.",
     "seo": {
-      "title": "Industrial Drone Catalog — Drone World",
-      "description": "Browse Drone World's industrial UAV platforms, payloads and configurations for agriculture, logistics, public safety and mapping."
+      "title": "Industrial Drone Catalog — Partdro",
+      "description": "Browse Partdro industrial UAV platforms for agriculture, cargo and cleaning."
     }
   },
   "footer": {
@@ -97,10 +100,15 @@
       "email": "info{'@'}droneworld.tech",
       "address": "Shenzhen, China"
     },
+    "contactLabels": {
+      "phone": "Phone",
+      "email": "Email",
+      "location": "Location"
+    },
     "company": "Company",
     "about": "About",
     "news": "News",
-    "copyright": "© {year} Drone World. All rights reserved.",
+    "copyright": "© {year} Partdro. All rights reserved.",
     "cta": {
       "eyebrow": "Request a quote",
       "title": "Tailored pricing for your operation",

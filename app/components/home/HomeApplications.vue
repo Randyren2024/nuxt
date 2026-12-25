@@ -60,8 +60,7 @@ const items = computed<any[]>(() =>
 .app__img {
   width: 100%;
   height: 100%;
-  padding: 16px;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .app__body {
@@ -73,7 +72,7 @@ const items = computed<any[]>(() =>
   color: var(--primary-soft);
   font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
 }
 
 .app__title {
