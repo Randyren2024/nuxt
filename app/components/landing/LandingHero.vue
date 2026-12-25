@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import LandingVideoModal from '~/components/landing/LandingVideoModal.vue'
+import { parseVideoUrl } from '~/utils/video'
+
 interface Block {
   id: string
   type: string
@@ -15,7 +18,6 @@ interface Action {
 
 const props = defineProps<{ block: Block }>()
 const d = computed(() => props.block.data as Record<string, any>)
-const { t } = useI18n()
 const resolveLink = useLandingLink()
 
 const title = computed(() => String(d.value.title || ''))
@@ -27,46 +29,9 @@ const actions = computed<Action[]>(() =>
     .filter((a: Action) => a.action !== 'video' || Boolean(videoUrl.value))
 )
 
-type ParsedVideo =
-  | { kind: 'youtube'; id: string; start: number }
-  | { kind: 'file'; src: string }
-  | { kind: 'iframe'; src: string }
-
-const parsedVideo = computed<ParsedVideo | null>(() => {
-  const raw = videoUrl.value
-  if (!raw) return null
-  try {
-    const u = new URL(raw)
-    const host = u.hostname.replace(/^www\./, '')
-    let id = ''
-    if (host === 'youtu.be') id = u.pathname.slice(1).split('/')[0] || ''
-    else if (host.endsWith('youtube.com') || host.endsWith('youtube-nocookie.com')) {
-      if (u.pathname.startsWith('/embed/')) id = u.pathname.split('/')[2] || ''
-      else if (u.pathname.startsWith('/shorts/')) id = u.pathname.split('/')[2] || ''
-      else id = u.searchParams.get('v') || ''
-    }
-    if (id) {
-      const t = (u.searchParams.get('t') || u.searchParams.get('start') || '').match(/^(\d+)(s|m|h)?$/)
-      const start = t ? Number(t[1]) * (t[2] === 'm' ? 60 : t[2] === 'h' ? 3600 : 1) : 0
-      return { kind: 'youtube', id, start }
-    }
-    if (/\.(mp4|webm)(\?|$)/i.test(u.pathname + u.search)) return { kind: 'file', src: raw }
-  } catch {
-    // fall through to generic iframe
-  }
-  return { kind: 'iframe', src: raw }
-})
-
-const embedSrc = computed(() => {
-  const v = parsedVideo.value
-  if (!v || v.kind !== 'youtube') return ''
-  const params = new URLSearchParams({ autoplay: '1', rel: '0', modestbranding: '1' })
-  if (v.start) params.set('start', String(v.start))
-  return `https://www.youtube-nocookie.com/embed/${v.id}?${params.toString()}`
-})
+const parsedVideo = computed(() => parseVideoUrl(videoUrl.value))
 
 const videoOpen = ref(false)
-const closeBtn = ref<HTMLButtonElement | null>(null)
 
 function openVideo() {
   if (!parsedVideo.value) return
@@ -75,24 +40,6 @@ function openVideo() {
 function closeVideo() {
   videoOpen.value = false
 }
-function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape' && videoOpen.value) closeVideo()
-}
-
-watch(videoOpen, async (open) => {
-  if (!import.meta.client) return
-  document.documentElement.style.overflow = open ? 'hidden' : ''
-  if (open) {
-    await nextTick()
-    closeBtn.value?.focus()
-  }
-})
-
-onMounted(() => window.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => {
-  window.removeEventListener('keydown', onKeydown)
-  if (import.meta.client) document.documentElement.style.overflow = ''
-})
 </script>
 
 <template>
@@ -137,50 +84,13 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <Teleport to="body">
-      <div
-        v-if="videoOpen && parsedVideo"
-        class="landing-video"
-        role="dialog"
-        aria-modal="true"
-        :aria-label="videoLabel || title"
-        @click.self="closeVideo"
-      >
-        <div class="landing-video__box">
-          <button
-            ref="closeBtn"
-            type="button"
-            class="landing-video__close"
-            :aria-label="t('landing.closeVideo')"
-            @click="closeVideo"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            </svg>
-          </button>
-          <div class="landing-video__frame">
-            <iframe
-              v-if="parsedVideo.kind === 'youtube'"
-              :src="embedSrc"
-              :title="videoLabel || title"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-            />
-            <video v-else-if="parsedVideo.kind === 'file'" :src="parsedVideo.src" controls autoplay playsinline />
-            <iframe v-else :src="parsedVideo.src" :title="videoLabel || title" allowfullscreen />
-          </div>
-          <a
-            v-if="videoUrl && parsedVideo.kind === 'youtube'"
-            class="landing-video__link"
-            :href="videoUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {{ t('landing.openVideo') }}
-          </a>
-        </div>
-      </div>
-    </Teleport>
+    <LandingVideoModal
+      :open="videoOpen"
+      :video-url="videoUrl"
+      :label="videoLabel"
+      :title="title"
+      @close="closeVideo"
+    />
   </header>
 </template>
 
@@ -287,74 +197,6 @@ onBeforeUnmount(() => {
   border-inline-start: 9px solid currentColor;
 }
 
-/* Video modal (teleported to body) */
-.landing-video {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgba(0, 0, 0, 0.84);
-  backdrop-filter: blur(8px);
-}
-
-.landing-video__box {
-  position: relative;
-  width: min(1080px, 100%);
-}
-
-.landing-video__frame {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: #000;
-  box-shadow: var(--shadow-lg);
-}
-
-.landing-video__frame iframe,
-.landing-video__frame video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.landing-video__close {
-  position: absolute;
-  inset-block-start: -48px;
-  inset-inline-end: 0;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.44);
-  border-radius: 50%;
-  background: transparent;
-  color: #fff;
-  cursor: pointer;
-  transition: background var(--duration-fast) ease;
-}
-
-.landing-video__close:hover {
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.landing-video__link {
-  display: inline-block;
-  margin-block-start: 14px;
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 0.82rem;
-}
-
-.landing-video__link:hover {
-  color: #fff;
-}
-
 @media (max-width: 960px) {
   .landing-hero {
     min-height: min(620px, 82vh);
@@ -370,15 +212,4 @@ onBeforeUnmount(() => {
   }
 }
 
-@media (max-width: 640px) {
-  .landing-video {
-    padding: 16px;
-  }
-
-  .landing-video__close {
-    inset-block-start: 8px;
-    inset-inline-end: 8px;
-    background: rgba(0, 0, 0, 0.6);
-  }
-}
 </style>

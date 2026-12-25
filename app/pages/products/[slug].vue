@@ -22,6 +22,7 @@ import LandingBento from '~/components/landing/LandingBento.vue'
 import LandingShowcase from '~/components/landing/LandingShowcase.vue'
 import LandingAccordion from '~/components/landing/LandingAccordion.vue'
 import LandingCarousel from '~/components/landing/LandingCarousel.vue'
+import LandingVideos from '~/components/landing/LandingVideos.vue'
 import LandingApplications from '~/components/landing/LandingApplications.vue'
 import LandingPackages from '~/components/landing/LandingPackages.vue'
 
@@ -48,6 +49,7 @@ const blockMap: Record<string, Component> = {
   landing_showcase: LandingShowcase,
   landing_accordion: LandingAccordion,
   landing_carousel: LandingCarousel,
+  landing_videos: LandingVideos,
   landing_applications: LandingApplications,
   landing_packages: LandingPackages
 }
@@ -73,6 +75,7 @@ const sectionIds = computed<Record<string, string>>(() => ({
   metrics: `${slug.value}-metrics`,
   overview: `${slug.value}-overview`,
   landing_intro: `${slug.value}-overview`,
+  landing_videos: `${slug.value}-videos`,
   feature_list: `${slug.value}-architecture`,
   endurance_curve: `${slug.value}-endurance`,
   numbered_cards: `${slug.value}-envelope`,

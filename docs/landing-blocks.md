@@ -107,6 +107,18 @@ Horizontally scrolling card carousel (3 cards desktop, 2 ≤ 1000 px, 82 % width
 | `eyebrow`, `title`, `description` | string? | Header. |
 | `items[]` | `{ title, text?, image_url?, image_alt? }[]` | Cards. |
 
+### `landing_videos` — LandingVideos
+
+Video gallery with poster cards that open a shared lightbox modal. Exactly five items get an editorial 2-over-3 grid; any other count falls back to a 3-column grid (2 columns ≤ 1000 px, 1 column ≤ 640 px).
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `anchor` | string? | Explicit section anchor. |
+| `eyebrow`, `title`, `description` | string? | Header. |
+| `items[]` | `{ title, tag?, text?, video_url, video_label?, image_url?, image_alt?, duration? }[]` | `video_url` accepts YouTube links (embedded through `youtube-nocookie.com`), direct `.mp4` / `.webm` files, or a generic iframe URL. `image_url` is the poster shown on the card (bucket URL). `tag` is the small uppercase label above the title; `duration` is the badge shown on the poster. |
+
+The modal is shared with `landing_hero` (`LandingVideoModal.vue` + `app/utils/video.ts`): Escape, backdrop click and the close button dismiss it, and YouTube clips show an “Open on YouTube” link.
+
 ### `landing_applications` — LandingApplications
 
 Centered gradient heading with a 2-column image-card grid.
