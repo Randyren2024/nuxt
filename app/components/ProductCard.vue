@@ -9,7 +9,16 @@ interface Product {
 
 const props = defineProps<{ product: Product }>()
 const localePath = useLocalePath()
+const { t } = useI18n()
 const productPath = computed(() => localePath(`/products/${props.product.slug}`))
+
+const category = computed(() => {
+  const hay = `${props.product.slug} ${props.product.name} ${props.product.tagline || ''}`.toLowerCase()
+  if (/agric|spray|plant|crop|fp800|farming/.test(hay)) return t('products.category.agricultural')
+  if (/cargo|lift|transport|delivery|logistics|heavy/.test(hay)) return t('products.category.cargo')
+  if (/clean|facade|wash|window|tethered/.test(hay)) return t('products.category.cleaning')
+  return null
+})
 </script>
 
 <template>
@@ -22,7 +31,8 @@ const productPath = computed(() => localePath(`/products/${props.product.slug}`)
           :alt="props.product.name"
           loading="lazy"
         >
-        <span v-else class="product-card__placeholder" aria-hidden="true">DRONE WORLD</span>
+        <span v-else class="product-card__placeholder" aria-hidden="true">PARTEDRO</span>
+        <span v-if="category" class="product-card__badge">{{ category }}</span>
       </span>
       <span class="product-card__body">
         <span class="product-card__name">{{ props.product.name }}</span>
@@ -57,6 +67,7 @@ const productPath = computed(() => localePath(`/products/${props.product.slug}`)
 }
 
 .product-card__media {
+  position: relative;
   display: grid;
   aspect-ratio: 4 / 3;
   place-items: center;
@@ -77,11 +88,25 @@ const productPath = computed(() => localePath(`/products/${props.product.slug}`)
   transform: scale(1.025);
 }
 
+.product-card__badge {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--primary-soft);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .product-card__placeholder {
   color: var(--text-mute);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
 }
 
 .product-card__body {
