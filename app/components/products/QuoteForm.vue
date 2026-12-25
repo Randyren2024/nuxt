@@ -14,8 +14,9 @@ const form = reactive({ name: '', email: '', phone: '', company: '', country: ''
 const sending = ref(false)
 const status = ref<'idle' | 'ok' | 'error'>('idle')
 const msg = ref('')
+const showMore = ref(false)
 
-const editions = computed<string[]>(() => (d.value.editions ?? ['Standard', 'Pro']).slice(0, 6))
+const editions = computed<string[]>(() => (d.value.editions ?? []).filter(Boolean).slice(0, 6))
 const bullets = computed<string[]>(() => d.value.bullets ?? [])
 const analytics = useAnalytics()
 
@@ -34,7 +35,7 @@ async function submit(e: Event) {
     status.value = 'ok'
     msg.value = t('form.ok')
     analytics.contactFormSubmission('quote', 'quote_form')
-    Object.keys(form).forEach((k) => (form[k] = ''))
+    Object.keys(form).forEach((k) => (form[k as keyof typeof form] = ''))
   } catch {
     status.value = 'error'
     msg.value = t('form.error')
@@ -70,25 +71,37 @@ async function submit(e: Event) {
           <span class="field__label">{{ t('form.phone') }}</span>
           <input v-model="form.phone" type="tel" autocomplete="tel" :placeholder="t('form.phonePh')">
         </label>
-        <label class="field">
-          <span class="field__label">{{ t('form.company') }}</span>
-          <input v-model="form.company" type="text" autocomplete="organization" :placeholder="t('form.companyPh')">
-        </label>
-        <label class="field">
-          <span class="field__label">{{ t('form.country') }}</span>
-          <input v-model="form.country" type="text" autocomplete="country-name" :placeholder="t('form.countryPh')">
-        </label>
-        <label class="field">
-          <span class="field__label">{{ d.select_label || t('quote.selectLabel') }}</span>
-          <select v-model="form.edition">
-            <option value="" disabled>{{ d.select_placeholder || t('quote.selectPlaceholder') }}</option>
-            <option v-for="e in editions" :key="e" :value="e">{{ e }}</option>
-          </select>
-        </label>
         <label class="field field--full">
           <span class="field__label">{{ t('form.message') }}</span>
           <textarea v-model="form.message" rows="4" :placeholder="t('form.messagePh')"></textarea>
         </label>
+
+        <button
+          v-if="!showMore"
+          type="button"
+          class="quote__more"
+          @click="showMore = true"
+        >
+          {{ t('form.moreFields') }}
+        </button>
+
+        <template v-if="showMore">
+          <label class="field">
+            <span class="field__label">{{ t('form.company') }}</span>
+            <input v-model="form.company" type="text" autocomplete="organization" :placeholder="t('form.companyPh')">
+          </label>
+          <label class="field">
+            <span class="field__label">{{ t('form.country') }}</span>
+            <input v-model="form.country" type="text" autocomplete="country-name" :placeholder="t('form.countryPh')">
+          </label>
+          <label v-if="editions.length" class="field field--full">
+            <span class="field__label">{{ d.select_label || t('quote.selectLabel') }}</span>
+            <select v-model="form.edition">
+              <option value="" disabled>{{ d.select_placeholder || t('quote.selectPlaceholder') }}</option>
+              <option v-for="e in editions" :key="e" :value="e">{{ e }}</option>
+            </select>
+          </label>
+        </template>
 
         <label class="honeypot" aria-hidden="true">
           <span>Website</span>
@@ -160,7 +173,6 @@ async function submit(e: Event) {
   background: var(--brand-white);
   color: var(--brand-ink);
   color-scheme: light;
-  /* The form card is always light, so its inner tokens must not inherit a dark parent theme. */
   --text: var(--brand-ink);
   --text-dim: rgba(13, 13, 13, 0.68);
   --text-mute: rgba(13, 13, 13, 0.52);
@@ -183,7 +195,7 @@ async function submit(e: Event) {
   color: var(--text-mute);
   font-size: 0.67rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -221,13 +233,25 @@ async function submit(e: Event) {
 .field select:focus,
 .field textarea:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(24, 136, 200, 0.12);
 }
 
 .field select {
   appearance: auto;
   padding-inline-end: 14px;
   background-image: none;
+}
+
+.quote__more {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary-soft);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .honeypot {
@@ -291,7 +315,8 @@ async function submit(e: Event) {
 
   .field--full,
   .quote__actions,
-  .quote__msg {
+  .quote__msg,
+  .quote__more {
     grid-column: 1 / -1;
   }
 }
