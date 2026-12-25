@@ -29,15 +29,19 @@ import LandingPackages from '~/components/landing/LandingPackages.vue'
 const blockMap: Record<string, Component> = {
   hero: ProductHero,
   metrics: KeyMetrics,
+  'power-metrics': KeyMetrics,
   overview: OverviewSection,
   feature_list: FeatureList,
+  'feature-block': FeatureList,
   endurance_curve: EnduranceCurve,
   numbered_cards: NumberedCards,
   applications: Applications,
   video: VideoDemo,
   spec_table: SpecTable,
+  specifications: SpecTable,
   faq: FaqList,
   quote: QuoteForm,
+  'quote-cta': QuoteForm,
   editions: EditionsTable,
   payload_grid: PayloadGrid,
   deployments: Deployments,
@@ -47,11 +51,13 @@ const blockMap: Record<string, Component> = {
   landing_intro: LandingIntro,
   landing_bento: LandingBento,
   landing_showcase: LandingShowcase,
+  showcase: LandingShowcase,
   landing_accordion: LandingAccordion,
   landing_carousel: LandingCarousel,
   landing_videos: LandingVideos,
   landing_applications: LandingApplications,
-  landing_packages: LandingPackages
+  landing_packages: LandingPackages,
+  packages: LandingPackages
 }
 
 const route = useRoute()
