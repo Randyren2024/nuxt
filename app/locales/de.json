@@ -5,7 +5,18 @@
     "endurance": "Ausdauer",
     "specs": "Spezifikationen",
     "quote": "Angebot",
-    "quoteCta": "Angebot anfordern"
+    "quoteCta": "Angebot anfordern",
+    "products": "Produkte",
+    "sectionNavigation": "Abschnittsnavigation",
+    "mobileNavigation": "Mobile Navigation",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "language": "Sprache",
+    "home": "Startseite",
+    "cases": "Fallstudien",
+    "news": "Neuigkeiten",
+    "about": "Über uns",
+    "contact": "Kontakt"
   },
   "quote": {
     "eyebrow": "Globale Preise, auf Sie zugeschnitten",
@@ -34,7 +45,8 @@
     "error": "Etwas ist schiefgelaufen. Bitte schreiben Sie an info{'@'}droneworld.tech."
   },
   "notes": {
-    "meta": "Spezifikationen können sich ohne Vorankündigung ändern."
+    "meta": "Spezifikationen können sich ohne Vorankündigung ändern.",
+    "label": "Hinweise"
   },
   "empty": {
     "eyebrow": "404",
@@ -43,6 +55,60 @@
     "cta": "Zurück zur Startseite"
   },
   "home": {
-    "empty": "Noch kein veröffentlichtes Produkt."
+    "empty": "Noch kein veröffentlichtes Produkt.",
+    "seo": {
+      "title": "Drone World — Industrielle UAV-Systeme",
+      "description": "Drone World liefert industrielle UAV-Plattformen, Nutzlasten und Support für Landwirtschaft, Logistik, öffentliche Sicherheit und Vermessung weltweit."
+    },
+    "nav": {
+      "products": "Produkte",
+      "capabilities": "Fähigkeiten",
+      "applications": "Anwendungen",
+      "contact": "Kontakt"
+    },
+    "viewAll": "Alle Produkte ansehen"
+  },
+  "common": {
+    "skipToContent": "Zum Inhalt springen"
+  },
+  "catalog": {
+    "eyebrow": "Katalog",
+    "title": "Alle Produkte",
+    "description": "Entdecken Sie unsere UAV-Plattformen und Nutzlasten für Landwirtschaft, Logistik, öffentliche Sicherheit und Vermessung.",
+    "seo": {
+      "title": "Katalog für Industriedrohnen — Drone World",
+      "description": "Entdecken Sie UAV-Plattformen, Nutzlasten und Konfigurationen von Drone World für Landwirtschaft, Logistik, öffentliche Sicherheit und Vermessung."
+    }
+  },
+  "footer": {
+    "statement": "Industriedrohnen, Nutzlasten und Support für Unternehmen und Behörden weltweit.",
+    "navigation": "Navigation",
+    "explore": "Entdecken",
+    "products": "Produkte",
+    "applications": "Anwendungen",
+    "contact": "Kontakt",
+    "company": "Unternehmen",
+    "about": "Über uns",
+    "news": "Neuigkeiten",
+    "copyright": "© {year} Drone World. Alle Rechte vorbehalten.",
+    "cta": {
+      "eyebrow": "Angebot anfordern",
+      "title": "Maßgeschneiderte Preise für Ihren Betrieb",
+      "text": "Sagen Sie uns, worum es geht — Nutzlast, Standortbedingungen, Zeitplan. Unser Team erstellt ein passendes Angebot für Ihr Projekt.",
+      "visit": "Produkte ansehen"
+    },
+    "contact": {
+      "phone": "+86 16788684420",
+      "email": "info{'@'}droneworld.tech",
+      "address": "Shenzhen, China"
+    }
+  },
+  "products": {
+    "all": "Alle Produkte",
+    "category": {
+      "agricultural": "Landwirtschaft",
+      "cargo": "Fracht",
+      "cleaning": "Reinigung"
+    }
   }
 }

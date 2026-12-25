@@ -21,11 +21,11 @@ const width = (p: any) => `${Math.max((hours(p.value) / max.value) * 100, 8)}%`
 <template>
   <section class="section endurance">
     <div class="container endurance__grid">
-      <header class="section-head">
-        <p class="eyebrow">{{ d.eyebrow || 'Endurance' }}</p>
-        <h2 class="section-title">{{ d.title }}</h2>
-        <p v-if="d.description" class="lede">{{ d.description }}</p>
-      </header>
+      <SectionHeader
+        :eyebrow="d.eyebrow || 'Endurance'"
+        :title="d.title"
+        :description="d.description"
+      />
 
       <div class="endurance__body">
         <p v-if="d.caption" class="endurance__caption">{{ d.caption }}</p>
@@ -68,11 +68,11 @@ const width = (p: any) => `${Math.max((hours(p.value) / max.value) * 100, 8)}%`
 }
 
 .endurance__caption {
+  color: var(--text-mute);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--text-mute);
 }
 
 .bars {
@@ -88,7 +88,7 @@ const width = (p: any) => `${Math.max((hours(p.value) / max.value) * 100, 8)}%`
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 10px;
+  margin-block-end: 10px;
 }
 
 .bar__value {
@@ -99,30 +99,30 @@ const width = (p: any) => `${Math.max((hours(p.value) / max.value) * 100, 8)}%`
 }
 
 .bar__label {
-  font-size: 0.85rem;
   color: var(--text-mute);
+  font-size: 0.85rem;
   letter-spacing: 0.06em;
 }
 
 .bar__track {
   height: 8px;
-  border-radius: var(--pill);
-  background: rgba(255, 255, 255, 0.07);
   overflow: hidden;
+  border-radius: var(--pill);
+  background: var(--line);
 }
 
 .bar__fill {
   display: block;
   height: 100%;
   border-radius: var(--pill);
-  background: linear-gradient(90deg, var(--primary), #ffb066);
+  background: var(--primary);
 }
 
 .callout {
   padding: 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--bg-alt);
+  background: var(--surface);
 }
 
 .callout--media {
@@ -137,12 +137,15 @@ const width = (p: any) => `${Math.max((hours(p.value) / max.value) * 100, 8)}%`
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  aspect-ratio: 4 / 3;
+  padding: 12px;
+  object-fit: contain;
+  background: var(--bg-alt);
 }
 
 .callout__body {
-  padding: 22px 24px 26px;
+  padding-block: 22px 26px;
+  padding-inline: 24px;
 }
 
 .callout__title {
@@ -150,15 +153,15 @@ const width = (p: any) => `${Math.max((hours(p.value) / max.value) * 100, 8)}%`
 }
 
 .callout__desc {
-  margin-top: 8px;
+  margin-block-start: 8px;
   color: var(--text-dim);
   line-height: 1.7;
 }
 
 .endurance__note {
+  color: var(--text-mute);
   font-size: 0.8rem;
   line-height: 1.65;
-  color: var(--text-mute);
 }
 
 @media (min-width: 960px) {
@@ -170,7 +173,7 @@ const width = (p: any) => `${Math.max((hours(p.value) / max.value) * 100, 8)}%`
 
   .callout--media {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    align-items: stretch;
+    align-items: center;
   }
 }
 </style>

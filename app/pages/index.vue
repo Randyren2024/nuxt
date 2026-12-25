@@ -1,8 +1,63 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
+import HomeHero from '~/components/home/HomeHero.vue'
+import HomeProducts from '~/components/home/HomeProducts.vue'
+import HomeCapabilities from '~/components/home/HomeCapabilities.vue'
+import HomeApplications from '~/components/home/HomeApplications.vue'
+import QuoteForm from '~/components/products/QuoteForm.vue'
+
+const blockMap: Record<string, Component> = {
+  hero: HomeHero,
+  products: HomeProducts,
+  capabilities: HomeCapabilities,
+  applications: HomeApplications,
+  quote: QuoteForm
+}
+
+const sectionIds: Record<string, string> = {
+  hero: 'home-hero',
+  products: 'home-products',
+  capabilities: 'home-capabilities',
+  applications: 'home-applications',
+  quote: 'home-quote'
+}
+
 const { t, locale } = useI18n()
 const siteUrl = useRuntimeConfig().public.siteUrl as string
 
-const { data } = await useFetch(() => `/api/content/products?locale=${locale.value}`)
+const [{ data: homeData }, { data: productsData }] = await Promise.all([
+  useFetch(() => `/api/content/home?locale=${locale.value}`),
+  useFetch(() => `/api/content/products?locale=${locale.value}`)
+])
+
+const blocks = computed<any[]>(() =>
+  (homeData.value?.blocks ?? []).filter((b: any) => Boolean(blockMap[b.type]))
+)
+const products = computed<any[]>(() => productsData.value?.products ?? [])
+
+const anchorFor = (b: any) => String(b?.data?.anchor || sectionIds[b.type] || '')
+
+const navAnchors = computed(() => {
+  const available = new Set(blocks.value.map((b: any) => b.type))
+  return [
+    { type: 'products', id: sectionIds.products, label: t('home.nav.products') },
+    { type: 'capabilities', id: sectionIds.capabilities, label: t('home.nav.capabilities') },
+    { type: 'applications', id: sectionIds.applications, label: t('home.nav.applications') }
+  ]
+    .filter((a) => available.has(a.type))
+    .map(({ id, label }) => ({ id, label }))
+})
+
+const localizedPath = computed(() => (locale.value === 'en' ? '/' : `/${locale.value}`))
+
+useSeoMeta({
+  title: () => t('home.seo.title'),
+  description: () => t('home.seo.description'),
+  ogTitle: () => t('home.seo.title'),
+  ogDescription: () => t('home.seo.description'),
+  ogType: 'website',
+  ogUrl: () => `${siteUrl}${localizedPath.value}`
+})
 
 useHead(useLocaleHead())
 
@@ -10,14 +65,14 @@ const structuredData = computed(() => [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Partdro',
+    name: 'Drone World',
     url: siteUrl,
-    logo: `${siteUrl}/brand/logo.webp`
+    logo: `${siteUrl}/droneworld_logo.png`
   },
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Partdro',
+    name: 'Drone World',
     url: siteUrl
   }
 ])
@@ -28,22 +83,37 @@ useHead({
 </script>
 
 <template>
-  <main class="home">
-    <h1>Partdro</h1>
-    <p v-if="!data?.products?.length">{{ t('home.empty') }}</p>
-    <ul v-else>
-      <li v-for="product in data.products" :key="product.id">
-        <NuxtLink :to="locale === 'en' ? `/products/${product.slug}` : `/${locale}/products/${product.slug}`">{{ product.name }}</NuxtLink>
-      </li>
-    </ul>
-  </main>
+  <div class="home-page">
+    <SiteHeader :anchors="navAnchors" quote-href="#home-quote" />
+
+    <main v-if="blocks.length" id="main-content">
+      <div
+        v-for="b in blocks"
+        :id="anchorFor(b)"
+        :key="b.id"
+        class="anchor"
+      >
+        <component
+          :is="blockMap[b.type]"
+          :block="b"
+          v-bind="b.type === 'products' ? { products } : {}"
+        />
+      </div>
+    </main>
+
+    <main v-else id="main-content" class="empty-state">
+      <div class="container empty-state__inner">
+        <p class="eyebrow">Drone World</p>
+        <h1 class="empty-state__title">{{ t('home.seo.title') }}</h1>
+        <p class="empty-state__text">{{ t('home.empty') }}</p>
+      </div>
+    </main>
+  </div>
 </template>
 
 <style scoped>
-.home {
-  max-width: 800px;
-  margin: 4rem auto;
-  padding: 0 1rem;
-  font-family: system-ui, sans-serif;
+.home-page {
+  min-height: 100vh;
+  background: var(--bg);
 }
 </style>

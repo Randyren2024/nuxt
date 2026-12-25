@@ -54,11 +54,12 @@ const metaEntries = computed(() => Object.entries(meta.value))
 }
 
 .overview__figure {
-  margin: 0 0 8px;
+  margin: 0;
+  margin-block-end: 8px;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--bg-deep);
+  background: var(--surface);
 }
 
 .overview__figure img {
@@ -66,31 +67,33 @@ const metaEntries = computed(() => Object.entries(meta.value))
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: center bottom;
+  padding: 16px;
+  object-fit: contain;
 }
 
 .overview__p {
+  max-width: 68ch;
   color: var(--text-dim);
   font-size: 1rem;
   line-height: 1.75;
-  max-width: 68ch;
 }
 
 .overview__meta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
-  margin: 20px 0 0;
-  background: var(--line);
+  margin: 0;
+  margin-block-start: 20px;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  overflow: hidden;
+  background: var(--line);
 }
 
 .overview__meta-item {
-  padding: 20px 22px;
-  background: var(--bg);
+  padding-block: 20px;
+  padding-inline: 22px;
+  background: var(--surface);
 }
 
 .overview__meta-value {
@@ -99,14 +102,15 @@ const metaEntries = computed(() => Object.entries(meta.value))
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 
 .overview__meta-label {
-  margin-top: 6px;
+  margin-block-start: 6px;
+  color: var(--text-mute);
   font-size: 0.74rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-mute);
 }
 
 @media (min-width: 960px) {
@@ -117,12 +121,8 @@ const metaEntries = computed(() => Object.entries(meta.value))
 
   .overview__head {
     position: sticky;
-    top: calc(var(--nav-h) + 32px);
+    inset-block-start: calc(var(--nav-h) + 32px);
     align-self: start;
-  }
-
-  .overview__meta {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 </style>

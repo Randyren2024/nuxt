@@ -37,6 +37,7 @@ const blockMap: Record<string, Component> = {
 const route = useRoute()
 const slug = computed(() => String(route.params.slug || ''))
 const { t, locale } = useI18n()
+const localePath = useLocalePath()
 const siteUrl = useRuntimeConfig().public.siteUrl as string
 
 const { data } = await useFetch(() => `/api/content/product/${slug.value}?locale=${locale.value}`)
@@ -115,8 +116,7 @@ const structuredData = computed(() => {
     name: p.name,
     description: p.seo_description || p.description || undefined,
     image: image || undefined,
-    url: `${siteUrl}${localizedPath.value}`,
-    brand: { '@type': 'Brand', name: 'Partdro' }
+    url: `${siteUrl}${localizedPath.value}`
   }
 })
 
@@ -131,14 +131,14 @@ useHead({
 
 <template>
   <div class="product-page">
-    <ProductNav
-      :product-name="product?.name"
-      :model="model"
+    <SiteHeader
+      :product-label="model"
       :anchors="navAnchors"
       :quote-href="`#${slug}-quote`"
+      show-catalog-link
     />
 
-    <main v-if="product">
+    <main v-if="product" id="main-content">
       <div
         v-for="b in blocks"
         :id="anchorFor(b)"
@@ -149,12 +149,12 @@ useHead({
       </div>
     </main>
 
-    <main v-else class="empty">
-      <div class="container empty__inner">
+    <main v-else id="main-content" class="empty-state">
+      <div class="container empty-state__inner">
         <p class="eyebrow">{{ t('empty.eyebrow') }}</p>
-        <h1 class="section-title">{{ t('empty.title') }}</h1>
-        <p class="lede">{{ t('empty.lede') }}</p>
-        <NuxtLink class="btn empty__cta" to="/">{{ t('empty.cta') }}</NuxtLink>
+        <h1 class="empty-state__title">{{ t('empty.title') }}</h1>
+        <p class="empty-state__text">{{ t('empty.lede') }}</p>
+        <NuxtLink class="btn" :to="localePath('/')">{{ t('empty.cta') }}</NuxtLink>
       </div>
     </main>
 
@@ -166,17 +166,5 @@ useHead({
 .product-page {
   min-height: 100vh;
   background: var(--bg);
-}
-
-.empty__inner {
-  display: grid;
-  gap: 14px;
-  justify-items: start;
-  padding-top: 40vh;
-  padding-bottom: 20vh;
-}
-
-.empty__cta {
-  margin-top: 12px;
 }
 </style>

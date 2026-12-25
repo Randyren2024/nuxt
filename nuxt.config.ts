@@ -61,9 +61,23 @@ export default defineNuxtConfig({
   routeRules,
   app: {
     head: {
+      meta: [
+        { name: 'theme-color', content: '#0D0D0D' },
+        { name: 'msapplication-TileColor', content: '#0D0D0D' },
+        { name: 'msapplication-config', content: '/browserconfig.xml' }
+      ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap'
+        },
+        { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+        { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/site.webmanifest' }
       ]
     }
   },
@@ -130,11 +144,11 @@ export default defineNuxtConfig({
         clientId: '',
         clientSecret: ''
       }
+    },
+    public: {
+      siteUrl,
+      brandLogoUrl: '/droneworld_logo.png',
+      brandMarkUrl: '/droneworld_favicon.png'
     }
-  },
-  public: {
-    siteUrl,
-    brandLogoUrl:
-      'https://hqspivkpmqtvoanmhmoq.supabase.co/storage/v1/object/public/product-media/brand/logo.webp'
   }
 })

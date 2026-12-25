@@ -3,7 +3,7 @@ const analytics = useAnalytics()
 
 const waHref = computed(() => {
   const phone = '8616788684420'
-  const text = 'Hi Partdro, I would like a quote.'
+  const text = 'Hi Drone World, I would like a quote.'
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
 })
 
@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
     :href="waHref"
     target="_blank"
     rel="noopener"
-    aria-label="Chat with Partdro on WhatsApp"
+    aria-label="Chat with Drone World on WhatsApp"
     @click="analytics.whatsappChatInitiated()"
   >
     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
@@ -48,21 +48,30 @@ onBeforeUnmount(() => {
 <style scoped>
 .wa-fab {
   position: fixed;
-  right: 18px;
-  bottom: 18px;
   z-index: 1500;
+  inset-inline-start: auto;
+  inset-inline-end: max(18px, env(safe-area-inset-right));
+  inset-block-end: max(18px, env(safe-area-inset-bottom));
   display: inline-flex;
+  min-width: 48px;
+  min-height: 48px;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 12px 16px;
-  border-radius: 999px;
+  padding-block: 12px;
+  padding-inline: 16px;
+  border-radius: var(--pill);
   background: #25d366;
   color: #062b12;
-  font-size: 13px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  font-size: 0.78rem;
   font-weight: 600;
-  text-decoration: none;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-fast) ease;
+}
+
+[dir='rtl'] .wa-fab {
+  right: auto;
+  left: max(18px, env(safe-area-inset-left));
 }
 
 .wa-fab:hover {
@@ -82,9 +91,9 @@ onBeforeUnmount(() => {
 
 @media (max-width: 640px) {
   .wa-fab {
-    right: 14px;
-    bottom: 14px;
-    padding: 12px;
+    inset-inline-end: max(14px, env(safe-area-inset-right));
+    inset-block-end: max(14px, env(safe-area-inset-bottom));
+    padding-inline: 12px;
   }
 
   .wa-fab__label {
@@ -93,10 +102,6 @@ onBeforeUnmount(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wa-fab {
-    transition: none;
-  }
-
   .wa-fab:hover {
     transform: none;
   }

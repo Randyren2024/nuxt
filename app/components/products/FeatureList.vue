@@ -14,11 +14,12 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
 <template>
   <section class="section section--alt architecture">
     <div class="container">
-      <header class="section-head architecture__head">
-        <p class="eyebrow">{{ d.eyebrow || 'VTOL architecture' }}</p>
-        <h2 class="section-title">{{ d.title }}</h2>
-        <p v-if="d.description" class="lede">{{ d.description }}</p>
-      </header>
+      <SectionHeader
+        class="architecture__head"
+        :eyebrow="d.eyebrow || 'VTOL architecture'"
+        :title="d.title"
+        :description="d.description"
+      />
 
       <div class="architecture__list">
         <figure v-if="d.image" class="architecture__figure">
@@ -47,43 +48,46 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
 .architecture__list {
   display: grid;
   gap: 0;
-  margin-top: 44px;
-  border-top: 1px solid var(--line);
+  margin-block-start: 44px;
+  border-block-start: 1px solid var(--line-strong);
 }
 
 .architecture__figure {
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-bottom: 0;
-  border-radius: var(--radius) var(--radius) 0 0;
-  background: var(--bg-deep);
+  border-block-end: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 .architecture__figure img {
   display: block;
   width: 100%;
   height: auto;
+  object-fit: contain;
 }
 
 .pod {
   display: grid;
   gap: 18px;
-  padding: 28px 0;
-  border-bottom: 1px solid var(--line);
+  padding-block: 28px;
+  border-block-end: 1px solid var(--line);
 }
 
 .pod__media {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--bg-deep);
+  background: var(--surface);
 }
 
 .pod__media img {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  padding: 12px;
+  object-fit: contain;
 }
 
 .pod__head {
@@ -93,10 +97,10 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
 }
 
 .pod__num {
+  color: var(--primary);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.16em;
-  color: var(--primary);
 }
 
 .pod__title {
@@ -104,17 +108,17 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
 }
 
 .pod__kicker {
-  margin-top: 8px;
+  margin-block-start: 8px;
+  color: var(--primary-soft);
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--primary-soft);
 }
 
 .pod__desc {
-  margin-top: 10px;
   max-width: 62ch;
+  margin-block-start: 10px;
   color: var(--text-dim);
   line-height: 1.7;
 }
@@ -124,13 +128,13 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
     gap: 40px;
-    padding: 34px 0;
+    padding-block: 34px;
   }
 
   .pod--text {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
-    padding: 30px 0;
+    padding-block: 30px;
   }
 
   .pod:nth-child(even) .pod__media {

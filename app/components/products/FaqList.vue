@@ -21,10 +21,11 @@ function toggle(index: number) {
 <template>
   <section class="section section--alt faq">
     <div class="container faq__grid">
-      <header class="section-head">
-        <p class="eyebrow">{{ d.eyebrow || 'FAQ' }}</p>
-        <h2 class="section-title">{{ d.title }}</h2>
-      </header>
+      <SectionHeader
+        :eyebrow="d.eyebrow || 'FAQ'"
+        :title="d.title"
+        :description="d.description"
+      />
 
       <div class="faq__list">
         <div v-for="(item, i) in items" :key="item.question" class="faq__item">
@@ -58,26 +59,28 @@ function toggle(index: number) {
 }
 
 .faq__list {
-  border-top: 1px solid var(--line);
+  border-block-start: 1px solid var(--line-strong);
 }
 
 .faq__item {
-  border-bottom: 1px solid var(--line);
+  border-block-end: 1px solid var(--line-strong);
 }
 
 .faq__q {
   display: flex;
+  min-height: 44px;
   align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
   width: 100%;
-  padding: 20px 0;
+  padding-block: 20px;
+  padding-inline: 0;
   border: 0;
   background: none;
   color: var(--text);
   font-size: 1rem;
   font-weight: 600;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -85,23 +88,29 @@ function toggle(index: number) {
   color: var(--primary-soft);
 }
 
+.faq__q:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
 .faq__icon {
   position: relative;
   flex: 0 0 auto;
   width: 14px;
   height: 14px;
-  margin-top: 5px;
+  margin-block-start: 5px;
 }
 
 .faq__icon::before,
 .faq__icon::after {
   content: '';
   position: absolute;
-  inset: 50% 0 auto;
+  inset-block-start: 50%;
+  inset-inline: 0;
   height: 1.5px;
   background: currentColor;
   transform: translateY(-50%);
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform var(--duration-base) ease, opacity var(--duration-base) ease;
 }
 
 .faq__icon::after {
@@ -114,8 +123,9 @@ function toggle(index: number) {
 }
 
 .faq__a {
-  padding: 0 0 22px;
   max-width: 72ch;
+  padding-block-end: 22px;
+  padding-inline: 0;
   color: var(--text-dim);
   line-height: 1.75;
 }
@@ -128,7 +138,7 @@ function toggle(index: number) {
 
   .faq__grid .section-head {
     position: sticky;
-    top: calc(var(--nav-h) + 32px);
+    inset-block-start: calc(var(--nav-h) + 32px);
     align-self: start;
   }
 }

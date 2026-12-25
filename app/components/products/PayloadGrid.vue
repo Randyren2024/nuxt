@@ -14,11 +14,11 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 12))
 <template>
   <section class="section section--alt payloads">
     <div class="container">
-      <header class="section-head">
-        <p class="eyebrow">{{ d.eyebrow || 'Payload ecosystem' }}</p>
-        <h2 class="section-title">{{ d.title }}</h2>
-        <p v-if="d.description" class="lede">{{ d.description }}</p>
-      </header>
+      <SectionHeader
+        :eyebrow="d.eyebrow || 'Payload ecosystem'"
+        :title="d.title"
+        :description="d.description"
+      />
 
       <ul class="payloads__grid">
         <li v-for="item in items" :key="item.code" class="payload">
@@ -37,48 +37,52 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 12))
 .payloads__grid {
   display: grid;
   gap: 1px;
-  margin: 44px 0 0;
+  margin: 0;
+  margin-block-start: 44px;
   padding: 0;
-  list-style: none;
-  background: var(--line);
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  overflow: hidden;
+  background: var(--line);
+  list-style: none;
 }
 
 .payload {
-  padding: 24px 22px 26px;
-  background: var(--bg-alt);
+  padding-block: 24px 26px;
+  padding-inline: 22px;
+  background: var(--surface);
 }
 
 .payload__code {
   display: inline-block;
-  padding: 4px 10px;
+  padding-block: 4px;
+  padding-inline: 10px;
   border: 1px solid var(--line-strong);
   border-radius: var(--pill);
+  background: var(--bg-alt);
+  color: var(--primary-soft);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: var(--primary-soft);
-  background: rgba(255, 106, 26, 0.07);
 }
 
 .payload__name {
-  margin-top: 12px;
+  margin-block-start: 12px;
   font-size: 1.08rem;
+  overflow-wrap: anywhere;
 }
 
 .payload__desc {
-  margin-top: 8px;
+  margin-block-start: 8px;
   color: var(--text-dim);
   font-size: 0.92rem;
   line-height: 1.65;
 }
 
 .payloads__note {
-  margin-top: 22px;
-  font-size: 0.82rem;
+  margin-block-start: 22px;
   color: var(--text-mute);
+  font-size: 0.82rem;
   line-height: 1.65;
 }
 

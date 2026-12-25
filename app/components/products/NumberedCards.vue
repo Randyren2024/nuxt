@@ -15,21 +15,22 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
   <section class="section section--alt envelope">
     <div class="container">
       <div v-if="d.image" class="envelope__split">
-        <header class="section-head">
-          <p class="eyebrow">{{ d.eyebrow || 'Flight envelope' }}</p>
-          <h2 class="section-title">{{ d.title }}</h2>
-          <p v-if="d.description" class="lede">{{ d.description }}</p>
-        </header>
+        <SectionHeader
+          :eyebrow="d.eyebrow || 'Flight envelope'"
+          :title="d.title"
+          :description="d.description"
+        />
         <figure class="envelope__figure">
           <img :src="d.image" :alt="d.title" loading="lazy">
         </figure>
       </div>
 
-      <header v-else class="section-head">
-        <p class="eyebrow">{{ d.eyebrow || 'Flight envelope' }}</p>
-        <h2 class="section-title">{{ d.title }}</h2>
-        <p v-if="d.description" class="lede">{{ d.description }}</p>
-      </header>
+      <SectionHeader
+        v-else
+        :eyebrow="d.eyebrow || 'Flight envelope'"
+        :title="d.title"
+        :description="d.description"
+      />
 
       <ol class="envelope__grid">
         <li v-for="(item, i) in items" :key="item.title" class="cell" :class="{ 'cell--media': item.image }">
@@ -49,18 +50,20 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
 .envelope__grid {
   display: grid;
   gap: 1px;
-  margin: 44px 0 0;
+  margin: 0;
+  margin-block-start: 44px;
   padding: 0;
-  list-style: none;
-  background: var(--line);
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  overflow: hidden;
+  background: var(--line);
+  list-style: none;
 }
 
 .cell {
-  padding: 26px 24px 28px;
-  background: var(--bg-alt);
+  padding-block: 26px 28px;
+  padding-inline: 24px;
+  background: var(--surface);
 }
 
 .cell--media {
@@ -70,14 +73,17 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
 }
 
 .cell--media .cell__body {
-  padding: 22px 24px 26px;
+  padding-block: 22px 26px;
+  padding-inline: 24px;
 }
 
 .cell__img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
+  aspect-ratio: 4 / 3;
+  padding: 12px;
+  object-fit: contain;
+  background: var(--bg-alt);
 }
 
 .envelope__split {
@@ -91,30 +97,31 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--bg-deep);
+  background: var(--surface);
 }
 
 .envelope__figure img {
   display: block;
   width: 100%;
   height: auto;
+  object-fit: contain;
 }
 
 .cell__num {
   display: block;
+  color: var(--primary);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.18em;
-  color: var(--primary);
 }
 
 .cell__title {
-  margin-top: 14px;
+  margin-block-start: 14px;
   font-size: clamp(1.05rem, 1.8vw, 1.25rem);
 }
 
 .cell__desc {
-  margin-top: 8px;
+  margin-block-start: 8px;
   color: var(--text-dim);
   font-size: 0.95rem;
   line-height: 1.7;
@@ -129,7 +136,7 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
     gap: 48px;
     align-items: center;
-    margin-bottom: 12px;
+    margin-block-end: 12px;
   }
 }
 </style>

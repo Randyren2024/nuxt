@@ -47,7 +47,7 @@ async function submit(e: Event) {
 <template>
   <section class="section quote">
     <div class="container quote__grid">
-      <div class="quote__intro">
+      <div class="quote__intro theme-dark">
         <p class="eyebrow">{{ d.eyebrow || t('quote.eyebrow') }}</p>
         <h2 class="section-title">{{ d.title || t('quote.title') }}</h2>
         <p v-if="d.description" class="lede">{{ d.description }}</p>
@@ -112,98 +112,116 @@ async function submit(e: Event) {
 <style scoped>
 .quote {
   background: var(--bg-alt);
-  padding-top: clamp(72px, 8vw, 112px);
-  padding-bottom: clamp(64px, 7vw, 96px);
 }
 
 .quote__grid {
   display: grid;
-  gap: 40px;
+  gap: 0;
+}
+
+.quote__intro {
+  padding-block: 40px 44px;
+  padding-inline: 28px;
 }
 
 .quote__bullets {
   display: grid;
-  gap: 12px;
-  margin: 28px 0 0;
+  gap: 14px;
+  margin-block-start: 32px;
   padding: 0;
   list-style: none;
 }
 
 .quote__bullets li {
   position: relative;
-  padding-left: 22px;
+  padding-inline-start: 22px;
   color: var(--text-dim);
-  line-height: 1.6;
+  font-size: 0.88rem;
+  line-height: 1.7;
 }
 
 .quote__bullets li::before {
   content: '';
   position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
+  inset-block-start: 0.65em;
+  inset-inline-start: 0;
+  width: 7px;
+  height: 7px;
   background: var(--primary);
 }
 
 .quote__form {
   display: grid;
-  gap: 16px;
+  gap: 18px;
+  padding-block: 36px 40px;
+  padding-inline: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--brand-white);
+  color: var(--brand-ink);
+  color-scheme: light;
+}
+
+.quote__intro + .quote__form {
+  margin-block-start: -20px;
+  margin-inline: 12px;
 }
 
 .field {
   display: grid;
-  gap: 7px;
+  min-width: 0;
+  gap: 8px;
 }
 
 .field__label {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--text-mute);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+:lang(ar) .field__label {
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .field input,
 .field select,
 .field textarea {
   width: 100%;
-  padding: 13px 15px;
+  min-height: 48px;
+  padding-block: 12px;
+  padding-inline: 14px;
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.95rem;
-  transition: border-color 0.18s ease, background 0.18s ease;
+  border-radius: var(--radius-sm);
+  background-color: var(--brand-white);
+  color: var(--brand-ink);
+  font-size: 0.88rem;
+  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
 }
 
 .field textarea {
+  min-height: 128px;
   resize: vertical;
-  min-height: 120px;
 }
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: rgba(244, 245, 246, 0.32);
+  color: rgba(13, 13, 13, 0.42);
 }
 
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  outline: none;
   border-color: var(--primary);
-  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
 .field select {
-  appearance: none;
-  background-image: linear-gradient(45deg, transparent 50%, var(--text-mute) 50%),
-    linear-gradient(135deg, var(--text-mute) 50%, transparent 50%);
-  background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%;
-  background-size: 5px 5px, 5px 5px;
-  background-repeat: no-repeat;
+  appearance: auto;
+  padding-inline-end: 14px;
+  background-image: none;
 }
 
 .honeypot {
@@ -227,7 +245,7 @@ async function submit(e: Event) {
   flex-wrap: wrap;
   align-items: center;
   gap: 16px;
-  margin-top: 4px;
+  margin-block-start: 4px;
 }
 
 .quote__actions .btn {
@@ -240,26 +258,29 @@ async function submit(e: Event) {
 }
 
 .quote__hint {
-  font-size: 0.76rem;
+  max-width: 38ch;
   color: var(--text-mute);
+  font-size: 0.72rem;
+  line-height: 1.6;
 }
 
 .quote__msg {
-  font-size: 0.86rem;
+  font-size: 0.84rem;
+  line-height: 1.6;
 }
 
 .quote__msg--ok {
-  color: #58d68d;
+  color: #18794e;
 }
 
 .quote__msg--err {
-  color: #ff7a7a;
+  color: #b42318;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 700px) {
   .quote__form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 20px;
+    gap: 20px;
   }
 
   .field--full,
@@ -271,9 +292,25 @@ async function submit(e: Event) {
 
 @media (min-width: 1000px) {
   .quote__grid {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 72px;
-    align-items: start;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--brand-white);
+  }
+
+  .quote__intro {
+    padding: clamp(40px, 4vw, 60px);
+  }
+
+  .quote__form {
+    padding: clamp(36px, 4vw, 56px);
+    border: 0;
+    border-radius: 0;
+  }
+
+  .quote__intro + .quote__form {
+    margin: 0;
   }
 }
 </style>

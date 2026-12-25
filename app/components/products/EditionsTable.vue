@@ -15,11 +15,11 @@ const columns = computed<string[]>(() => (d.value.columns ?? []).slice(0, 2))
 <template>
   <section class="section section--alt editions">
     <div class="container">
-      <header class="section-head">
-        <p class="eyebrow">{{ d.eyebrow || 'Editions' }}</p>
-        <h2 class="section-title">{{ d.title }}</h2>
-        <p v-if="d.description" class="lede">{{ d.description }}</p>
-      </header>
+      <SectionHeader
+        :eyebrow="d.eyebrow || 'Editions'"
+        :title="d.title"
+        :description="d.description"
+      />
 
       <div class="editions__table-wrap">
         <table class="editions__table">
@@ -63,52 +63,52 @@ const columns = computed<string[]>(() => (d.value.columns ?? []).slice(0, 2))
 }
 
 .editions__table-wrap {
-  margin-top: 44px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  max-width: 100%;
+  margin-block-start: 44px;
   overflow-x: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 .editions__table {
   width: 100%;
   min-width: 640px;
   border-collapse: collapse;
-  background: var(--bg-alt);
+  background: var(--surface);
 }
 
 .editions__table th,
 .editions__table td {
-  padding: 18px 22px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
+  padding-block: 18px;
+  padding-inline: 22px;
+  border-block-end: 1px solid var(--line-strong);
   font-size: 0.95rem;
   line-height: 1.55;
+  text-align: start;
   vertical-align: top;
 }
 
 .editions__table thead th {
-  border-bottom: 1px solid var(--line-strong);
-  background: var(--bg-deep);
-}
-
-.editions__table thead th:not(:first-child) {
-  text-align: center;
+  border-block-end: 2px solid var(--primary);
+  background: var(--brand-graphite);
+  color: var(--brand-white);
 }
 
 .editions__table tbody th {
-  font-weight: 600;
-  color: var(--text);
   width: 32%;
+  color: var(--text);
+  font-weight: 600;
 }
 
 .editions__table tbody td {
-  text-align: center;
   color: var(--text-dim);
+  text-align: start;
 }
 
 .editions__table tbody tr:last-child th,
 .editions__table tbody tr:last-child td {
-  border-bottom: 0;
+  border-block-end: 0;
 }
 
 .editions__col-name {
@@ -118,10 +118,14 @@ const columns = computed<string[]>(() => (d.value.columns ?? []).slice(0, 2))
 }
 
 .editions__col-cta {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 8px 16px;
-  border-radius: var(--pill);
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-block-start: 10px;
+  padding-block: 8px;
+  padding-inline: 16px;
+  border-radius: var(--radius-sm);
   background: var(--primary);
   color: var(--primary-ink);
   font-size: 0.78rem;
@@ -130,15 +134,16 @@ const columns = computed<string[]>(() => (d.value.columns ?? []).slice(0, 2))
 }
 
 .editions__col-cta:hover {
-  background: var(--primary-soft);
+  background: var(--primary-hover);
 }
 
 .editions__kit {
-  margin-top: 22px;
-  padding: 22px 24px;
+  margin-block-start: 22px;
+  padding-block: 22px;
+  padding-inline: 24px;
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius);
-  background: var(--bg-deep);
+  background: var(--surface);
 }
 
 .editions__kit-title {
@@ -146,7 +151,7 @@ const columns = computed<string[]>(() => (d.value.columns ?? []).slice(0, 2))
 }
 
 .editions__kit-text {
-  margin-top: 10px;
+  margin-block-start: 10px;
   color: var(--text-dim);
   font-size: 0.92rem;
   line-height: 1.7;

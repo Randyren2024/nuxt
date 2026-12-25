@@ -14,11 +14,11 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
 <template>
   <section class="section deployments">
     <div class="container">
-      <header class="section-head">
-        <p class="eyebrow">{{ d.eyebrow || 'Deployments' }}</p>
-        <h2 class="section-title">{{ d.title }}</h2>
-        <p v-if="d.description" class="lede">{{ d.description }}</p>
-      </header>
+      <SectionHeader
+        :eyebrow="d.eyebrow || 'Deployments'"
+        :title="d.title"
+        :description="d.description"
+      />
 
       <ol class="deployments__grid">
         <li v-for="(item, i) in items" :key="item.title" class="project">
@@ -38,7 +38,8 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
 .deployments__grid {
   display: grid;
   gap: 18px;
-  margin: 44px 0 0;
+  margin: 0;
+  margin-block-start: 44px;
   padding: 0;
   list-style: none;
 }
@@ -47,10 +48,11 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
   display: grid;
   gap: 10px;
   align-content: start;
-  padding: 26px 24px;
+  padding-block: 26px;
+  padding-inline: 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--bg-alt);
+  background: var(--surface);
 }
 
 .project__head {
@@ -61,22 +63,23 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
 }
 
 .project__tag {
+  color: var(--primary-soft);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--primary-soft);
 }
 
 .project__index {
+  color: var(--text-mute);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: var(--text-mute);
 }
 
 .project__title {
   font-size: clamp(1.1rem, 1.9vw, 1.3rem);
+  overflow-wrap: anywhere;
 }
 
 .project__desc {
@@ -89,10 +92,10 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
   .deployments__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1px;
-    background: var(--line);
+    overflow: hidden;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    overflow: hidden;
+    background: var(--line);
   }
 
   .project {

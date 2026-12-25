@@ -14,6 +14,37 @@ export type Database = {
   }
   public: {
     Tables: {
+      home_blocks: {
+        Row: {
+          created_at: string
+          data: NonNullable<Json>
+          id: string
+          is_published: boolean
+          locale: string
+          sort_order: number
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          is_published?: boolean
+          locale?: string
+          sort_order?: number
+          type: string
+        }
+        Update: {
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          is_published?: boolean
+          locale?: string
+          sort_order?: number
+          type?: string
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           company: string | null
@@ -318,7 +349,7 @@ export type Enums<
 }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
-    ? DefaultSchema["Enums"][EnumName]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
     : never
 
 export type CompositeTypes<
@@ -335,7 +366,7 @@ export type CompositeTypes<
 }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
-    ? DefaultSchema["CompositeTypes"][CompositeTypeName]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
     : never
 
 export const Constants = {

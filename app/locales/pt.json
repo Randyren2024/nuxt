@@ -5,7 +5,18 @@
     "endurance": "Autonomia",
     "specs": "Especificações",
     "quote": "Orçamento",
-    "quoteCta": "Solicitar orçamento"
+    "quoteCta": "Solicitar orçamento",
+    "products": "Produtos",
+    "sectionNavigation": "Navegação por seções",
+    "mobileNavigation": "Navegação móvel",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "language": "Idioma",
+    "home": "Início",
+    "cases": "Casos",
+    "news": "Notícias",
+    "about": "Sobre nós",
+    "contact": "Contato"
   },
   "quote": {
     "eyebrow": "Preços globais, adaptados a você",
@@ -34,7 +45,8 @@
     "error": "Algo deu errado. Por favor, envie e-mail para info{'@'}droneworld.tech."
   },
   "notes": {
-    "meta": "Especificações sujeitas a alterações sem aviso prévio."
+    "meta": "Especificações sujeitas a alterações sem aviso prévio.",
+    "label": "Notas"
   },
   "empty": {
     "eyebrow": "404",
@@ -43,6 +55,60 @@
     "cta": "Voltar ao início"
   },
   "home": {
-    "empty": "Nenhum produto publicado ainda."
+    "empty": "Nenhum produto publicado ainda.",
+    "seo": {
+      "title": "Drone World — Sistemas UAV industriais",
+      "description": "A Drone World fornece plataformas UAV industriais, cargas úteis e suporte para agricultura, logística, segurança pública e mapeamento em todo o mundo."
+    },
+    "nav": {
+      "products": "Produtos",
+      "capabilities": "Capacidades",
+      "applications": "Aplicações",
+      "contact": "Contato"
+    },
+    "viewAll": "Ver todos os produtos"
+  },
+  "common": {
+    "skipToContent": "Pular para o conteúdo"
+  },
+  "catalog": {
+    "eyebrow": "Catálogo",
+    "title": "Todos os produtos",
+    "description": "Explore nossas plataformas UAV industriais e cargas úteis para agricultura, logística, segurança pública e mapeamento.",
+    "seo": {
+      "title": "Catálogo de drones industriais — Drone World",
+      "description": "Conheça as plataformas UAV industriais, cargas úteis e configurações da Drone World para agricultura, logística, segurança pública e mapeamento."
+    }
+  },
+  "footer": {
+    "statement": "Plataformas de drones industriais, cargas úteis e suporte para operadores em todo o mundo.",
+    "navigation": "Navegação",
+    "explore": "Explorar",
+    "products": "Produtos",
+    "applications": "Aplicações",
+    "contact": "Contato",
+    "company": "Empresa",
+    "about": "Sobre nós",
+    "news": "Notícias",
+    "copyright": "© {year} Drone World. Todos os direitos reservados.",
+    "cta": {
+      "eyebrow": "Solicitar orçamento",
+      "title": "Preços adaptados à sua operação",
+      "text": "Conte-nos sobre sua missão — carga útil, condições do local, cronograma. Nossa equipe preparará um orçamento adaptado ao seu projeto.",
+      "visit": "Ver produtos"
+    },
+    "contact": {
+      "phone": "+86 16788684420",
+      "email": "info{'@'}droneworld.tech",
+      "address": "Shenzhen, China"
+    }
+  },
+  "products": {
+    "all": "Todos os produtos",
+    "category": {
+      "agricultural": "Agrícola",
+      "cargo": "Carga",
+      "cleaning": "Limpeza"
+    }
   }
 }

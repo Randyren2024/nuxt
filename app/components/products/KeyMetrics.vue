@@ -11,7 +11,7 @@ const metrics = computed(() => (props.block.data.metrics as any[] | undefined ??
 </script>
 
 <template>
-  <section v-if="metrics.length" class="stats">
+  <section v-if="metrics.length" class="stats theme-dark">
     <div class="container">
       <dl class="stats__row">
         <div v-for="m in metrics" :key="m.label" class="stats__item">
@@ -29,64 +29,70 @@ const metrics = computed(() => (props.block.data.metrics as any[] | undefined ??
 .stats {
   position: relative;
   z-index: 3;
-  margin-top: -1px;
-  background: var(--bg);
+  margin-block-start: -1px;
+  background: var(--bg-deep);
 }
 
 .stats__row {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
-  border-top: 1px solid var(--line);
+  border-block-start: 1px solid var(--line);
 }
 
 .stats__item {
-  padding: 26px 0 24px;
-  border-bottom: 1px solid var(--line);
+  min-width: 0;
+  padding-block: 26px 24px;
+  border-block-end: 1px solid var(--line);
 }
 
 .stats__label {
+  color: var(--text-mute);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--text-mute);
 }
 
 .stats__value {
   display: flex;
   align-items: baseline;
   gap: 4px;
-  margin: 10px 0 0;
+  margin: 0;
+  margin-block-start: 10px;
+  font-family: Poppins, system-ui, sans-serif;
   font-size: clamp(1.75rem, 3vw, 2.4rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;
+  overflow-wrap: anywhere;
 }
 
 .stats__unit {
-  font-size: 0.9rem;
-  font-weight: 500;
   color: var(--text-dim);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 @media (min-width: 720px) {
   .stats__row {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .stats__item {
-    padding: 34px 28px 32px;
-    border-bottom: 0;
-    border-right: 1px solid var(--line);
+    padding-block: 34px 32px;
+    padding-inline: 28px;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--line);
   }
 
   .stats__item:first-child {
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 
   .stats__item:last-child {
-    border-right: 0;
+    padding-inline-end: 0;
+    border-inline-end: 0;
   }
 }
 </style>

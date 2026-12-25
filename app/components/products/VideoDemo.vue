@@ -26,16 +26,18 @@ function close() {
 </script>
 
 <template>
-  <section class="section video">
+  <section class="section theme-dark video">
     <div class="container">
       <div class="band">
         <img v-if="d.poster" class="band__img" :src="d.poster" :alt="d.title || 'Flight demonstration'" loading="lazy">
         <div class="band__shade"></div>
 
         <div class="band__copy">
-          <p class="eyebrow">{{ d.eyebrow || 'Flight demonstration' }}</p>
-          <h2 class="section-title">{{ d.title }}</h2>
-          <p v-if="d.description" class="lede">{{ d.description }}</p>
+          <SectionHeader
+            :eyebrow="d.eyebrow || 'Flight demonstration'"
+            :title="d.title"
+            :description="d.description"
+          />
           <button v-if="hasMedia" type="button" class="btn band__play" @click="open">
             <span class="band__triangle" aria-hidden="true"></span>
             {{ d.cta_label || 'Play the demo' }}
@@ -66,74 +68,70 @@ function close() {
 <style scoped>
 .band {
   position: relative;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--bg-deep);
-  aspect-ratio: 16 / 9;
   display: flex;
+  min-height: 420px;
   align-items: flex-end;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--brand-ink);
 }
 
 .band__img {
   position: absolute;
-  inset: 0;
+  inset-block: 0;
+  inset-inline: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .band__shade {
   position: absolute;
-  inset: 0;
+  inset-block: 0;
+  inset-inline: 0;
   background: linear-gradient(180deg, rgba(6, 7, 8, 0.15) 0%, rgba(6, 7, 8, 0.55) 55%, rgba(6, 7, 8, 0.9) 100%);
 }
 
 .band__copy {
   position: relative;
   z-index: 2;
+  max-width: 62ch;
   padding: clamp(22px, 4vw, 44px);
-  max-width: 58ch;
 }
 
-.band__copy .section-title {
-  margin-top: 12px;
-}
-
-.band__copy .lede {
-  margin-top: 12px;
-  color: rgba(244, 245, 246, 0.82);
+.band__copy :deep(.lede) {
+  color: var(--text-dim);
 }
 
 .band__play {
-  margin-top: 22px;
+  margin-block-start: 22px;
 }
 
 .band__triangle {
   display: inline-block;
   width: 0;
   height: 0;
-  border-top: 6px solid transparent;
-  border-bottom: 6px solid transparent;
-  border-left: 9px solid currentColor;
+  border-block: 6px solid transparent;
+  border-inline-start: 9px solid currentColor;
 }
 
 .video__caption {
-  margin-top: 14px;
+  margin-block-start: 14px;
+  color: var(--text-mute);
   font-size: 0.76rem;
   letter-spacing: 0.06em;
-  color: var(--text-mute);
 }
 
 .lightbox {
-  width: min(1120px, 92vw);
+  width: min(1120px, calc(100vw - 24px));
   max-height: 92vh;
   padding: 0;
+  overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  background: #000;
+  background: var(--brand-ink);
   color: var(--text);
-  overflow: hidden;
 }
 
 .lightbox::backdrop {
@@ -149,40 +147,54 @@ function close() {
 .lightbox__frame video,
 .lightbox__frame iframe,
 .lightbox__frame .lightbox__still {
+  display: block;
   width: 100%;
   height: 100%;
   border: 0;
-  display: block;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .lightbox__caption {
-  padding: 14px 18px;
-  font-size: 0.78rem;
+  padding-block: 14px;
+  padding-inline: 18px;
   color: var(--text-mute);
+  font-size: 0.78rem;
 }
 
 .lightbox__close {
   position: absolute;
-  top: 10px;
-  right: 10px;
   z-index: 4;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
   display: grid;
+  width: 44px;
+  height: 44px;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: rgba(6, 7, 8, 0.72);
+  background: var(--brand-ink);
   backdrop-filter: blur(6px);
-  color: var(--text);
+  color: var(--brand-white);
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
 }
 
 .lightbox__close:hover {
-  background: rgba(255, 106, 26, 0.9);
+  border-color: var(--primary);
+  background: var(--primary);
   color: var(--primary-ink);
+}
+
+.lightbox__close:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (min-width: 760px) {
+  .band {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
 }
 </style>

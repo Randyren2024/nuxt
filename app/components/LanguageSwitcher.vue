@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { locale, locales } = useI18n()
+const { t, locale, locales } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
 const router = useRouter()
 
@@ -20,42 +20,41 @@ function onChange(event: Event) {
 </script>
 
 <template>
-  <select class="lang" :value="locale" aria-label="Language" @change="onChange">
-    <option v-for="opt in options" :key="opt.code" :value="opt.code">{{ opt.short }}</option>
+  <select class="lang" :value="locale" :aria-label="t('nav.language')" @change="onChange">
+    <option v-for="opt in options" :key="opt.code" :value="opt.code" :aria-label="opt.label">{{ opt.short }}</option>
   </select>
 </template>
 
 <style scoped>
 .lang {
   display: inline-flex;
+  min-width: 54px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  min-width: 52px;
-  padding: 0 10px;
+  padding-block: 8px;
+  padding-inline: 10px;
   border: 1px solid var(--line-strong);
   border-radius: var(--pill);
-  background: transparent;
+  background: var(--brand-white);
   color: var(--text-dim);
-  font: inherit;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  color-scheme: light;
   cursor: pointer;
-  color-scheme: dark;
-  transition: color 0.18s ease, border-color 0.18s ease;
+  transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease;
 }
 
 .lang option {
-  background-color: var(--bg-alt);
-  color: var(--text);
+  background: var(--brand-white);
+  color: var(--brand-ink);
   font-weight: 600;
 }
 
 .lang:hover,
 .lang:focus {
-  color: var(--text);
   border-color: var(--primary);
-  outline: none;
+  color: var(--primary);
 }
 </style>

@@ -5,7 +5,18 @@
     "endurance": "Endurance",
     "specs": "Specs",
     "quote": "Quote",
-    "quoteCta": "Request a quote"
+    "quoteCta": "Request a quote",
+    "products": "Products",
+    "sectionNavigation": "Section navigation",
+    "mobileNavigation": "Mobile navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "home": "Home",
+    "cases": "Cases",
+    "news": "News",
+    "about": "About",
+    "contact": "Contact"
   },
   "quote": {
     "eyebrow": "Global pricing, tailored to you",
@@ -34,7 +45,8 @@
     "error": "Something went wrong. Please email info{'@'}droneworld.tech instead."
   },
   "notes": {
-    "meta": "Specifications subject to change without notice."
+    "meta": "Specifications subject to change without notice.",
+    "label": "Notes"
   },
   "empty": {
     "eyebrow": "404",
@@ -43,6 +55,60 @@
     "cta": "Back to home"
   },
   "home": {
-    "empty": "No published product yet."
+    "empty": "No published product yet.",
+    "seo": {
+      "title": "Drone World — Industrial UAV Systems",
+      "description": "Drone World supplies industrial UAV platforms, payloads and support for agriculture, logistics, public safety and mapping missions worldwide."
+    },
+    "nav": {
+      "products": "Products",
+      "capabilities": "Capabilities",
+      "applications": "Applications",
+      "contact": "Contact"
+    },
+    "viewAll": "View all products"
+  },
+  "common": {
+    "skipToContent": "Skip to content"
+  },
+  "catalog": {
+    "eyebrow": "Catalog",
+    "title": "All products",
+    "description": "Explore our range of industrial UAV platforms and payloads for agriculture, logistics, public safety and mapping.",
+    "seo": {
+      "title": "Industrial Drone Catalog — Drone World",
+      "description": "Browse Drone World's industrial UAV platforms, payloads and configurations for agriculture, logistics, public safety and mapping."
+    }
+  },
+  "footer": {
+    "statement": "Industrial drone platforms, payloads and support trusted by operators worldwide.",
+    "navigation": "Navigation",
+    "explore": "Explore",
+    "products": "Products",
+    "applications": "Applications",
+    "contact": "Contact",
+    "company": "Company",
+    "about": "About",
+    "news": "News",
+    "copyright": "© {year} Drone World. All rights reserved.",
+    "cta": {
+      "eyebrow": "Request a quote",
+      "title": "Tailored pricing for your operation",
+      "text": "Tell us about your mission — payload, site conditions, timeline. Our team will prepare a project-fit quotation.",
+      "visit": "View products"
+    },
+    "contact": {
+      "phone": "+86 16788684420",
+      "email": "info{'@'}droneworld.tech",
+      "address": "Shenzhen, China"
+    }
+  },
+  "products": {
+    "all": "All products",
+    "category": {
+      "agricultural": "Agricultural",
+      "cargo": "Cargo",
+      "cleaning": "Cleaning"
+    }
   }
 }
