@@ -2,81 +2,86 @@
 import BrandLogo from './BrandLogo.vue'
 const { t } = useI18n()
 const localePath = useLocalePath()
-const analytics = useAnalytics()
 const year = new Date().getFullYear()
 </script>
 
 <template>
   <footer class="site-footer">
     <section class="footer-cta">
-    <div class="container">
-      <div class="cta-card">
-        <div class="cta-card__copy">
-          <div class="cta-eyebrow">{{ t('footer.cta.eyebrow') }}</div>
-          <h2 class="cta-card__title">{{ t('footer.cta.title') }}</h2>
-          <p class="cta-card__text">{{ t('footer.cta.text') }}</p>
+      <div class="container">
+        <div class="cta-card">
+          <div class="cta-card__copy">
+            <div class="cta-eyebrow">{{ t('footer.cta.eyebrow') }}</div>
+            <h2 class="cta-card__title">{{ t('footer.cta.title') }}</h2>
+            <p class="cta-card__text">{{ t('footer.cta.text') }}</p>
           </div>
-        <div class="cta-card__actions">
-          <a class="cta-btn cta-btn--primary" :href="'mailto:' + t('footer.contact.email')">
-            {{ t('footer.contact.email') }}
-          </a>
-          <NuxtLink class="cta-btn cta-btn--ghost" :to="localePath('/products')">
-            {{ t('footer.cta.visit') }}
-          </NuxtLink>
+          <div class="cta-card__actions">
+            <a class="btn" :href="`${localePath('/')}#home-quote`">
+              {{ t('nav.quoteCta') }}
+            </a>
+            <NuxtLink class="btn btn--ghost cta-btn--on-dark" :to="localePath('/products')">
+              {{ t('footer.cta.visit') }}
+            </NuxtLink>
+          </div>
         </div>
-        </div>
-    </div>
+      </div>
     </section>
 
     <div class="footer">
-    <div class="container">
-      <div class="footer__grid">
-        <div class="footer__col">
-          <div class="footer__logo">
-            <BrandLogo variant="full" on-dark />
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__col">
+            <div class="footer__logo">
+              <BrandLogo variant="full" on-dark />
+            </div>
+            <p class="footer__statement">{{ t('footer.statement') }}</p>
           </div>
-          <p class="footer__statement">{{ t('footer.statement') }}</p>
-        </div>
 
-        <div class="footer__col">
-          <h4 class="footer__title">{{ t('footer.explore') }}</h4>
-          <ul>
-            <li><NuxtLink :to="localePath('/products')">{{ t('footer.products') }}</NuxtLink></li>
-            <li><NuxtLink :to="localePath('/cases')">{{ t('nav.cases') }}</NuxtLink></li>
-          </ul>
-        </div>
-
-        <div class="footer__col">
-          <h4 class="footer__title">{{ t('footer.company') }}</h4>
-          <ul>
-            <li><NuxtLink :to="localePath('/about')">{{ t('nav.about') }}</NuxtLink></li>
-            <li><NuxtLink :to="localePath('/news')">{{ t('nav.news') }}</NuxtLink></li>
-          </ul>
-        </div>
-
-        <div class="footer__col">
-          <h4 class="footer__title">{{ t('nav.contact') }}</h4>
-          <ul class="footer__contact-list">
-            <li>
-              <span class="footer__contact-label">{{ t('nav.contact') }}:</span>
-              <a :href="'tel:' + t('footer.contact.phone')">{{ t('footer.contact.phone') }}</a>
-            </li>
-            <li>
-              <span class="footer__contact-label">Email:</span>
-              <a :href="'mailto:' + t('footer.contact.email')">{{ t('footer.contact.email') }}</a>
-            </li>
-            <li>
-              <span class="footer__contact-label">Location:</span>
-              {{ t('footer.contact.address') }}
-            </li>
-          </ul>
+          <div class="footer__col">
+            <h4 class="footer__title">{{ t('footer.explore') }}</h4>
+            <ul>
+              <li><NuxtLink :to="localePath('/products')">{{ t('footer.products') }}</NuxtLink></li>
+              <li>
+                <NuxtLink :to="{ path: localePath('/products'), query: { category: 'agricultural' } }">
+                  {{ t('products.category.agricultural') }}
+                </NuxtLink>
+              </li>
+              <li>
+                <NuxtLink :to="{ path: localePath('/products'), query: { category: 'cargo' } }">
+                  {{ t('products.category.cargo') }}
+                </NuxtLink>
+              </li>
+              <li>
+                <NuxtLink :to="{ path: localePath('/products'), query: { category: 'cleaning' } }">
+                  {{ t('products.category.cleaning') }}
+                </NuxtLink>
+              </li>
+            </ul>
           </div>
+
+          <div class="footer__col">
+            <h4 class="footer__title">{{ t('nav.contact') }}</h4>
+            <ul class="footer__contact-list">
+              <li>
+                <span class="footer__contact-label">{{ t('footer.contactLabels.phone') }}</span>
+                <a :href="'tel:' + t('footer.contact.phone')">{{ t('footer.contact.phone') }}</a>
+              </li>
+              <li>
+                <span class="footer__contact-label">{{ t('footer.contactLabels.email') }}</span>
+                <a :href="'mailto:' + t('footer.contact.email')">{{ t('footer.contact.email') }}</a>
+              </li>
+              <li>
+                <span class="footer__contact-label">{{ t('footer.contactLabels.location') }}</span>
+                {{ t('footer.contact.address') }}
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <p>{{ t('footer.copyright', { year }) }}</p>
+        </div>
       </div>
-
-      <div class="footer__bottom">
-        <p>{{ t('footer.copyright', { year }) }}</p>
-        </div>
-    </div>
     </div>
   </footer>
 </template>
@@ -114,8 +119,8 @@ const year = new Date().getFullYear()
   gap: 10px;
   color: var(--brand-fog);
   font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -133,7 +138,7 @@ const year = new Date().getFullYear()
   font-size: clamp(1.7rem, 3.2vw, 2.6rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .cta-card__text {
@@ -152,40 +157,15 @@ const year = new Date().getFullYear()
   flex: 0 1 auto;
 }
 
-.cta-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border-radius: var(--pill);
-  padding: 14px 22px;
-  font-weight: 800;
-  font-size: 0.95rem;
-  transition: 0.25s ease;
-  cursor: pointer;
-  text-decoration: none;
+.cta-btn--on-dark {
+  --btn-fg: var(--brand-white);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
-.cta-btn--primary {
-  background: var(--primary);
-  color: var(--brand-white);
-  border: 1px solid var(--primary);
-}
-
-.cta-btn--primary:hover {
-  background: var(--primary-soft);
-  transform: translateY(-2px);
-}
-
-.cta-btn--ghost {
-  background: transparent;
-  color: var(--brand-white);
-  border: 1px solid var(--brand-fog);
-}
-
-.cta-btn--ghost:hover {
-  transform: translateY(-2px);
+.cta-btn--on-dark:hover {
+  --btn-bg: rgba(255, 255, 255, 0.1);
   border-color: var(--primary);
+  box-shadow: none;
 }
 
 .footer {
@@ -194,7 +174,7 @@ const year = new Date().getFullYear()
 
 .footer__grid {
   display: grid;
-  grid-template-columns: minmax(220px, 1.5fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(220px, 1.6fr) repeat(2, minmax(0, 1fr));
   gap: 32px;
 }
 
@@ -218,7 +198,7 @@ const year = new Date().getFullYear()
   color: var(--brand-fog);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -260,7 +240,8 @@ const year = new Date().getFullYear()
   font-size: 0.72rem;
 }
 
-:lang(ar) .footer__title {
+:lang(ar) .footer__title,
+:lang(ar) .cta-eyebrow {
   letter-spacing: 0;
   text-transform: none;
 }
@@ -293,7 +274,8 @@ const year = new Date().getFullYear()
     flex-direction: column;
     width: 100%;
   }
-  .cta-btn {
+
+  .cta-card__actions .btn {
     width: 100%;
   }
 }
