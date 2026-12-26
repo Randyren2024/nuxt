@@ -55,7 +55,7 @@ const stats = computed<any[]>(() =>
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: calc(var(--nav-h) + 56px) 0;
+  padding-block: 56px 0;
   isolation: isolate;
 }
 
@@ -228,7 +228,7 @@ const stats = computed<any[]>(() =>
 @media (min-width: 900px) {
   .hero {
     min-height: min(920px, 100svh);
-    padding-block-start: calc(var(--nav-h) + 72px);
+    padding-block-start: 72px;
   }
 
   .hero__layout {
