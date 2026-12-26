@@ -61,7 +61,7 @@ useHead(useLocaleHead())
           <p class="lede">{{ t('catalog.description') }}</p>
         </header>
 
-        <div class="filter-bar" :aria-label="t('catalog.filterLabel')">
+        <div class="filter-bar" role="group" :aria-label="t('catalog.filterLabel')">
           <button
             v-for="cat in categories"
             :key="cat.key"
