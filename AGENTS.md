@@ -39,6 +39,18 @@ Single-app Nuxt **4.7** (Vue 3.5, Vite 8, Nitro 2), npm (`package-lock.json`). N
 - `.env` is gitignored; copy `.env.example` as the template. Runtime config lives in `nuxt.config.ts`.
 - `supabase/.temp` is gitignored; `supabase/config.jsonc` (CLI 3.4.0 uses `.jsonc`, not `.toml`) and `supabase/migrations/` are tracked.
 
+## i18n (multilingual)
+- 6 locales: `en` (default, no URL prefix), `fr`, `de`, `es`, `pt`, `ar` (RTL). Strategy: `prefix_except_default`.
+- Locale JSON files live in `app/locales/<code>.json`. Configure `langDir: 'locales'`, `restructureDir: 'app'`.
+- Arabic (`ar`) is RTL; i18n auto-applies `html dir="rtl"`. Watch for RTL layout issues in scoped styles.
+- Product content is stored per-locale in Supabase (`products.locale`, `product_blocks.locale`). API filters by `?locale=` and falls back to `en`.
+- `useSwitchLocalePath()` and `useLocaleHead()` are available from `@nuxtjs/i18n`.
+
+## SEO / redirects
+- `nuxt.config.ts` contains a `redirectMap` (~40 legacy product URL → new slug mappings, applied per locale prefix). All redirects are 301.
+- `sitemap` module sources from `/api/content/sitemap-urls`; `robots` points to `/sitemap.xml`.
+- `useSeoMeta` + `useLocaleHead()` produce canonical, hreflang, og:url, og:locale automatically.
+
 ## Styling
 - Global tokens live in `app/assets/css/main.css` as CSS custom properties (`--bg`, `--bg-deep`, `--text`, `--text-dim`, `--text-mute`, `--primary`, `--primary-soft`, `--line`, `--line-strong`, `--container`, `--gutter`, `--nav-h`, `--radius`, `--pill`). Use the vars in scoped styles; don't hardcode colors or spacing.
 
