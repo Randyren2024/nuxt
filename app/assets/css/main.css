@@ -14,7 +14,7 @@
   --text-dim: rgba(13, 13, 13, 0.68);
   --text-mute: rgba(13, 13, 13, 0.52);
   --primary: #1888c8;
-  --primary-hover: #1474ad;
+  --primary-hover: #126da4;
   --primary-ink: #ffffff;
   --primary-soft: #1474ad;
   --primary-rgb: 24, 136, 200;
@@ -35,7 +35,7 @@
   --duration-fast: 160ms;
   --duration-base: 240ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --focus-ring: #1888c8;
+  --focus-ring: #126da4;
   color-scheme: light;
 }
 
@@ -207,10 +207,16 @@ textarea {
 }
 
 .gradient-text {
+  color: #6ec1ea;
   background: linear-gradient(105deg, #6ec1ea, #a8dbf4 38%, #e2f3fb 68%, #ffffff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .gradient-text {
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 .btn {
@@ -337,7 +343,7 @@ textarea {
 
 .filter-chip {
   display: inline-flex;
-  min-height: 40px;
+  min-height: 44px;
   align-items: center;
   padding-block: 8px;
   padding-inline: 16px;
@@ -358,9 +364,9 @@ textarea {
 }
 
 .filter-chip--active {
-  border-color: var(--primary);
-  background: rgba(var(--primary-rgb), 0.08);
-  color: var(--primary-soft);
+  border-color: var(--primary-hover);
+  background: rgba(var(--primary-rgb), 0.14);
+  color: var(--primary-hover);
 }
 
 @media (max-width: 720px) {

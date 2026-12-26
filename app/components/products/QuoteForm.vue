@@ -64,7 +64,7 @@ async function submit(e: Event) {
           <input v-model="form.name" type="text" autocomplete="name" :placeholder="t('form.namePh')">
         </label>
         <label class="field">
-          <span class="field__label">{{ t('form.email') }}</span>
+          <span class="field__label">{{ t('form.email') }} <span class="field__required" aria-hidden="true">*</span></span>
           <input v-model="form.email" type="email" autocomplete="email" :placeholder="t('form.emailPh')" required>
         </label>
         <label class="field">
@@ -125,6 +125,7 @@ async function submit(e: Event) {
 <style scoped>
 .quote {
   background: var(--bg-alt);
+  scroll-margin-top: calc(var(--nav-h) + 16px);
 }
 
 .quote__grid {
@@ -193,15 +194,20 @@ async function submit(e: Event) {
 
 .field__label {
   color: var(--text-mute);
-  font-size: 0.67rem;
+  color: #46515e;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 :lang(ar) .field__label {
   letter-spacing: 0;
   text-transform: none;
+}
+
+.field__required {
+  color: #b42318;
 }
 
 .field input,
@@ -215,7 +221,8 @@ async function submit(e: Event) {
   border-radius: var(--radius-sm);
   background-color: var(--brand-white);
   color: var(--brand-ink);
-  font-size: 0.88rem;
+  font-size: 1rem;
+  line-height: 1.5;
   transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
 }
 
@@ -226,7 +233,8 @@ async function submit(e: Event) {
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: rgba(13, 13, 13, 0.42);
+  color: #626c79;
+  opacity: 1;
 }
 
 .field input:focus,
@@ -248,8 +256,8 @@ async function submit(e: Event) {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--primary-soft);
-  font-size: 0.84rem;
+  color: #126da4;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -305,6 +313,26 @@ async function submit(e: Event) {
 
 .quote__msg--err {
   color: #b42318;
+}
+
+@media (max-width: 699px) {
+  .quote__form {
+    padding-inline: 20px;
+  }
+
+  .quote__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .quote__actions .btn {
+    width: 100%;
+    min-height: 50px;
+  }
+
+  .quote__hint {
+    max-width: none;
+  }
 }
 
 @media (min-width: 700px) {

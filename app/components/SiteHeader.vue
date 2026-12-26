@@ -259,7 +259,7 @@ const productCategories = [
 }
 
 .header__nav-link--has-children {
-  padding-right: 10px;
+  padding-inline-end: 10px;
 }
 
 .header__nav-arrow {
@@ -274,7 +274,7 @@ const productCategories = [
 .header__dropdown-menu {
   position: absolute;
   top: calc(100% + 8px);
-  left: 0;
+  inset-inline-start: 0;
   min-width: 200px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -412,11 +412,23 @@ const productCategories = [
   .header__nav {
     display: none;
   }
-  .header__cta {
-    display: none;
-  }
   .header__menu-toggle {
     display: inline-grid;
+    min-width: 44px;
+    min-height: 44px;
+    place-items: center;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1079px) {
+  .header__cta {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 639px) {
+  .header__cta {
+    display: none;
   }
 }
 </style>

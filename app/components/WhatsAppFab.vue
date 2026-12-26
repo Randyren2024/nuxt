@@ -8,19 +8,32 @@ const waHref = computed(() => {
 })
 
 const hidden = ref(false)
+let quoteObserver: IntersectionObserver | undefined
 
 function onScroll() {
   const doc = document.documentElement
-  hidden.value = window.scrollY + window.innerHeight >= doc.scrollHeight - 80
+  const nearPageEnd = window.scrollY + window.innerHeight >= doc.scrollHeight - 80
+  const quoteVisible = document.querySelector('.quote')?.getAttribute('data-wa-visible') === 'true'
+  hidden.value = nearPageEnd || quoteVisible
 }
 
 onMounted(() => {
   onScroll()
+  const quoteSection = document.querySelector('.quote')
+  if (quoteSection && 'IntersectionObserver' in window) {
+    quoteObserver = new IntersectionObserver(([entry]) => {
+      quoteSection.setAttribute('data-wa-visible', String(entry.isIntersecting))
+      onScroll()
+    }, { threshold: 0.12 })
+    quoteObserver.observe(quoteSection)
+  }
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', onScroll)
 })
 
 onBeforeUnmount(() => {
+  quoteObserver?.disconnect()
+  document.querySelector('.quote')?.removeAttribute('data-wa-visible')
   window.removeEventListener('scroll', onScroll)
   window.removeEventListener('resize', onScroll)
 })
@@ -30,6 +43,8 @@ onBeforeUnmount(() => {
   <a
     class="wa-fab"
     :class="{ 'wa-fab--hidden': hidden }"
+    :aria-hidden="hidden ? 'true' : undefined"
+    :tabindex="hidden ? -1 : 0"
     :href="waHref"
     target="_blank"
     rel="noopener"
@@ -66,12 +81,7 @@ onBeforeUnmount(() => {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
   font-size: 0.78rem;
   font-weight: 600;
-  transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-fast) ease;
-}
-
-[dir='rtl'] .wa-fab {
-  right: auto;
-  left: max(18px, env(safe-area-inset-left));
+  transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-fast) ease, visibility var(--duration-fast) ease;
 }
 
 .wa-fab:hover {
@@ -81,6 +91,7 @@ onBeforeUnmount(() => {
 .wa-fab--hidden {
   opacity: 0;
   pointer-events: none;
+  visibility: hidden;
   transform: translateY(8px);
 }
 
@@ -98,6 +109,16 @@ onBeforeUnmount(() => {
 
   .wa-fab__label {
     display: none;
+  }
+}
+
+[dir='rtl'] .wa-fab {
+  inset-inline-end: max(18px, env(safe-area-inset-left));
+}
+
+@media (max-width: 640px) {
+  [dir='rtl'] .wa-fab {
+    inset-inline-end: max(14px, env(safe-area-inset-left));
   }
 }
 
