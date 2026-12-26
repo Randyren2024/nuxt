@@ -16,7 +16,8 @@
     "cases": "Casos",
     "news": "Noticias",
     "about": "Nosotros",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "primary": "Navegaci?n principal"
   },
   "quote": {
     "eyebrow": "Precios globales, adaptados a usted",
@@ -43,7 +44,8 @@
     "hint": "Usamos estos datos solo para responder a esta consulta.",
     "ok": "Gracias — su solicitud ha sido recibida. Nuestro equipo le responderá en breve.",
     "error": "Algo salió mal. Por favor, escriba a info{'@'}droneworld.tech.",
-    "moreFields": "Añadir empresa, país o configuración"
+    "moreFields": "Añadir empresa, país o configuración",
+    "website": "Sitio web"
   },
   "notes": {
     "meta": "Especificaciones sujetas a cambios sin previo aviso.",
@@ -53,7 +55,11 @@
     "prev": "Diapositiva anterior",
     "next": "Diapositiva siguiente",
     "closeVideo": "Cerrar el vídeo",
-    "openVideo": "Abrir en YouTube"
+    "openVideo": "Abrir en YouTube",
+    "sections": "Secciones",
+    "slides": "Diapositivas",
+    "slide": "Diapositiva {n}",
+    "tabs": "Pesta?as"
   },
   "empty": {
     "eyebrow": "404",
@@ -73,7 +79,8 @@
       "applications": "Aplicaciones",
       "contact": "Contacto"
     },
-    "viewAll": "Ver todos los productos"
+    "viewAll": "Ver todos los productos",
+    "heroIndex": "DW / SISTEMAS UAV"
   },
   "common": {
     "skipToContent": "Saltar al contenido"
@@ -123,5 +130,35 @@
       "cargo": "Carga",
       "cleaning": "Limpieza"
     }
+  },
+  "sections": {
+    "specifications": "Especificaciones",
+    "editions": "Ediciones",
+    "feature": "Caracter?stica",
+    "kit": "Incluido en el kit est?ndar",
+    "applications": "Aplicaciones",
+    "overview": "Descripci?n general",
+    "architecture": "Arquitectura VTOL",
+    "flightEnvelope": "Envolvente de vuelo",
+    "endurance": "Autonom?a",
+    "deployments": "Despliegues",
+    "payloads": "Ecosistema de cargas ?tiles",
+    "faq": "Preguntas frecuentes"
+  },
+  "hero": {
+    "watchDemo": "Ver la demostraci?n de vuelo",
+    "flightDemo": "Demostraci?n de vuelo",
+    "demoPlay": "Reproducir la demo",
+    "productVideo": "V?deo del producto"
+  },
+  "whatsapp": {
+    "label": "WhatsApp",
+    "aria": "Chatear con Drone World en WhatsApp",
+    "message": "Hola Drone World, me gustar?a solicitar un presupuesto."
+  },
+  "brand": {
+    "home": "Inicio de Drone World",
+    "name": "Drone World",
+    "tagline": "Repuestos. Drones. Soluciones."
   }
 }

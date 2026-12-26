@@ -130,14 +130,35 @@ const localizedPath = computed(() =>
   locale.value === 'en' ? `/products/${slug.value}` : `/${locale.value}/products/${slug.value}`
 )
 
+const seoMeta = computed<Record<string, any>>(() => {
+  const raw = product.value?.seo_meta
+  return raw && typeof raw === 'object' ? raw : {}
+})
+const seoTitle = computed(() =>
+  seoMeta.value.title || product.value?.seo_title || product.value?.name || ''
+)
+const seoDescription = computed(() =>
+  seoMeta.value.description || product.value?.seo_description || product.value?.description || ''
+)
+const ogTitle = computed(() => seoMeta.value.og_title || seoTitle.value)
+const ogDescription = computed(() => seoMeta.value.og_description || seoDescription.value)
+const ogImage = computed(
+  () =>
+    heroBlock.value?.data?.hero_image_url ||
+    heroBlock.value?.data?.image_url ||
+    seoMeta.value.og_image ||
+    product.value?.hero_image_url ||
+    undefined
+)
+
 useSeoMeta({
-  title: () => product.value?.seo_title || product.value?.name,
-  description: () => product.value?.seo_description,
-  ogTitle: () => product.value?.seo_title || product.value?.name,
-  ogDescription: () => product.value?.seo_description,
+  title: () => seoTitle.value,
+  description: () => seoDescription.value,
+  ogTitle: () => ogTitle.value,
+  ogDescription: () => ogDescription.value,
   ogType: 'website',
   ogUrl: () => `${siteUrl}${localizedPath.value}`,
-  ogImage: () => heroBlock.value?.data?.hero_image_url || heroBlock.value?.data?.image_url
+  ogImage: () => ogImage.value
 })
 
 useHead(useLocaleHead())
@@ -153,7 +174,7 @@ const structuredData = computed(() => {
       '@context': 'https://schema.org',
       '@type': 'Product',
       name: p.name,
-      description: p.seo_description || p.description || undefined,
+      description: seoDescription.value || undefined,
       image: image || undefined,
       url: `${siteUrl}${localizedPath.value}`
     }

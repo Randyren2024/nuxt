@@ -69,20 +69,23 @@ const structuredData = computed(() => [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Drone World',
+    name: t('brand.name'),
     url: siteUrl,
     logo: `${siteUrl}/droneworld_logo.png`
   },
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Drone World',
-    url: siteUrl
+    name: t('brand.name'),
+    url: `${siteUrl}${localizedPath.value}`,
+    inLanguage: locale.value
   }
 ])
 
 useHead({
-  script: [{ type: 'application/ld+json', children: JSON.stringify(structuredData.value) }]
+  script: computed(() => [
+    { type: 'application/ld+json', children: JSON.stringify(structuredData.value) }
+  ])
 })
 </script>
 
@@ -107,7 +110,7 @@ useHead({
 
     <main v-else id="main-content" class="empty-state">
       <div class="container empty-state__inner">
-        <p class="eyebrow">Drone World</p>
+        <p class="eyebrow">{{ t('brand.name') }}</p>
         <h1 class="empty-state__title">{{ t('home.seo.title') }}</h1>
         <p class="empty-state__text">{{ homeError ? t('form.error') : t('home.empty') }}</p>
       </div>

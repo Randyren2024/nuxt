@@ -8,6 +8,7 @@ interface Block {
 }
 const props = defineProps<{ block: Block }>()
 const d = computed(() => props.block.data as Record<string, any>)
+const { t } = useI18n()
 const points = computed<any[]>(() => (d.value.points ?? []).slice(0, 6))
 
 const hours = (value: unknown) => {
@@ -22,7 +23,7 @@ const width = (p: any) => `${Math.max((hours(p.value) / max.value) * 100, 8)}%`
   <section class="section endurance">
     <div class="container endurance__grid">
       <SectionHeader
-        :eyebrow="d.eyebrow || 'Endurance'"
+        :eyebrow="d.eyebrow || t('sections.endurance')"
         :title="d.title"
         :description="d.description"
       />

@@ -132,7 +132,7 @@ watch(() => d.value.autoplay_ms, startAuto)
             role="tabpanel"
             :aria-hidden="i !== active"
             :aria-labelledby="controls === 'tabs' ? tabId(i) : undefined"
-            :aria-label="controls === 'arrows' ? item.title || `Slide ${i + 1}` : undefined"
+            :aria-label="controls === 'arrows' ? item.title || t('landing.slide', { n: i + 1 }) : undefined"
           >
             <img
               v-if="item.image_url"
@@ -152,7 +152,7 @@ watch(() => d.value.autoplay_ms, startAuto)
 
         <template v-if="controls === 'arrows'">
           <div class="showcase__controls">
-            <div ref="progressRef" class="showcase__progress" role="tablist" :aria-label="d.title || 'Slides'">
+            <div ref="progressRef" class="showcase__progress" role="tablist" :aria-label="d.title || t('landing.slides')">
               <button
                 v-for="(item, i) in items"
                 :key="i"
@@ -160,7 +160,7 @@ watch(() => d.value.autoplay_ms, startAuto)
                 role="tab"
                 :aria-selected="i === active"
                 :aria-controls="panelId(i)"
-                :aria-label="item.title || `Slide ${i + 1}`"
+                :aria-label="item.title || t('landing.slide', { n: i + 1 })"
                 :class="{ 'is-active': i === active }"
                 :tabindex="i === active ? 0 : -1"
                 @click="go(i)"
@@ -192,7 +192,7 @@ watch(() => d.value.autoplay_ms, startAuto)
           ref="tabsRef"
           class="showcase__tabs"
           role="tablist"
-          :aria-label="d.title || 'Tabs'"
+          :aria-label="d.title || t('landing.tabs')"
         >
           <button
             v-for="(item, i) in items"

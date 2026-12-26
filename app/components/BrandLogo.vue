@@ -9,7 +9,7 @@ const props = withDefaults(defineProps<{
   showTagline: false
 })
 
-const localePath = useLocalePath()
+const { t } = useI18n()
 const config = useRuntimeConfig()
 const logoUrl = computed(() => config.public.brandLogoUrl as string)
 const markUrl = computed(() => config.public.brandMarkUrl as string)
@@ -17,18 +17,16 @@ const useDarkLockup = computed(() => props.onDark || props.variant === 'mark')
 </script>
 
 <template>
-  <NuxtLink
-    :to="localePath('/')"
+  <span
     class="brand-logo"
     :class="{ 'brand-logo--dark': props.onDark }"
-    aria-label="Drone World home"
   >
     <span class="brand-logo__lockup">
       <span v-if="!useDarkLockup" class="brand-logo__full-crop">
         <img
           class="brand-logo__full"
           :src="logoUrl"
-          alt="drone world"
+          :alt="t('brand.name')"
           width="1974"
           height="797"
         >
@@ -38,7 +36,7 @@ const useDarkLockup = computed(() => props.onDark || props.variant === 'mark')
           <img
             class="brand-logo__mark"
             :src="markUrl"
-            alt="drone world"
+            :alt="t('brand.name')"
             width="1254"
             height="1254"
           >
@@ -46,8 +44,8 @@ const useDarkLockup = computed(() => props.onDark || props.variant === 'mark')
         <span v-if="props.variant === 'full'" class="brand-logo__wordmark">drone world</span>
       </template>
     </span>
-    <span v-if="props.showTagline" class="brand-logo__tagline">Parts. Drones. Solutions.</span>
-  </NuxtLink>
+    <span v-if="props.showTagline" class="brand-logo__tagline">{{ t('brand.tagline') }}</span>
+  </span>
 </template>
 
 <style scoped>

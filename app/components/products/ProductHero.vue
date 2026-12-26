@@ -10,6 +10,7 @@ const props = defineProps<{ block: Block }>()
 
 const d = computed(() => props.block.data as Record<string, any>)
 const route = useRoute()
+const { t } = useI18n()
 const quoteHref = computed(() => String(d.value.cta_url || `#${String(route.params.slug || '')}-quote`))
 const model = computed(() => String(d.value.model || '').split('·')[0].trim().replace(/^PD-/i, ''))
 const eyebrow = computed(() => d.value.eyebrow || d.value.model || '')
@@ -27,10 +28,10 @@ const title = computed(() => d.value.title || d.value.name || '')
         </h1>
         <p class="hero__desc">{{ d.tagline || d.description }}</p>
         <div class="hero__ctas">
-          <a class="btn" :href="quoteHref">{{ d.cta_label || 'Request a quote' }}</a>
+          <a class="btn" :href="quoteHref">{{ d.cta_label || t('nav.quoteCta') }}</a>
           <a v-if="d.video_url" class="btn btn--ghost" :href="d.video_url">
             <span class="hero__play" aria-hidden="true"></span>
-            {{ d.video_label || 'Watch the flight demo' }}
+            {{ d.video_label || t('hero.watchDemo') }}
           </a>
         </div>
       </div>

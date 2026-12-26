@@ -8,6 +8,7 @@ interface Block {
 }
 const props = defineProps<{ block: Block }>()
 const d = computed(() => props.block.data as Record<string, any>)
+const { t } = useI18n()
 const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
 </script>
 
@@ -16,7 +17,7 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
     <div class="container">
       <div v-if="d.image" class="envelope__split">
         <SectionHeader
-          :eyebrow="d.eyebrow || 'Flight envelope'"
+          :eyebrow="d.eyebrow || t('sections.flightEnvelope')"
           :title="d.title"
           :description="d.description"
         />
@@ -27,7 +28,7 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
 
       <SectionHeader
         v-else
-        :eyebrow="d.eyebrow || 'Flight envelope'"
+        :eyebrow="d.eyebrow || t('sections.flightEnvelope')"
         :title="d.title"
         :description="d.description"
       />

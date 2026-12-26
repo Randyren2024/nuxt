@@ -8,6 +8,7 @@ interface Block {
 }
 const props = defineProps<{ block: Block }>()
 const d = computed(() => props.block.data as Record<string, any>)
+const { t } = useI18n()
 const dialog = ref<HTMLDialogElement | null>(null)
 const playing = ref(false)
 
@@ -29,18 +30,18 @@ function close() {
   <section class="section theme-dark video">
     <div class="container">
       <div class="band">
-        <img v-if="d.poster" class="band__img" :src="d.poster" :alt="d.title || 'Flight demonstration'" loading="lazy">
+        <img v-if="d.poster" class="band__img" :src="d.poster" :alt="d.title || t('hero.flightDemo')" loading="lazy">
         <div class="band__shade"></div>
 
         <div class="band__copy">
           <SectionHeader
-            :eyebrow="d.eyebrow || 'Flight demonstration'"
+            :eyebrow="d.eyebrow || t('hero.flightDemo')"
             :title="d.title"
             :description="d.description"
           />
           <button v-if="hasMedia" type="button" class="btn band__play" @click="open">
             <span class="band__triangle" aria-hidden="true"></span>
-            {{ d.cta_label || 'Play the demo' }}
+            {{ d.cta_label || t('hero.demoPlay') }}
           </button>
         </div>
       </div>
@@ -48,17 +49,17 @@ function close() {
     </div>
 
     <dialog ref="dialog" class="lightbox" @close="playing = false" @click.self="close">
-      <button type="button" class="lightbox__close" aria-label="Close video" @click="close">×</button>
+      <button type="button" class="lightbox__close" :aria-label="t('landing.closeVideo')" @click="close">×</button>
       <div class="lightbox__frame">
         <video v-if="playing && d.video_url" :src="d.video_url" :poster="d.poster" controls autoplay playsinline></video>
         <iframe
           v-else-if="playing && d.embed_url"
           :src="d.embed_url"
-          title="Product video"
+          :title="t('hero.productVideo')"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen
         ></iframe>
-        <img v-else-if="playing && d.poster" class="lightbox__still" :src="d.poster" :alt="d.title || 'Flight demonstration'">
+        <img v-else-if="playing && d.poster" class="lightbox__still" :src="d.poster" :alt="d.title || t('hero.flightDemo')">
       </div>
       <p v-if="playing && !d.video_url && !d.embed_url" class="lightbox__caption">{{ d.caption }}</p>
     </dialog>

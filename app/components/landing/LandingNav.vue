@@ -13,6 +13,7 @@ interface NavLink {
 
 const props = defineProps<{ block: Block }>()
 const d = computed(() => props.block.data as Record<string, any>)
+const { t } = useI18n()
 const resolveLink = useLandingLink()
 const links = computed<NavLink[]>(() =>
   (Array.isArray(d.value.links) ? d.value.links : []).filter((l: NavLink) => l && l.label && l.href)
@@ -20,7 +21,7 @@ const links = computed<NavLink[]>(() =>
 </script>
 
 <template>
-  <nav class="landing-subnav" :aria-label="d.aria_label || d.name || 'Sections'">
+  <nav class="landing-subnav" :aria-label="d.aria_label || d.name || t('landing.sections')">
     <div class="container landing-subnav__inner">
       <span v-if="d.name" class="landing-subnav__name">{{ d.name }}</span>
       <div v-if="links.length" class="landing-subnav__links">

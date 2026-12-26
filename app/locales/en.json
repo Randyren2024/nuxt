@@ -16,7 +16,8 @@
     "cases": "Cases",
     "news": "News",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "primary": "Primary navigation"
   },
   "quote": {
     "eyebrow": "Global pricing, tailored to you",
@@ -43,7 +44,8 @@
     "moreFields": "Add company, country or configuration",
     "hint": "We use these details only to respond to this inquiry.",
     "ok": "Thanks — your enquiry is in. Our team will reply shortly.",
-    "error": "Something went wrong. Please email info{'@'}droneworld.tech instead."
+    "error": "Something went wrong. Please email info{'@'}droneworld.tech instead.",
+    "website": "Website"
   },
   "notes": {
     "meta": "Specifications subject to change without notice.",
@@ -53,7 +55,11 @@
     "prev": "Previous slide",
     "next": "Next slide",
     "closeVideo": "Close video",
-    "openVideo": "Open on YouTube"
+    "openVideo": "Open on YouTube",
+    "sections": "Sections",
+    "slides": "Slides",
+    "slide": "Slide {n}",
+    "tabs": "Tabs"
   },
   "empty": {
     "eyebrow": "404",
@@ -73,7 +79,8 @@
       "applications": "Applications",
       "contact": "Contact"
     },
-    "viewAll": "View all products"
+    "viewAll": "View all products",
+    "heroIndex": "DW / UAV SYSTEMS"
   },
   "common": {
     "skipToContent": "Skip to content"
@@ -123,5 +130,35 @@
       "cargo": "Cargo",
       "cleaning": "Cleaning"
     }
+  },
+  "sections": {
+    "specifications": "Specifications",
+    "editions": "Editions",
+    "feature": "Feature",
+    "kit": "In the standard kit",
+    "applications": "Applications",
+    "overview": "Overview",
+    "architecture": "VTOL architecture",
+    "flightEnvelope": "Flight envelope",
+    "endurance": "Endurance",
+    "deployments": "Deployments",
+    "payloads": "Payload ecosystem",
+    "faq": "FAQ"
+  },
+  "hero": {
+    "watchDemo": "Watch the flight demo",
+    "flightDemo": "Flight demonstration",
+    "demoPlay": "Play the demo",
+    "productVideo": "Product video"
+  },
+  "whatsapp": {
+    "label": "WhatsApp",
+    "aria": "Chat with Drone World on WhatsApp",
+    "message": "Hi Drone World, I would like a quote."
+  },
+  "brand": {
+    "home": "Drone World home",
+    "name": "Drone World",
+    "tagline": "Parts. Drones. Solutions."
   }
 }

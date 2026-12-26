@@ -8,6 +8,7 @@ interface Block {
 }
 const props = defineProps<{ block: Block }>()
 const d = computed(() => props.block.data as Record<string, any>)
+const { t } = useI18n()
 const rows = computed<any[]>(() => (d.value.rows ?? []).slice(0, 20))
 const columns = computed<string[]>(() => (d.value.columns ?? []).slice(0, 2))
 </script>
@@ -16,7 +17,7 @@ const columns = computed<string[]>(() => (d.value.columns ?? []).slice(0, 2))
   <section class="section section--alt editions">
     <div class="container">
       <SectionHeader
-        :eyebrow="d.eyebrow || 'Editions'"
+        :eyebrow="d.eyebrow || t('sections.editions')"
         :title="d.title"
         :description="d.description"
       />
@@ -25,10 +26,10 @@ const columns = computed<string[]>(() => (d.value.columns ?? []).slice(0, 2))
         <table class="editions__table">
           <thead>
             <tr>
-              <th scope="col"><span class="sr-only">Feature</span></th>
+              <th scope="col"><span class="sr-only">{{ t('sections.feature') }}</span></th>
               <th v-for="(c, ci) in columns" :key="ci" scope="col">
                 <span class="editions__col-name">{{ c }}</span>
-                <a class="editions__col-cta" :href="d.cta_url || '#'">Request a quote</a>
+                <a class="editions__col-cta" :href="d.cta_url || '#'">{{ t('nav.quoteCta') }}</a>
               </th>
             </tr>
           </thead>
@@ -42,7 +43,7 @@ const columns = computed<string[]>(() => (d.value.columns ?? []).slice(0, 2))
       </div>
 
       <div v-if="d.kit" class="editions__kit">
-        <h3 class="editions__kit-title">{{ d.kit_title || 'In the standard kit' }}</h3>
+        <h3 class="editions__kit-title">{{ d.kit_title || t('sections.kit') }}</h3>
         <p class="editions__kit-text">{{ d.kit }}</p>
       </div>
     </div>

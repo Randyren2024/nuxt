@@ -8,6 +8,7 @@ interface Block {
 }
 const props = defineProps<{ block: Block }>()
 const d = computed(() => props.block.data as Record<string, any>)
+const { t } = useI18n()
 const paragraphs = computed<string[]>(() => {
   if (Array.isArray(d.value.paragraphs) && d.value.paragraphs.length) return d.value.paragraphs
   return d.value.description ? [d.value.description] : []
@@ -20,7 +21,7 @@ const metaEntries = computed(() => Object.entries(meta.value))
   <section class="section section--flush overview">
     <div class="container overview__grid">
       <div class="overview__head">
-        <p class="eyebrow">{{ d.eyebrow || 'Overview' }}</p>
+        <p class="eyebrow">{{ d.eyebrow || t('sections.overview') }}</p>
         <h2 class="section-title">{{ d.title }}</h2>
       </div>
 

@@ -8,6 +8,7 @@ interface Block {
 }
 const props = defineProps<{ block: Block }>()
 const d = computed(() => props.block.data as Record<string, any>)
+const { t } = useI18n()
 const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 12))
 const open = ref<number[]>([0])
 
@@ -22,7 +23,7 @@ function toggle(index: number) {
   <section class="section section--alt faq">
     <div class="container faq__grid">
       <SectionHeader
-        :eyebrow="d.eyebrow || 'FAQ'"
+        :eyebrow="d.eyebrow || t('sections.faq')"
         :title="d.title"
         :description="d.description"
       />

@@ -31,9 +31,9 @@ const year = new Date().getFullYear()
       <div class="container">
         <div class="footer__grid">
           <div class="footer__col">
-            <div class="footer__logo">
+            <NuxtLink :to="localePath('/')" class="footer__logo" :aria-label="t('brand.home')">
               <BrandLogo variant="full" on-dark />
-            </div>
+            </NuxtLink>
             <p class="footer__statement">{{ t('footer.statement') }}</p>
           </div>
 
@@ -183,6 +183,7 @@ const year = new Date().getFullYear()
 }
 
 .footer__logo {
+  display: inline-flex;
   margin-block-end: 20px;
 }
 

@@ -8,6 +8,7 @@ interface Block {
 }
 const props = defineProps<{ block: Block }>()
 const d = computed(() => props.block.data as Record<string, any>)
+const { t } = useI18n()
 const stats = computed<any[]>(() =>
   (Array.isArray(d.value.stats) ? d.value.stats : [])
     .filter((s: any) => s && (s.value || s.label))
@@ -28,7 +29,7 @@ const stats = computed<any[]>(() =>
           <p v-if="d.description" class="hero__desc">{{ d.description }}</p>
 
           <div class="hero__ctas">
-            <a class="btn" :href="d.cta_url || '#home-quote'">{{ d.cta_label || 'Request a quote' }}</a>
+            <a class="btn" :href="d.cta_url || '#home-quote'">{{ d.cta_label || t('nav.quoteCta') }}</a>
             <a v-if="d.cta_label_2" class="btn btn--ghost" :href="d.cta_url_2 || '#home-products'">
               {{ d.cta_label_2 }}
             </a>
@@ -36,8 +37,8 @@ const stats = computed<any[]>(() =>
         </div>
 
         <div v-if="d.image_url" class="hero__media">
-          <span class="hero__media-index" aria-hidden="true">DW / UAV SYSTEMS</span>
-          <img :src="d.image_url" :alt="d.title || 'Drone World'" fetchpriority="high">
+          <span class="hero__media-index" aria-hidden="true">{{ t('home.heroIndex') }}</span>
+          <img :src="d.image_url" :alt="d.title || t('brand.name')" fetchpriority="high">
         </div>
       </div>
 

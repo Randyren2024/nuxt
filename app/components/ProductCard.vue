@@ -1,24 +1,20 @@
 <script setup lang="ts">
-interface Product {
-  id: string
-  slug: string
-  name: string
-  tagline?: string | null
-  hero_image_url?: string | null
-}
-
-const props = defineProps<{ product: Product }>()
+const props = defineProps<{
+  product: {
+    slug: string
+    name: string
+    tagline?: string | null
+    hero_image_url?: string | null
+  }
+}>()
 const localePath = useLocalePath()
 const { t } = useI18n()
 const productPath = computed(() => localePath(`/products/${props.product.slug}`))
 
-const category = computed(() => {
-  const hay = `${props.product.slug} ${props.product.name} ${props.product.tagline || ''}`.toLowerCase()
-  if (/agric|spray|plant|crop|fp800|farming/.test(hay)) return t('products.category.agricultural')
-  if (/cargo|lift|transport|delivery|logistics|heavy/.test(hay)) return t('products.category.cargo')
-  if (/clean|facade|wash|window|tethered/.test(hay)) return t('products.category.cleaning')
-  return null
-})
+const categoryKey = computed(() => productCategory(props.product))
+const category = computed(() =>
+  categoryKey.value ? t(`products.category.${categoryKey.value}`) : null
+)
 </script>
 
 <template>
@@ -31,7 +27,7 @@ const category = computed(() => {
           :alt="props.product.name"
           loading="lazy"
         >
-        <span v-else class="product-card__placeholder" aria-hidden="true">PARTEDRO</span>
+        <span v-else class="product-card__placeholder" aria-hidden="true">{{ t('brand.name') }}</span>
         <span v-if="category" class="product-card__badge">{{ category }}</span>
       </span>
       <span class="product-card__body">

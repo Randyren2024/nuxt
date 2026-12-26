@@ -8,6 +8,7 @@ interface Block {
 }
 const props = defineProps<{ block: Block }>()
 const d = computed(() => props.block.data as Record<string, any>)
+const { t } = useI18n()
 const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 12))
 </script>
 
@@ -15,7 +16,7 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 12))
   <section class="section section--alt payloads">
     <div class="container">
       <SectionHeader
-        :eyebrow="d.eyebrow || 'Payload ecosystem'"
+        :eyebrow="d.eyebrow || t('sections.payloads')"
         :title="d.title"
         :description="d.description"
       />

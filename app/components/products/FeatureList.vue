@@ -8,6 +8,7 @@ interface Block {
 }
 const props = defineProps<{ block: Block }>()
 const d = computed(() => props.block.data as Record<string, any>)
+const { t } = useI18n()
 const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
 </script>
 
@@ -16,7 +17,7 @@ const items = computed<any[]>(() => (d.value.items ?? []).slice(0, 6))
     <div class="container">
       <SectionHeader
         class="architecture__head"
-        :eyebrow="d.eyebrow || 'VTOL architecture'"
+        :eyebrow="d.eyebrow || t('sections.architecture')"
         :title="d.title"
         :description="d.description"
       />

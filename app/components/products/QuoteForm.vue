@@ -104,7 +104,7 @@ async function submit(e: Event) {
         </template>
 
         <label class="honeypot" aria-hidden="true">
-          <span>Website</span>
+          <span>{{ t('form.website') }}</span>
           <input v-model="form.website" type="text" tabindex="-1" autocomplete="off">
         </label>
 

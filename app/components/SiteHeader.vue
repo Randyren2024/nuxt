@@ -59,21 +59,21 @@ watch(
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
-const productCategories = [
+const productCategories = computed(() => [
   { key: 'agricultural', label: t('products.category.agricultural') },
   { key: 'cargo', label: t('products.category.cargo') },
   { key: 'cleaning', label: t('products.category.cleaning') }
-]
+])
 </script>
 
 <template>
   <header class="header">
     <div class="container header__inner">
-      <NuxtLink :to="localePath('/')" class="header__logo">
+      <NuxtLink :to="localePath('/')" class="header__logo" :aria-label="t('brand.home')">
         <BrandLogo variant="full" />
       </NuxtLink>
 
-      <nav class="header__nav" aria-label="Primary">
+      <nav class="header__nav" :aria-label="t('nav.primary')">
         <ul class="header__nav-list">
           <li>
             <NuxtLink

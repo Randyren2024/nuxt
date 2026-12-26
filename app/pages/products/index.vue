@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
+const siteUrl = useRuntimeConfig().public.siteUrl as string
 const route = useRoute()
 const router = useRouter()
 const { data } = await useFetch(() => `/api/content/products?locale=${locale.value}`)
@@ -19,17 +20,9 @@ const activeCategory = computed(() => {
   return categories.value.some((c) => c.key === raw) ? raw : 'all'
 })
 
-function inferCategory(product: { slug?: string; name?: string; tagline?: string | null }) {
-  const hay = `${product.slug || ''} ${product.name || ''} ${product.tagline || ''}`.toLowerCase()
-  if (/agric|spray|plant|crop|fp800|farming/.test(hay)) return 'agricultural'
-  if (/cargo|lift|transport|delivery|logistics|heavy/.test(hay)) return 'cargo'
-  if (/clean|facade|wash|window|tethered/.test(hay)) return 'cleaning'
-  return null
-}
-
 const filteredProducts = computed(() => {
   if (activeCategory.value === 'all') return products.value
-  return products.value.filter((p: any) => inferCategory(p) === activeCategory.value)
+  return products.value.filter((p: any) => productCategory(p) === activeCategory.value)
 })
 
 function setCategory(key: string) {
@@ -39,12 +32,17 @@ function setCategory(key: string) {
   })
 }
 
+const localizedPath = computed(() =>
+  locale.value === 'en' ? '/products' : `/${locale.value}/products`
+)
+
 useSeoMeta({
   title: () => t('catalog.seo.title'),
   description: () => t('catalog.seo.description'),
   ogTitle: () => t('catalog.seo.title'),
   ogDescription: () => t('catalog.seo.description'),
-  ogType: 'website'
+  ogType: 'website',
+  ogUrl: () => `${siteUrl}${localizedPath.value}`
 })
 
 useHead(useLocaleHead())

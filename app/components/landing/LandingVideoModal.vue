@@ -16,7 +16,7 @@ const embedSrc = computed(() => {
   const v = parsedVideo.value
   return v && v.kind === 'youtube' ? youtubeEmbedUrl(v) : ''
 })
-const dialogLabel = computed(() => props.label || props.title || '')
+const dialogLabel = computed(() => props.label || props.title || t('hero.productVideo'))
 
 const closeBtn = ref<HTMLButtonElement | null>(null)
 let previousFocus: HTMLElement | null = null
