@@ -42,7 +42,8 @@
     "sending": "Enviando…",
     "hint": "Usamos estes dados apenas para responder a esta solicitação.",
     "ok": "Obrigado — sua solicitação foi recebida. Nossa equipe responderá em breve.",
-    "error": "Algo deu errado. Por favor, envie e-mail para info{'@'}droneworld.tech."
+    "error": "Algo deu errado. Por favor, envie e-mail para info{'@'}droneworld.tech.",
+    "moreFields": "Adicionar empresa, país ou configuração"
   },
   "notes": {
     "meta": "Especificações sujeitas a alterações sem aviso prévio.",
@@ -84,7 +85,9 @@
     "seo": {
       "title": "Catálogo de drones industriais — Drone World",
       "description": "Conheça as plataformas UAV industriais, cargas úteis e configurações da Drone World para agricultura, logística, segurança pública e mapeamento."
-    }
+    },
+    "filterLabel": "Filtrar por categoria",
+    "emptyFilter": "Ainda não há produtos nesta categoria. Experimente outro filtro ou veja todos os produtos."
   },
   "footer": {
     "statement": "Plataformas de drones industriais, cargas úteis e suporte para operadores em todo o mundo.",
@@ -106,6 +109,11 @@
       "title": "Preços adaptados à sua operação",
       "text": "Conte-nos sobre sua missão — carga útil, condições do local, cronograma. Nossa equipe preparará um orçamento adaptado ao seu projeto.",
       "visit": "Ver produtos"
+    },
+    "contactLabels": {
+      "phone": "Telefone",
+      "email": "E-mail",
+      "location": "Localização"
     }
   },
   "products": {

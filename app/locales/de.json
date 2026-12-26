@@ -42,7 +42,8 @@
     "sending": "Wird gesendet…",
     "hint": "Wir verwenden diese Angaben nur, um auf diese Anfrage zu antworten.",
     "ok": "Vielen Dank — Ihre Anfrage ist eingegangen. Unser Team meldet sich in Kürze.",
-    "error": "Etwas ist schiefgelaufen. Bitte schreiben Sie an info{'@'}droneworld.tech."
+    "error": "Etwas ist schiefgelaufen. Bitte schreiben Sie an info{'@'}droneworld.tech.",
+    "moreFields": "Unternehmen, Land oder Konfiguration hinzufügen"
   },
   "notes": {
     "meta": "Spezifikationen können sich ohne Vorankündigung ändern.",
@@ -84,7 +85,9 @@
     "seo": {
       "title": "Katalog für Industriedrohnen — Drone World",
       "description": "Entdecken Sie UAV-Plattformen, Nutzlasten und Konfigurationen von Drone World für Landwirtschaft, Logistik, öffentliche Sicherheit und Vermessung."
-    }
+    },
+    "filterLabel": "Nach Kategorie filtern",
+    "emptyFilter": "In dieser Kategorie sind noch keine Produkte verfügbar. Wählen Sie einen anderen Filter oder zeigen Sie alle Produkte an."
   },
   "footer": {
     "statement": "Industriedrohnen, Nutzlasten und Support für Unternehmen und Behörden weltweit.",
@@ -106,6 +109,11 @@
       "title": "Maßgeschneiderte Preise für Ihren Betrieb",
       "text": "Sagen Sie uns, worum es geht — Nutzlast, Standortbedingungen, Zeitplan. Unser Team erstellt ein passendes Angebot für Ihr Projekt.",
       "visit": "Produkte ansehen"
+    },
+    "contactLabels": {
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "location": "Standort"
     }
   },
   "products": {
