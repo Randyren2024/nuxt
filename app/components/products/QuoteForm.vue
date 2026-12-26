@@ -80,7 +80,6 @@ async function submit(e: Event) {
           v-if="!showMore"
           type="button"
           class="quote__more"
-          :aria-expanded="showMore"
           @click="showMore = true"
         >
           {{ t('form.moreFields') }}
