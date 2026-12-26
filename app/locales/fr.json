@@ -42,7 +42,8 @@
     "sending": "Envoi…",
     "hint": "Nous utilisons ces informations uniquement pour répondre à cette demande.",
     "ok": "Merci — votre demande a bien été envoyée. Notre équipe vous répondra sous peu.",
-    "error": "Une erreur est survenue. Veuillez écrire à info{'@'}droneworld.tech."
+    "error": "Une erreur est survenue. Veuillez écrire à info{'@'}droneworld.tech.",
+    "moreFields": "Ajouter l’entreprise, le pays ou la configuration"
   },
   "notes": {
     "meta": "Caractéristiques susceptibles de changer sans préavis.",
@@ -84,7 +85,9 @@
     "seo": {
       "title": "Catalogue de drones industriels — Drone World",
       "description": "Parcourez les plateformes, charges utiles et configurations de drones industriels Drone World pour l'agriculture, la logistique, la sécurité publique et la cartographie."
-    }
+    },
+    "filterLabel": "Filtrer par catégorie",
+    "emptyFilter": "Aucun produit dans cette catégorie pour le moment. Essayez un autre filtre ou affichez tous les produits."
   },
   "footer": {
     "statement": "Plateformes de drones industriels, charges utiles et support pour les opérateurs du monde entier.",
@@ -106,6 +109,11 @@
       "title": "Tarification adaptée à votre opération",
       "text": "Dites-nous votre mission — charge utile, conditions du site, calendrier. Notre équipe préparera un devis adapté à votre projet.",
       "visit": "Voir les produits"
+    },
+    "contactLabels": {
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "location": "Emplacement"
     }
   },
   "products": {
