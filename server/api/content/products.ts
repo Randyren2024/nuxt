@@ -9,11 +9,15 @@ export default cachedEventHandler(async (event) => {
   const locale = normalizeLocale(getQuery(event).locale)
   const db = serverSupabase()
 
-  let { data: products } = await db.from('products')
+  let { data: products, error } = await db.from('products')
     .select('id, slug, name, tagline, status, locale, hero_image_url')
     .eq('status', 'published')
     .eq('locale', locale)
     .order('published_at', { ascending: false })
+
+  if (error) {
+    throw createError({ statusCode: 503, statusMessage: 'Product content is temporarily unavailable' })
+  }
 
   if ((!products || products.length === 0) && locale !== 'en') {
     const fallback = await db.from('products')
@@ -21,11 +25,15 @@ export default cachedEventHandler(async (event) => {
       .eq('status', 'published')
       .eq('locale', 'en')
       .order('published_at', { ascending: false })
+
+    if (fallback.error) {
+      throw createError({ statusCode: 503, statusMessage: 'Product content is temporarily unavailable' })
+    }
     products = fallback.data
   }
 
   return { products: products ?? [], locale }
 }, {
-  maxAge: 300,
+  maxAge: 60,
   getKey: (event) => `content:products:${normalizeLocale(getQuery(event).locale)}`
 })

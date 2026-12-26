@@ -24,14 +24,18 @@ const sectionIds: Record<string, string> = {
 
 const { t, locale } = useI18n()
 const siteUrl = useRuntimeConfig().public.siteUrl as string
+const homeUrl = computed(() => `/api/content/home?locale=${locale.value}`)
+const productsUrl = computed(() => `/api/content/products?locale=${locale.value}`)
 
-const [{ data: homeData }, { data: productsData }] = await Promise.all([
-  useFetch(() => `/api/content/home?locale=${locale.value}`),
-  useFetch(() => `/api/content/products?locale=${locale.value}`)
+const [{ data: homeData, error: homeError }, { data: productsData, error: productsError }] = await Promise.all([
+  useFetch(homeUrl),
+  useFetch(productsUrl)
 ])
 
 const blocks = computed<any[]>(() =>
-  (homeData.value?.blocks ?? []).filter((b: any) => Boolean(blockMap[b.type]))
+  (homeData.value?.blocks ?? [])
+    .filter((b: any) => Boolean(blockMap[b.type]))
+    .filter((b: any) => b.type !== 'products' || !productsError.value)
 )
 const products = computed<any[]>(() => productsData.value?.products ?? [])
 
@@ -105,7 +109,7 @@ useHead({
       <div class="container empty-state__inner">
         <p class="eyebrow">Drone World</p>
         <h1 class="empty-state__title">{{ t('home.seo.title') }}</h1>
-        <p class="empty-state__text">{{ t('home.empty') }}</p>
+        <p class="empty-state__text">{{ homeError ? t('form.error') : t('home.empty') }}</p>
       </div>
     </main>
   </div>
