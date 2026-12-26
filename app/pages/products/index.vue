@@ -61,14 +61,14 @@ useHead(useLocaleHead())
           <p class="lede">{{ t('catalog.description') }}</p>
         </header>
 
-        <div class="filter-bar" role="tablist" :aria-label="t('catalog.filterLabel')">
+        <div class="filter-bar" :aria-label="t('catalog.filterLabel')">
           <button
             v-for="cat in categories"
             :key="cat.key"
             type="button"
             class="filter-chip"
             :class="{ 'filter-chip--active': activeCategory === cat.key }"
-            :aria-selected="activeCategory === cat.key"
+            :aria-pressed="activeCategory === cat.key"
             @click="setCategory(cat.key)"
           >
             {{ cat.label }}
