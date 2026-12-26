@@ -95,7 +95,7 @@ useHead(useLocaleHead())
 
 .catalog {
   min-height: 70vh;
-  padding-block: calc(var(--nav-h) + 72px) var(--section-y);
+  padding-block: 72px var(--section-y);
 }
 
 .catalog__head {
@@ -124,7 +124,7 @@ useHead(useLocaleHead())
 
 @media (max-width: 720px) {
   .catalog {
-    padding-block-start: calc(var(--nav-h) + 48px);
+    padding-block-start: 48px;
   }
 
   .catalog__grid {
