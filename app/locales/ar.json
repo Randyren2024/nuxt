@@ -13,7 +13,9 @@
     "closeMenu": "إغلاق القائمة",
     "language": "اللغة",
     "home": "الرئيسية",
+    "solutions": "الحلول",
     "cases": "دراسات حالة",
+    "documents": "المستندات",
     "news": "الأخبار",
     "about": "من نحن",
     "contact": "اتصل بنا",
@@ -178,6 +180,8 @@
     "navigation": "التنقل",
     "explore": "استكشف",
     "products": "المنتجات",
+    "solutions": "الحلول",
+    "documents": "المستندات",
     "applications": "التطبيقات",
     "contact": {
       "phone": "+86 16788684420",

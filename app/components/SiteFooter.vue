@@ -41,26 +41,29 @@ const year = new Date().getFullYear()
             <h4 class="footer__title">{{ t('footer.explore') }}</h4>
             <ul>
               <li><NuxtLink :to="localePath('/products')">{{ t('footer.products') }}</NuxtLink></li>
-              <li>
-                <NuxtLink :to="{ path: localePath('/products'), query: { category: 'agricultural' } }">
-                  {{ t('products.category.agricultural') }}
-                </NuxtLink>
-              </li>
-              <li>
-                <NuxtLink :to="{ path: localePath('/products'), query: { category: 'cargo' } }">
-                  {{ t('products.category.cargo') }}
-                </NuxtLink>
-              </li>
-              <li>
-                <NuxtLink :to="{ path: localePath('/products'), query: { category: 'cleaning' } }">
-                  {{ t('products.category.cleaning') }}
-                </NuxtLink>
-              </li>
+              <li><NuxtLink :to="localePath('/solutions/facade-cleaning')">{{ t('footer.solutions') }}</NuxtLink></li>
+              <li><NuxtLink :to="localePath('/cases')">{{ t('nav.cases') }}</NuxtLink></li>
             </ul>
           </div>
 
           <div class="footer__col">
-            <h4 class="footer__title">{{ t('nav.contact') }}</h4>
+            <h4 class="footer__title">{{ t('footer.support') }}</h4>
+            <ul>
+              <li><NuxtLink :to="localePath('/documents')">{{ t('footer.documents') }}</NuxtLink></li>
+              <li><NuxtLink :to="localePath('/contact')">{{ t('nav.contact') }}</NuxtLink></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h4 class="footer__title">{{ t('footer.company') }}</h4>
+            <ul>
+              <li><NuxtLink :to="localePath('/about')">{{ t('footer.about') }}</NuxtLink></li>
+              <li><NuxtLink :to="localePath('/news')">{{ t('footer.news') }}</NuxtLink></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h4 class="footer__title">{{ t('contact.title') }}</h4>
             <ul class="footer__contact-list">
               <li>
                 <span class="footer__contact-label">{{ t('footer.contactLabels.phone') }}</span>
@@ -174,7 +177,7 @@ const year = new Date().getFullYear()
 
 .footer__grid {
   display: grid;
-  grid-template-columns: minmax(220px, 1.6fr) repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
   gap: 32px;
 }
 

@@ -13,7 +13,9 @@
     "closeMenu": "Fechar menu",
     "language": "Idioma",
     "home": "Início",
+    "solutions": "Soluções",
     "cases": "Casos",
+    "documents": "Documentos",
     "news": "Notícias",
     "about": "Sobre nós",
     "contact": "Contato",
@@ -178,6 +180,8 @@
     "navigation": "Navegação",
     "explore": "Explorar",
     "products": "Produtos",
+    "solutions": "Soluções",
+    "documents": "Documentos",
     "applications": "Aplicações",
     "contact": {
       "phone": "+86 16788684420",

@@ -144,6 +144,31 @@ const productCategories = computed(() => [
           <li v-for="anchor in props.anchors" :key="anchor.id">
             <a class="header__nav-link" :href="`#${anchor.id}`">{{ anchor.label }}</a>
           </li>
+          <li>
+            <NuxtLink :to="localePath('/cases')" class="header__nav-link" @click="dropdownOpen = false">
+              {{ t('nav.cases') }}
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink :to="localePath('/documents')" class="header__nav-link" @click="dropdownOpen = false">
+              {{ t('nav.documents') }}
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink :to="localePath('/news')" class="header__nav-link" @click="dropdownOpen = false">
+              {{ t('nav.news') }}
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink :to="localePath('/about')" class="header__nav-link" @click="dropdownOpen = false">
+              {{ t('nav.about') }}
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink :to="localePath('/contact')" class="header__nav-link" @click="dropdownOpen = false">
+              {{ t('nav.contact') }}
+            </NuxtLink>
+          </li>
         </ul>
       </nav>
 
@@ -194,6 +219,31 @@ const productCategories = computed(() => [
             <a class="header__mobile-link" :href="`#${anchor.id}`" @click="closeMenu()">
               {{ anchor.label }}
             </a>
+          </li>
+          <li>
+            <NuxtLink :to="localePath('/cases')" class="header__mobile-link" @click="closeMenu()">
+              {{ t('nav.cases') }}
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink :to="localePath('/documents')" class="header__mobile-link" @click="closeMenu()">
+              {{ t('nav.documents') }}
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink :to="localePath('/news')" class="header__mobile-link" @click="closeMenu()">
+              {{ t('nav.news') }}
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink :to="localePath('/about')" class="header__mobile-link" @click="closeMenu()">
+              {{ t('nav.about') }}
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink :to="localePath('/contact')" class="header__mobile-link" @click="closeMenu()">
+              {{ t('nav.contact') }}
+            </NuxtLink>
           </li>
           <li>
             <a class="header__mobile-link btn" :href="defaultQuoteHref" @click="closeMenu()">

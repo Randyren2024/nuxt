@@ -73,10 +73,10 @@ export default defineNuxtConfig({
           rel: 'stylesheet',
           href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap'
         },
-        { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
-        { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
-        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
-        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        { rel: 'icon', href: '/partdro_favicon.png', sizes: 'any' },
+        { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/partdro_favicon.png' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/partdro_favicon.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/partdro_favicon.png' },
         { rel: 'manifest', href: '/site.webmanifest' }
       ]
     }
