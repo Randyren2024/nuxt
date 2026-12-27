@@ -70,8 +70,8 @@
   "home": {
     "empty": "No published product yet.",
     "seo": {
-      "title": "Partdro — Industrial UAV Systems",
-      "description": "Partdro supplies industrial UAV platforms for agriculture, cargo and facade cleaning missions worldwide."
+      "title": "Drone World — Industrial UAV Systems",
+      "description": "Drone World supplies industrial UAV platforms for agriculture, cargo and facade cleaning missions worldwide."
     },
     "nav": {
       "products": "Products",
@@ -92,8 +92,8 @@
     "filterLabel": "Filter by category",
     "emptyFilter": "No products in this category yet. Try another filter or view all products.",
     "seo": {
-      "title": "Industrial Drone Catalog — Partdro",
-      "description": "Browse Partdro industrial UAV platforms for agriculture, cargo and cleaning."
+      "title": "Industrial Drone Catalog — Drone World",
+      "description": "Browse Drone World industrial UAV platforms for agriculture, cargo and cleaning."
     }
   },
   "footer": {
@@ -115,7 +115,7 @@
     "company": "Company",
     "about": "About",
     "news": "News",
-    "copyright": "© {year} Partdro. All rights reserved.",
+    "copyright": "© {year} Drone World. All rights reserved.",
     "cta": {
       "eyebrow": "Request a quote",
       "title": "Tailored pricing for your operation",

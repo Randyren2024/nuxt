@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useHead(useLocaleHead())
+useHead(useLocaleSeoHead())
 const { t } = useI18n()
 </script>
 

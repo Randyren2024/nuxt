@@ -156,6 +156,7 @@ export type Database = {
           name: string
           published_at: string | null
           seo_description: string | null
+          seo_meta: Json | null
           seo_title: string | null
           slug: string
           status: string
@@ -175,6 +176,7 @@ export type Database = {
           name: string
           published_at?: string | null
           seo_description?: string | null
+          seo_meta?: Json | null
           seo_title?: string | null
           slug: string
           status?: string
@@ -193,6 +195,7 @@ export type Database = {
           name?: string
           published_at?: string | null
           seo_description?: string | null
+          seo_meta?: Json | null
           seo_title?: string | null
           slug?: string
           status?: string

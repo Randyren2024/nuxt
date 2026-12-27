@@ -45,7 +45,10 @@ export default defineEventHandler(async (event) => {
     locale
   })
 
-  if (error) throw createError({ statusCode: 500, statusMessage: error.message })
+  if (error) {
+    console.error('lead insert failed', error.message)
+    throw createError({ statusCode: 500, statusMessage: 'Unable to submit lead' })
+  }
 
   return { ok: true }
 })

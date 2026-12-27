@@ -35,6 +35,8 @@ function setCategory(key: string) {
 const localizedPath = computed(() =>
   locale.value === 'en' ? '/products' : `/${locale.value}/products`
 )
+const baseUrl = computed(() => siteUrl.replace(/\/$/, ''))
+const defaultOgImage = computed(() => `${baseUrl.value}/og-default.jpg`)
 
 useSeoMeta({
   title: () => t('catalog.seo.title'),
@@ -42,10 +44,48 @@ useSeoMeta({
   ogTitle: () => t('catalog.seo.title'),
   ogDescription: () => t('catalog.seo.description'),
   ogType: 'website',
-  ogUrl: () => `${siteUrl}${localizedPath.value}`
+  ogImage: () => defaultOgImage.value,
+  twitterCard: 'summary_large_image',
+  twitterTitle: () => t('catalog.seo.title'),
+  twitterDescription: () => t('catalog.seo.description'),
+  twitterImage: () => defaultOgImage.value
 })
 
-useHead(useLocaleHead())
+useHead(useLocaleSeoHead())
+
+const structuredData = computed(() => {
+  const items = products.value.map((p: any, index: number) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: p.name,
+    url: `${baseUrl.value}${localePath(`/products/${p.slug}`)}`
+  }))
+  const graph: Record<string, any>[] = []
+  if (items.length) {
+    graph.push({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: t('catalog.title'),
+      numberOfItems: items.length,
+      itemListElement: items
+    })
+  }
+  graph.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t('nav.home'), item: `${baseUrl.value}${localePath('/')}` },
+      { '@type': 'ListItem', position: 2, name: t('catalog.title'), item: `${baseUrl.value}${localizedPath.value}` }
+    ]
+  })
+  return graph
+})
+
+useHead({
+  script: computed(() => [
+    { type: 'application/ld+json', children: JSON.stringify(structuredData.value) }
+  ])
+})
 </script>
 
 <template>

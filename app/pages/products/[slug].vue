@@ -126,19 +126,27 @@ const footnotes = computed<string[]>(() => {
   return Array.isArray(notes) ? notes : []
 })
 
+const baseUrl = computed(() => siteUrl.replace(/\/$/, ''))
 const localizedPath = computed(() =>
   locale.value === 'en' ? `/products/${slug.value}` : `/${locale.value}/products/${slug.value}`
 )
+const canonicalUrl = computed(() => `${baseUrl.value}${localizedPath.value}`)
+const homeUrl = computed(() => `${baseUrl.value}${localePath('/')}`)
+const catalogUrl = computed(() => `${baseUrl.value}${localePath('/products')}`)
 
 const seoMeta = computed<Record<string, any>>(() => {
   const raw = product.value?.seo_meta
   return raw && typeof raw === 'object' ? raw : {}
 })
 const seoTitle = computed(() =>
-  seoMeta.value.title || product.value?.seo_title || product.value?.name || ''
+  product.value
+    ? seoMeta.value.title || product.value.seo_title || product.value.name || ''
+    : `${t('empty.title')} — ${t('brand.name')}`
 )
 const seoDescription = computed(() =>
-  seoMeta.value.description || product.value?.seo_description || product.value?.description || ''
+  product.value
+    ? seoMeta.value.description || product.value.seo_description || product.value.description || ''
+    : t('empty.lede')
 )
 const ogTitle = computed(() => seoMeta.value.og_title || seoTitle.value)
 const ogDescription = computed(() => seoMeta.value.og_description || seoDescription.value)
@@ -150,25 +158,47 @@ const ogImage = computed(
     product.value?.hero_image_url ||
     undefined
 )
+const twitterCard = computed(() =>
+  seoMeta.value.twitter_card === 'summary' ? 'summary' : 'summary_large_image'
+)
+
+if (import.meta.server && !product.value) {
+  setResponseStatus(404)
+}
 
 useSeoMeta({
   title: () => seoTitle.value,
   description: () => seoDescription.value,
+  robots: () => (product.value ? undefined : 'noindex, nofollow'),
   ogTitle: () => ogTitle.value,
   ogDescription: () => ogDescription.value,
   ogType: 'website',
-  ogUrl: () => `${siteUrl}${localizedPath.value}`,
-  ogImage: () => ogImage.value
+  ogImage: () => ogImage.value,
+  twitterCard: () => twitterCard.value,
+  twitterTitle: () => ogTitle.value,
+  twitterDescription: () => ogDescription.value,
+  twitterImage: () => ogImage.value
 })
 
-useHead(useLocaleHead())
+useHead(useLocaleSeoHead())
 
 const faqBlock = computed(() => blocks.value.find((b: any) => b.type === 'faq'))
+const brandName = computed(() =>
+  typeof seoMeta.value.brand === 'string' ? seoMeta.value.brand.trim() : ''
+)
+const categoryKey = computed(() => productCategory(product.value || {}))
+const categoryLabel = computed(() =>
+  categoryKey.value ? t(`products.category.${categoryKey.value}`) : ''
+)
 
 const structuredData = computed(() => {
   const p = product.value
   if (!p) return null
-  const image = heroBlock.value?.data?.hero_image_url || heroBlock.value?.data?.image_url || p.hero_image_url || undefined
+  const image =
+    heroBlock.value?.data?.hero_image_url ||
+    heroBlock.value?.data?.image_url ||
+    p.hero_image_url ||
+    undefined
   const graph: Record<string, any>[] = [
     {
       '@context': 'https://schema.org',
@@ -176,7 +206,19 @@ const structuredData = computed(() => {
       name: p.name,
       description: seoDescription.value || undefined,
       image: image || undefined,
-      url: `${siteUrl}${localizedPath.value}`
+      url: canonicalUrl.value,
+      model: model.value || undefined,
+      category: categoryLabel.value || undefined,
+      brand: brandName.value ? { '@type': 'Brand', name: brandName.value } : undefined
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t('nav.home'), item: homeUrl.value },
+        { '@type': 'ListItem', position: 2, name: t('catalog.title'), item: catalogUrl.value },
+        { '@type': 'ListItem', position: 3, name: p.name, item: canonicalUrl.value }
+      ]
     }
   ]
   const faqItems = faqBlock.value?.data?.items
@@ -193,7 +235,7 @@ const structuredData = computed(() => {
         }))
     })
   }
-  return graph.length === 1 ? graph[0] : graph
+  return graph
 })
 
 useHead({

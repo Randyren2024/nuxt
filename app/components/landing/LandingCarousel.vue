@@ -219,6 +219,7 @@ onBeforeUnmount(() => {
 }
 
 .landing-carousel__progress button {
+  position: relative;
   width: 24px;
   height: 3px;
   padding: 0;
@@ -227,6 +228,14 @@ onBeforeUnmount(() => {
   background: rgba(255, 255, 255, 0.3);
   cursor: pointer;
   transition: width 0.25s ease, background 0.25s ease;
+}
+
+/* Enlarge the pointer/touch target without changing the 3px visual bar. */
+.landing-carousel__progress button::before {
+  content: '';
+  position: absolute;
+  inset-block: -12px;
+  inset-inline: -3px;
 }
 
 .landing-carousel__progress button.is-active {

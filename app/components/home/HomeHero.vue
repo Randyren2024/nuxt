@@ -24,6 +24,7 @@ const stats = computed<any[]>(() =>
           <p v-if="d.eyebrow" class="eyebrow hero__eyebrow">{{ d.eyebrow }}</p>
           <h1 class="hero__title">
             <span v-if="d.highlight" class="hero__highlight">{{ d.highlight }}</span>
+            {{ ' ' }}
             <span>{{ d.title }}</span>
           </h1>
           <p v-if="d.description" class="hero__desc">{{ d.description }}</p>

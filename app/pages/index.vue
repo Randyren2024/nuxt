@@ -53,6 +53,8 @@ const navAnchors = computed(() => {
 })
 
 const localizedPath = computed(() => (locale.value === 'en' ? '/' : `/${locale.value}`))
+const baseUrl = computed(() => siteUrl.replace(/\/$/, ''))
+const defaultOgImage = computed(() => `${baseUrl.value}/og-default.jpg`)
 
 useSeoMeta({
   title: () => t('home.seo.title'),
@@ -60,10 +62,14 @@ useSeoMeta({
   ogTitle: () => t('home.seo.title'),
   ogDescription: () => t('home.seo.description'),
   ogType: 'website',
-  ogUrl: () => `${siteUrl}${localizedPath.value}`
+  ogImage: () => defaultOgImage.value,
+  twitterCard: 'summary_large_image',
+  twitterTitle: () => t('home.seo.title'),
+  twitterDescription: () => t('home.seo.description'),
+  twitterImage: () => defaultOgImage.value
 })
 
-useHead(useLocaleHead())
+useHead(useLocaleSeoHead())
 
 const structuredData = computed(() => [
   {

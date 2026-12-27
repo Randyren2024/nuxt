@@ -22,6 +22,7 @@ const route = useRoute()
 const menuOpen = ref(false)
 const dropdownOpen = ref(false)
 const menuButton = ref<HTMLButtonElement | null>(null)
+const dropdownButton = ref<HTMLButtonElement | null>(null)
 const menuId = 'header-mobile-menu'
 const dropdownId = 'header-products-dropdown'
 
@@ -37,10 +38,17 @@ function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') {
     if (dropdownOpen.value) {
       dropdownOpen.value = false
+      dropdownButton.value?.focus()
       return
     }
     closeMenu(true)
   }
+}
+
+function onDocumentClick(event: MouseEvent) {
+  if (!dropdownOpen.value) return
+  const target = event.target as Element | null
+  if (target && !target.closest('.header__dropdown')) dropdownOpen.value = false
 }
 
 function isActive(path: string) {
@@ -56,8 +64,14 @@ watch(
     dropdownOpen.value = false
   }
 )
-onMounted(() => window.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+  document.addEventListener('click', onDocumentClick)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
+  document.removeEventListener('click', onDocumentClick)
+})
 
 const productCategories = computed(() => [
   { key: 'agricultural', label: t('products.category.agricultural') },
@@ -90,9 +104,11 @@ const productCategories = computed(() => [
             @mouseleave="dropdownOpen = false"
           >
             <button
+              ref="dropdownButton"
               type="button"
               class="header__nav-link header__nav-link--has-children"
               :class="{ 'header__nav-link--active': isActive('/products') }"
+              aria-haspopup="true"
               :aria-expanded="dropdownOpen"
               :aria-controls="dropdownId"
               @click="dropdownOpen = !dropdownOpen"
@@ -192,6 +208,21 @@ const productCategories = computed(() => [
 
 <style scoped>
 .header {
+  /* The header stays light even when rendered inside a .theme-dark product
+     page, so reset the inherited theme tokens on the header itself. */
+  --bg: #ffffff;
+  --bg-alt: #f2f4f7;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --text: #0d0d0d;
+  --text-dim: rgba(13, 13, 13, 0.68);
+  --text-mute: rgba(13, 13, 13, 0.52);
+  --primary-soft: #1474ad;
+  --line: rgba(13, 13, 13, 0.1);
+  --line-strong: rgba(13, 13, 13, 0.18);
+  --shadow-lg: 0 24px 64px rgba(13, 13, 13, 0.16);
+  color-scheme: light;
+  color: var(--text);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -284,6 +315,16 @@ const productCategories = computed(() => [
   list-style: none;
   margin: 0;
   z-index: 200;
+}
+
+/* Invisible bridge keeps the hover dropdown open while the pointer crosses
+   the 8px gap between the trigger and the menu. */
+.header__dropdown-menu::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: -8px;
+  height: 8px;
 }
 
 .header__dropdown-link {

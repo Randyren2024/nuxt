@@ -4,8 +4,8 @@ const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://droneworld.tech'
 const redirectMap: Record<string, string> = {
   '/products/c500-partdro-eavision': '/products/c500',
   '/products/c500-delivery-drone': '/products/c500',
-  '/products/u15-multi-mission-drone': '/products/u15',
-  '/products/vf50p-long-endurance-vtol-uav': '/products/vf50p',
+  '/products/u15-multi-mission-drone': '/products',
+  '/products/vf50p-long-endurance-vtol-uav': '/products',
   '/products/airlink-p39-drone-ground-station': '/products',
   '/products/aq600-multispectral-camera': '/products',
   '/products/b100p-industrial-drone': '/products',
@@ -90,11 +90,11 @@ export default defineNuxtConfig({
     restructureDir: 'app',
     langDir: 'locales',
     locales: [
-      { code: 'en', language: 'en-US', dir: 'ltr', name: 'English', file: 'en.json' },
-      { code: 'fr', language: 'fr-FR', dir: 'ltr', name: 'Français', file: 'fr.json' },
-      { code: 'de', language: 'de-DE', dir: 'ltr', name: 'Deutsch', file: 'de.json' },
-      { code: 'es', language: 'es-ES', dir: 'ltr', name: 'Español', file: 'es.json' },
-      { code: 'pt', language: 'pt-PT', dir: 'ltr', name: 'Português', file: 'pt.json' },
+      { code: 'en', language: 'en', dir: 'ltr', name: 'English', file: 'en.json' },
+      { code: 'fr', language: 'fr', dir: 'ltr', name: 'Français', file: 'fr.json' },
+      { code: 'de', language: 'de', dir: 'ltr', name: 'Deutsch', file: 'de.json' },
+      { code: 'es', language: 'es', dir: 'ltr', name: 'Español', file: 'es.json' },
+      { code: 'pt', language: 'pt', dir: 'ltr', name: 'Português', file: 'pt.json' },
       { code: 'ar', language: 'ar', dir: 'rtl', name: 'العربية', file: 'ar.json' }
     ],
     detectBrowserLanguage: {
