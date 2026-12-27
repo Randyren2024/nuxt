@@ -19,6 +19,34 @@
     "contact": "Kontakt",
     "primary": "Hauptnavigation"
   },
+  "meta": {
+    "about": {
+      "title": "Über uns | Drone World",
+      "description": "Erfahren Sie mehr über Partdro: unsere Reise, Führungsteam, Werte und globales UAV-Service-Netzwerk."
+    },
+    "cases": {
+      "title": "Fallstudien | Drone World",
+      "description": "Reale Drohnen-Anwendungsfälle von Kunden weltweit."
+    },
+    "contact": {
+      "title": "Kontakt | Drone World",
+      "description": "Kontaktieren Sie Partdro für Drohnenlösungen, Angebote und After-Sales-Support."
+    },
+    "documents": {
+      "title": "Dokumente | Drone World",
+      "description": "Laden Sie Produktbroschüren, Spezifikationsblätter, Handbücher und Zertifikate herunter."
+    },
+    "news": {
+      "title": "Neuigkeiten und Insights | Drone World",
+      "description": "Die neuesten Partdro-News, Produktveröffentlichungen und UAV-Branchen-Insights."
+    }
+  },
+  "cases": {
+    "title": "Anwendungsfälle",
+    "subtitle": "Sehen Sie unsere Drohnen weltweit im Einsatz",
+    "location": "Standort",
+    "viewAll": "Alle Fallstudien anzeigen"
+  },
   "quote": {
     "eyebrow": "Globale Preise, auf Sie zugeschnitten",
     "title": "Angebot anfordern",
@@ -82,6 +110,15 @@
     "viewAll": "Alle Produkte ansehen",
     "heroIndex": "DW / UAV-SYSTEME"
   },
+  "news": {
+    "title": "Neueste Nachrichten",
+    "subtitle": "Bleiben Sie auf dem Laufenden über unsere neuesten Nachrichten",
+    "readMore": "Weiterlesen",
+    "viewAll": "Alle Nachrichten anzeigen",
+    "relatedProducts": "Verwandte Produkte",
+    "relatedArticles": "Verwandte Artikel",
+    "backToNews": "Zurück zu den Nachrichten"
+  },
   "common": {
     "skipToContent": "Zum Inhalt springen"
   },
@@ -95,6 +132,46 @@
     },
     "filterLabel": "Nach Kategorie filtern",
     "emptyFilter": "In dieser Kategorie sind noch keine Produkte verfügbar. Wählen Sie einen anderen Filter oder zeigen Sie alle Produkte an."
+  },
+  "documents": {
+    "title": "Technische Dokumente",
+    "subtitle": "Handbücher, Anleitungen und Spezifikationen herunterladen",
+    "download": "Herunterladen",
+    "loading": "Dokumente werden geladen…",
+    "errorTitle": "Dokumente konnten nicht geladen werden",
+    "error": "Bitte versuchen Sie es in einem Moment erneut.",
+    "emptyTitle": "Noch keine Dokumente verfügbar",
+    "empty": "Technische Dokumente erscheinen hier nach Veröffentlichung.",
+    "unavailable": "Datei nicht verfügbar",
+    "retry": "Wiederholen"
+  },
+  "contact": {
+    "title": "Kontaktieren Sie uns",
+    "subtitle": "Nehmen Sie Kontakt mit unserem Team auf",
+    "name": "Vollständiger Name",
+    "email": "E-Mail-Adresse",
+    "phone": "Telefonnummer",
+    "company": "Firmenname",
+    "country": "Land / Region",
+    "message": "Nachricht",
+    "messagePlaceholder": "Wie können wir helfen?",
+    "submit": "Absenden",
+    "submitting": "Senden…",
+    "honeypot": "Website",
+    "privacy": "Wir verwenden Ihre Daten nur, um auf Ihre Anfrage zu antworten.",
+    "hint": "Wir verwenden diese Details nur, um auf diese Anfrage zu antworten.",
+    "fallbackLink": "schreiben Sie uns direkt eine E-Mail",
+    "info": {
+      "heading": "Kontaktinformationen",
+      "phoneLabel": "Telefon",
+      "phoneValue": "+86 16788684420",
+      "emailLabel": "E-Mail",
+      "emailValue": "info{'@'}droneworld.tech",
+      "addressLabel": "Adresse",
+      "addressValue": "Shenzhen, China",
+      "hoursLabel": "Geschäftszeiten",
+      "hoursValue": "Mo - Fr: 9:00 - 18:00"
+    }
   },
   "footer": {
     "statement": "Industriedrohnen, Nutzlasten und Support für Unternehmen und Behörden weltweit.",
@@ -150,6 +227,69 @@
     "flightDemo": "Flugvorf?hrung",
     "demoPlay": "Demo abspielen",
     "productVideo": "Produktvideo"
+  },
+  "about": {
+    "hero": {
+      "title": "Premium Drone Solutions for Every Mission",
+      "subtitle": "Ihr vertrauenswürdiger Partner für industrielle UAV-Lösungen"
+    },
+    "intro": {
+      "title": "Über Partdro",
+      "subtitle": "Ihr vertrauenswürdiger Partner für Premium-Drohnenlösungen",
+      "p1": "Partdro ist ein spezialisierter Drohnenhändler, der hochmoderne UAV-Technologie mit den Bedürfnissen von Verbrauchern und Unternehmen weltweit verbindet.",
+      "p2": "Mit tiefen Supply-Chain-Verbindungen zu führenden Drohnenherstellern bieten wir wettbewerbsfähige Preise, schnellen Versand und lokalen Kundendienst."
+    },
+    "journey": {
+      "title": "Unsere Reise",
+      "subtitle": "Von Drohnen-Enthusiasten zu Branchenführern",
+      "items": {
+        "0": { "year": "2015-2018", "title": "DJI Intelligent Perception System Team", "desc": "Kernmitglied, Pionier der Massenproduktion von 8.000 Einheiten/Tag." },
+        "1": { "year": "2018-2022", "title": "Alibaba DAMO Academy", "desc": "Architekt für Robotik-Team, Schwerpunkt auf räumlicher Intelligenz und Robotik-Technologien." },
+        "2": { "year": "2022", "title": "Robotic Lawn Mower Company", "desc": "Mitgegründetes Unternehmen mit Investition von Mr. Lei Jun (Xiaomi) und Mr. Zeng Liqing (Tencent)." },
+        "3": { "year": "2024", "title": "Partdro AgriTech", "desc": "Erweiterung der Expertise auf Großlandwirtschaft." }
+      }
+    },
+    "team": {
+      "title": "Führungsteam",
+      "subtitle": "Expertise treibt Innovation voran",
+      "members": {
+        "0": { "name": "Mr. Gan", "position": "Gründer & CEO", "bio1": "Top-Experte in der Drohnen- und Robotikbranche mit über 15 Jahren Erfahrung.", "bio2": "Leitete die branchenweit erste Massenproduktion von 8.000 Einheiten/Tag bei DJI." },
+        "1": { "name": "Randy Ren", "position": "Drohnen-Branchenexperte", "bio1": "Randy Ren bringt viele Jahre Erfahrung in der Drohnenbranche mit.", "bio2": "Bei Partdro hilft er Kunden weltweit, die richtigen Drohnenlösungen auszuwählen und einzusetzen." }
+      }
+    },
+    "values": {
+      "title": "Unsere Werte",
+      "subtitle": "Was uns antreibt",
+      "items": {
+        "0": { "title": "Technische Exzellenz", "desc": "Höchstwahrung der Standards bei Produktauswahl und technischer Validierung." },
+        "1": { "title": "Kundenpartnerschaft", "desc": "Kunden als langfristige Partner betrachten, umfassende Unterstützung bieten." },
+        "2": { "title": "Marktintelligenz", "desc": "Tiefes Verständnis chinesischer Fertigungskapazitäten und globaler Marktanforderungen." },
+        "3": { "title": "Lokalisierter Service", "desc": "Aufbau tiefgehender, lokalisierter Servicesysteme für globale Kunden mit Komplettlösungen." }
+      }
+    },
+    "stats": {
+      "title": "Warum Partdro?",
+      "subtitle": "Unsere Erfolgsbilanz",
+      "items": {
+        "0": { "title": "10+ Jahre Erfahrung", "desc": "Tiefes Know-how in UAV-Technologie, seit 2014 kontinuierlich innovierend." },
+        "1": { "title": "Mehrere Produktlinien", "desc": "Umfassende Lösungen für Consumer-, Enterprise-, Landwirtschaftsdrohnen und Zubehör." },
+        "2": { "title": "Globale Reichweite", "desc": "Kunden in Ozeanien und weltweit mit lokalisiertem Support bedienen." },
+        "3": { "title": "Vertrauenswürdige Partner", "desc": "Starke Partnerschaften mit führenden Drohnenherstellern und Vertriebsnetzwerken." }
+      }
+    },
+    "cta": {
+      "title": "Bereit, Ihren Betrieb zu transformieren?",
+      "description": "Ob Reinigungs-, Fracht- oder Landwirtschaftsdrohnen, unser Team hilft Ihnen, die richtige Lösung zu finden.",
+      "contactBtn": "Kontaktieren Sie uns",
+      "demoBtn": "Demo anfordern",
+      "email": "info{'@'}droneworld.tech",
+      "phone": "+86 16788684420",
+      "location": "Shenzhen, China"
+    }
+  },
+  "common": {
+    "skipToContent": "Zum Inhalt springen",
+    "pageNotFound": "Seite nicht gefunden"
   },
   "whatsapp": {
     "label": "WhatsApp",

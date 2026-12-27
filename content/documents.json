@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "slug": "d15r-product-brochure",
+    "file_url": "/documents/d15r-product-brochure.pdf",
+    "file_size": 4250000,
+    "product_id": null,
+    "published": true,
+    "created_at": "2026-11-26T18:00:00Z",
+    "__locale": "en",
+    "title": "D15R Product Brochure",
+    "description": "Full technical specifications and operating guide for the D15R aerial cleaning drone."
+  },
+  {
+    "id": 2,
+    "slug": "c15-product-brochure",
+    "file_url": "/documents/c15-product-brochure.pdf",
+    "file_size": 3800000,
+    "product_id": null,
+    "published": true,
+    "created_at": "2026-11-26T18:00:00Z",
+    "__locale": "en",
+    "title": "C15 Product Brochure",
+    "description": "Technical specifications and configuration options for the C15 cleaning drone."
+  },
+  {
+    "id": 3,
+    "slug": "d15r-user-manual",
+    "file_url": "/documents/d15r-user-manual.pdf",
+    "file_size": 5100000,
+    "product_id": null,
+    "published": true,
+    "created_at": "2026-11-26T18:00:00Z",
+    "__locale": "en",
+    "title": "D15R User Manual",
+    "description": "Operating manual, safety procedures and maintenance schedule for the D15R."
+  },
+  {
+    "id": 4,
+    "slug": "c15-user-manual",
+    "file_url": "/documents/c15-user-manual.pdf",
+    "file_size": 4600000,
+    "product_id": null,
+    "published": true,
+    "created_at": "2026-11-26T18:00:00Z",
+    "__locale": "en",
+    "title": "C15 User Manual",
+    "description": "Operating manual, safety procedures and maintenance schedule for the C15."
+  },
+  {
+    "id": 5,
+    "slug": "fp800-specification-sheet",
+    "file_url": "/documents/fp800-specification-sheet.pdf",
+    "file_size": 2900000,
+    "product_id": null,
+    "published": true,
+    "created_at": "2026-11-26T18:00:00Z",
+    "__locale": "en",
+    "title": "FP800 Specification Sheet",
+    "description": "Spray and spread specifications for the FP800 agricultural drone."
+  }
+]

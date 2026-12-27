@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "slug": "d15r-dongguan-facade-maintenance",
+    "image_url": "/images/d15r/case-dongguan.jpg",
+    "product_id": null,
+    "published": true,
+    "created_at": "2026-11-26T18:00:00Z",
+    "__locale": "en",
+    "title": "Dongguan Building Facade Maintenance",
+    "description": "D15R tethered cleaning drone cleans a commercial building facade in Dongguan without scaffolding or rope access.",
+    "location": "Dongguan, China"
+  },
+  {
+    "id": 2,
+    "slug": "d15r-songgang-exterior-wall-cleaning",
+    "image_url": "/images/d15r/case-songgang.jpg",
+    "product_id": null,
+    "published": true,
+    "created_at": "2026-11-26T18:00:00Z",
+    "__locale": "en",
+    "title": "Songgang Exterior Wall Cleaning",
+    "description": "High-rise exterior wall cleaning completed in a single day using the D15R's 100 m tethered hose.",
+    "location": "Songgang, China"
+  },
+  {
+    "id": 3,
+    "slug": "d15r-shenzhen-building-maintenance",
+    "image_url": "/images/d15r/case-shenzhen.jpg",
+    "product_id": null,
+    "published": true,
+    "created_at": "2026-11-26T18:00:00Z",
+    "__locale": "en",
+    "title": "Shenzhen Building Maintenance",
+    "description": "Recurring facade maintenance for a Shenzhen office tower using the D15R cleaning system.",
+    "location": "Shenzhen, China"
+  },
+  {
+    "id": 4,
+    "slug": "c15-wind-turbine-blade-cleaning",
+    "image_url": "/images/c15/case-wind-turbine.jpg",
+    "product_id": null,
+    "published": true,
+    "created_at": "2026-11-26T18:00:00Z",
+    "__locale": "en",
+    "title": "Wind Turbine Blade Cleaning",
+    "description": "C15 high-pressure washing reaches wind turbine blades at up to 100 m working height.",
+    "location": "Inner Mongolia, China"
+  },
+  {
+    "id": 5,
+    "slug": "c15-glass-curtain-wall-cleaning",
+    "image_url": "/images/c15/case-curtain-wall.jpg",
+    "product_id": null,
+    "published": true,
+    "created_at": "2026-11-26T18:00:00Z",
+    "__locale": "en",
+    "title": "Glass Curtain Wall Cleaning",
+    "description": "Large-area glass curtain wall cleaning with the C15's 120 m hose and 20 L/min flow rate.",
+    "location": "Shanghai, China"
+  }
+]
