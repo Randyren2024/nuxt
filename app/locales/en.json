@@ -194,6 +194,7 @@
       "location": "Location"
     },
     "company": "Company",
+    "support": "Support",
     "about": "About",
     "news": "News",
     "copyright": "© {year} Drone World. All rights reserved.",
